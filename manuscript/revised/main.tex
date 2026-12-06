@@ -1,0 +1,426 @@
+% =====================================================================
+% REVISION WORKING COPY  —  EpiCENSUS, Frontiers manuscript 2009787
+% ---------------------------------------------------------------------
+% Colour rule (see docs/03_color_coding_guide.md):
+%   \rev{...}     = text changed in response to a REVIEWER comment  (blue)
+%   \revnew{...}  = new sentence added in response to a reviewer    (blue bold)
+%   Everything else stays black, including silent fixes.
+% Never colour a change that the reviewers did not ask for.
+% =====================================================================
+\documentclass[utf8]{FrontiersinHarvard}
+
+% ---- revision colour macros (added for the revision) ----
+\usepackage{xcolor}
+\definecolor{revblue}{HTML}{1F4E9C}
+\newcommand{\rev}[1]{\textcolor{revblue}{#1}}
+\newcommand{\revnew}[1]{\textcolor{revblue}{\textbf{#1}}}
+% ---------------------------------------------------------
+
+\usepackage{url,hyperref,lineno,microtype,subcaption}
+\usepackage[onehalfspacing]{setspace}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{pifont}
+\usepackage{xcolor}
+
+\hypersetup{
+ colorlinks=true,
+ linkcolor=blue,
+ citecolor=blue,
+ urlcolor=blue,
+ pdfborder={0 0 0},
+ pdftitle={EpiCENSUS: Explainable Deep Learning Fusion of Protein Language Models Deciphers Population-Level Antibody-Epitope Landscapes and Predicts Immunoprevalence across Serological Platforms},
+}
+\linenumbers
+
+\def\firstAuthorLast{Shen et~al.}
+\def\Authors{Tongfei Shen\,$^{1,2,\dagger}$, Hengjia Zhang\,$^{3,\dagger}$, Zi'ao Pan\,$^{1}$, Yaoqi Liu\,$^{1}$, Leyang Li\,$^{1}$, Xiaohui Wang\,$^{1,*}$, Chengzhi Cui\,$^{2,*}$ and Tianchi Lu\,$^{4,*}$}
+\def\Address{$^{1}$School of Information Science and Engineering, Qingdao Huanghai University, Qingdao, China \\$^{2}$Department of Computer Science, City University of Hong Kong, Kowloon, China \\$^{3}$Information and Computing Science, School of Mathematics and Statistics, Lanzhou University, Lanzhou, Gansu, China \\$^{4}$Department of Life Sciences, Faculty of Science, The Hong Kong Polytechnic University, Kowloon, China}
+\def\corrAuthor{Xiaohui Wang, Chengzhi Cui and Tianchi Lu}
+\def\corrEmail{wangxh02@qdhhc.edu.cn; chengzcui2-c@my.cityu.edu.hk; tianchilu4-c@my.cityu.edu.hk}
+
+\begin{document}
+\onecolumn
+\firstpage{1}
+
+\title[EpiCENSUS: Explainable PLM Fusion for Immunoprevalence Prediction]{%
+ {\helveticaitalic{EpiCENSUS: Explainable Protein Language Model Fusion for Population-Level Antibody-Epitope Landscapes and Cross-Platform Immunoprevalence Prediction}}}
+\author[\firstAuthorLast ]{\Authors}
+\address{}
+
+\correspondance{}
+\extraAuth{
+\noindent$^\dagger$These authors contributed equally to this work and should be considered co-first authors.
+}
+\maketitle
+
+\begin{abstract}
+Population-level antibody reactivity to peptide epitopes captures a cohort's cumulative exposure history, but most sequence-based tools predict intrinsic epitope propensity or antigen presentation rather than cohort-level immunoprevalence. This study introduces EpiCENSUS, an explainable sequence-to-cohort framework that combines pretrained protein language models with a small labelled calibration set from each new cohort. This study evaluates the framework with segment-grouped splits that keep related alanine-scan variants together, then tests transfer across independent cohorts and serological platforms without retraining the encoder stack. EpiCENSUS identifies peptides that are widely recognized, ranks antibody-prevalence landscapes within protein segments, and retains a stable attribution profile across cohorts. At a 10\% screening budget, it enriches reactive peptides by up to 5.5-fold. Together, these findings connect peptide sequence to population-level serological prioritization and support focused, interpretable serosurveillance design.
+\end{abstract}
+
+\tiny
+\noindent\textbf{Keywords: protein language model; seroprevalence; epitope prediction; deep mutational scanning; explainable artificial intelligence; VirScan; phage immunoprecipitation}
+
+
+\section{Introduction}
+
+Phage-immunoprecipitation sequencing (PhIP-seq) and VirScan-type assays measure, for tens of thousands of synthetic peptides, the fraction of individuals in a cohort whose antibodies recognize each peptide \citep{J2015114,Gregory2020139,Tisza2021142,Townsend2021145,Matijai2020133,Nayfach2021140,Edwards2019144}. This cohort-level quantity, immunoprevalence, links peptide sequence to population immune history and helps prioritize targets for compact serosurveillance panels \citep{Larman2011130,Vita201821,Erbelding201852,Pollard2021vaccinology,Crotty2015tfh,Vaccine2020correlates}. Its value lies in asking which peptides are recognized across people, rather than whether a peptide has an intrinsically favourable molecular property. For classical class-I MHC molecules, individuals carry different allele combinations and class-II loci add further diversity \citep{Wieczorek201726}; a cohort therefore contains a mixture of presentation contexts, exposure histories and antibody repertoires rather than one representative molecular background.
+
+Existing software addresses adjacent molecular questions. B-cell epitope predictors such as BepiPred-3.0 estimate intrinsic epitope propensity, whereas MHCFlurry-2.0 predicts class-I peptide presentation for specified alleles and peptide windows \citep{CliffordJoakim202219,Chen200733,Larsen200625,Saha200623,Ponomarenko200824,Kringelum201230,SanchezTrincado201731,ODonnell2020mhcflurry2}. These outputs address a different label, unit and population target from antibody immunoprevalence: BepiPred does not model donor exposure history or cohort composition, while MHCFlurry requires allele-aware aggregation before it could describe population presentation. Curated resources provide experimental measurements but do not infer cohort-level reactivity from peptide sequence \citep{Vita201821,Fleri201734,Dhanda201935}. Accordingly, the analysis separates direct task baselines, trained on cohort labels under peptide-grouped splits, from task-adjacent tools that define neighbouring molecular questions.
+
+Three design requirements define the immunoprevalence task. Related alanine-scan variants remain together during evaluation to prevent near-duplicate leakage \citep{Kapoor2023leakage}; cohort labels cover only part of sequence diversity, which makes pretrained representations useful for transfer \citep{Elnaggar2021101,LinZeming202396,HayesThomas202594}; and immune history, HLA background and assay platform introduce cohort-specific shifts that must be separated from transferable sequence signal \citep{Vatti201755,Briney201951}. Protein language models (PLMs) offer a way to meet these requirements because self-supervised pretraining captures structural, functional and evolutionary constraints without task-specific labels \citep{LinZeming202396,Elnaggar2021101,HayesThomas202594,Rives2021esm}. Their relevance to population-level antibody readouts remains untested.
+
+We introduce EpiCENSUS, an explainable sequence-to-cohort framework for peptide immunoprevalence (Figure \ref{fig:fig1}) that combines six pretrained PLM encoders with invariant physicochemical and handcrafted sequence features, uses shrink-perturb calibration for transfer to new cohorts \citep{Ash2020warm}, and exposes the learned signal through integrated gradients and SHAP \citep{Sundararajan201756,Lundberg201757}. We evaluate it on PEDS, VRC2 and MyImm, three human cohorts spanning two serological platforms and three antigenic domains. The framework contributes four linked capabilities: leakage-aware grouped evaluation; multi-scale PLM fusion with transfer without encoder retraining; within-segment antibody-prevalence and residue-level analysis; and a stable attribution profile that separates the sequence-reading lens from the cohort-calibration subspace \citep{Ash2020warm,Hie2023111}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.60\textheight,keepaspectratio]{figure1.png}
+\caption{\textbf{Overall pipeline of the EpiCENSUS study.} From cohort serology and peptide-library construction through protein language model (PLM) encoder stacking, shrink-perturb transfer, hybrid blending, and interpretability, to serosurveillance applications. Details for every stage are provided in Materials and Methods and in the Supplementary Information.}
+\label{fig:fig1}
+\end{figure}
+
+\section{Materials and methods}
+
+\subsection{Cohorts, labels, and splits}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Cohorts and labels.} Three human cohorts spanning two serological platforms and three antigenic domains. Binary endpoints are cohort-relative; external evaluation always uses a fixed 20\% calibration / 80\% held-out split, and all external metrics are computed on the held-out 80\%.}
+\label{tab:cohorts}
+\small
+\begin{tabular}{lrrll}
+\toprule
+Cohort & Peptides & Held-out & Endpoint & Platform \\
+\midrule
+PEDS (internal) & 46{,}070 & grouped 5-fold CV & top-quintile reactivity & PhIP-seq \\
+VRC2 (external) & 7{,}226 & 5{,}781 & reactivity $\geq$ 0.01 & VirScan-type \\
+MyImm (external) & 15{,}000 & 12{,}000 & top-quintile reactivity & peptide panel \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three human cohorts were used. (i) The internal benchmark derives from the Public Epitope Dataset: 544 gut-phage protein segments, each subjected to sliding three-codon alanine scans, profiled by phage-immunoprecipitation sequencing (PhIP-seq) in 439 healthy family members \citep{Larman2011130,J2015114}, yielding 46{,}070 peptides with continuous labels $Y_i \in [0,1]$ (fraction of samples reactive above background). (ii) VRC2 comprises 7{,}226 viral peptides (14--56 amino acids) from a VirScan-style library with immunoprevalence labels from a healthy-adult population; 3{,}222 held-out peptides map to cytomegalovirus, 1{,}795 to Epstein-Barr virus, and 764 to enterovirus \citep{J2015114}. (iii) MyImm comprises 15{,}000 peptides profiled in an infant cohort. Given transplacental maternal IgG transfer, infant reactivity partly reflects maternally derived serology; we therefore interpret MyImm as a cross-age-group, cross-cohort test of the calibration protocol rather than a fully population-independent replication. Binary endpoints are cohort-relative: $B_i = \mathbf{1}[Y_i \geq Q_{0.80}(Y)]$ for the internal benchmark and MyImm (top-quintile reactivity) and $B_i = \mathbf{1}[Y_i \geq 0.01]$ for VRC2 (platform-standard background threshold). External evaluation uses a fixed 20\%/80\% calibration/held-out split (random seed 42) with all reported external metrics computed on the held-out 80\% only.
+
+\subsection{Segment-grouped cross-validation}
+
+Because alanine-scan variants of one segment are near-identical in sequence, all model selection and internal reporting use GroupKFold with groups defined by segment identity (544 groups, five folds), so that no segment contributes peptides to both training and evaluation folds. Row-wise splits are reported only to quantify the leakage gap (0.9863 vs 0.8250 AUROC). This protocol follows the recognized requirement that data splits respect the dependence structure of the samples \citep{Kapoor2023leakage}.
+
+\subsection{Encoder stack and fused representation}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.60\textheight,keepaspectratio]{figure2.png}
+\caption{\textbf{EpiCENSUS model architecture.} Six pretrained PLM encoders (ProtT5-XL, ESM2-650M, ESM2-150M, ESM2-35M, Ankh, ESM2-3B) are mean-pooled, z-scored, concatenated with a 27-dimensional invariant physicochemical block and a 580-dimensional handcrafted block, and passed through a fused multilayer perceptron head; the final internal model blends the fused head with histogram gradient boosting and a Dolphyn-style random forest in a 70/15/15 ratio.}
+\label{fig:fig2}
+\end{figure}
+
+EpiCENSUS concatenates mean-pooled per-tower embeddings from six pretrained encoders, ProtT5-XL \citep{Elnaggar2021101}, ESM2-650M, ESM2-150M, and ESM2-35M \citep{LinZeming202396}, Ankh \citep{ElnaggarAhmed202395}, and ESM2-3B, each z-scored per dimension, yielding 6{,}752 embedding dimensions (Figure \ref{fig:fig2}). To these we append a 27-dimensional domain-invariant physicochemical block (amino acid frequencies, five group frequencies, length, charge fractions, hydrophobic and aromatic fractions), selected from a 30-dimensional candidate block by ranking features on their standardized shift between internal and VRC2 marginal distributions (no labels used) and keeping the 27 lowest-shift features (the all-30 ablation in (Table \ref{tab:ablations}) bounds any selection effect), and a 580-dimensional Dolphyn-style handcrafted block (4 scores, 20 amino acid frequencies, 11 DIAMOND-reduced frequencies, 400 dipeptides, 121 DIAMOND-dipeptides), z-scored per dimension. The fusion representation is
+\begin{equation}
+\mathbf{x}_i \;=\; \big[\, z(E_1(\mathbf{s}_i)) \,\|\, \cdots \|\, z(E_6(\mathbf{s}_i)) \,\|\, \phi_{\mathrm{inv}}(\mathbf{s}_i) \,\|\, z(\phi_{\mathrm{D}}(\mathbf{s}_i)) \,\big],
+\label{eq:fusion}
+\end{equation}
+where $E_k$ denotes the $k$-th encoder, $z(\cdot)$ dimension-wise standardization, $\|$ concatenation, $\phi_{\mathrm{inv}}$ the invariant physicochemical block, and $\phi_{\mathrm{D}}$ the Dolphyn-style block of the source study \citep{J2015114}.
+
+\subsection{Fused multi-task head and hybrid blend}
+
+The neural head is a three-layer multilayer perceptron (256--128--64) with dropout 0.35/0.175, trained with a joint objective combining binary cross-entropy on the top-quintile endpoint, mean squared error on the continuous prevalence in $[0,1]$, and an auxiliary pairwise ranking hinge,
+\begin{align}
+\mathcal{L}(\theta) &= \mathrm{BCE}(g_\theta(\mathbf{x}), B) + 0.3\,\mathrm{MSE}\!\big(\sigma(g_\theta(\mathbf{x})), Y\big) + 0.1\,\mathcal{L}_{\mathrm{rank}}, \label{eq:loss}\\
+\mathcal{L}_{\mathrm{rank}} &= \frac{1}{|\mathcal{P}|}\sum_{(i,j)\in\mathcal{P}} \big[\,0.1 - \mathrm{sign}(B_i - B_j)\,(z_i - z_j)\,\big]_{+}, \label{eq:rank}
+\end{align}
+where $g_\theta$ is the head, $z_i$ its logit, $\sigma$ the logistic function, and $\mathcal{P}$ a minibatch of label-discordant pairs \citep{Srivastava2014dropout}. The auxiliary rank term was evaluated as a configuration variant and excluded from the final model (Section~3.4). Internal pretraining uses AdamW (weight decay $10^{-3}$), cosine learning-rate annealing from $5\times10^{-4}$, batch size 4{,}096, and 250 epochs. The final internal model is a three-way blend
+\begin{equation}
+p_{\mathrm{EpiCENSUS}}(\mathbf{x}) \;=\; 0.7\,\sigma\!\big(g_{\theta}(\mathbf{x})\big) \;+\; 0.15\,p_{\mathrm{HGB}}(\mathbf{x}) \;+\; 0.15\,p_{\mathrm{DRF}}(\mathbf{x}),
+\label{eq:blend}
+\end{equation}
+with the weights chosen on grouped internal cross-validation among $(0.6,0.2,0.2)$, $(0.7,0.15,0.15)$, and $(0.5,0,0.5)$. Here $p_{\mathrm{HGB}}$ is a histogram gradient boosting classifier \citep{FreundYoav199774}, and $p_{\mathrm{DRF}}$ is a 100-tree Dolphyn-style random forest on the handcrafted block \citep{Breiman200168}.
+
+\subsection{Shrink-perturb transfer (P3 protocol)}
+
+External transfer uses a three-stage pretrain--perturb--calibrate protocol (P3). (i) Pretrain the fusion head on the internal benchmark. (ii) Shrink-perturb the pretrained parameters, $\theta \leftarrow (1-\lambda)\,\hat{\theta} + \lambda\,\boldsymbol{\varepsilon}$ with $\boldsymbol{\varepsilon}\sim\mathcal{N}(\mathbf{0}, \sigma^2 I)$, $\lambda = 0.7$, $\sigma = 0.05$, which preserves the pretrained lens while restoring plasticity \citep{Ash2020warm}. (iii) Calibrate on 20\% of the target cohort with 100 full-batch epochs at learning rate $10^{-4}$ and binary cross-entropy only. External predictions are five-seed ensembles, $p = \frac{1}{5}\sum_{s}\sigma(g_{\theta^{(s)}})$; internal and ablation results use three seeds. Without stage (ii), continued pretraining degrades transfer (naive pretraining, (Figure \ref{fig:fig4}F)).
+
+\subsection{Baselines}
+
+The analysis separates direct task baselines from task-adjacent reference tools before comparison. Direct baselines were trained on the same cohort labels and evaluated under the same segment-grouped splits. This group comprised eight classical models, including ridge, logistic regression, random forest \citep{Cutler200781}, support vector machine, histogram gradient boosting, $k$-nearest neighbors, multilayer perceptron, and Gaussian naive Bayes, all trained on 21-dimensional composition features with the same calibration protocol as EpiCENSUS. Dolphyn-RF re-implements the source paper's feature set and random forest under the segment-grouped protocol and is therefore treated as a direct task baseline.
+
+Task-adjacent reference tools were evaluated separately because they answer different molecular questions. BepiPred-3.0 was run with its official five-fold ensemble on ESM2-650M per-residue embeddings, averaged per peptide. MHCFlurry-2.0 presentation scores were computed for 9-mer sliding windows across three HLA supertype alleles (HLA-A*02:01, HLA-A*03:01, HLA-B*07:02) and maximized per peptide. These tools provide complementary context for intrinsic epitope propensity and allele-specific antigen presentation. They are not direct substitutes for cohort-level immunoprevalence prediction, because their outputs do not encode the fraction of donors reacting to a peptide. Scores from this reference group are therefore interpreted according to each tool's molecular output and alongside the cohort-level prediction results.
+
+\subsection{Metrics}
+
+The analysis reports AUROC, MCC at the score-percentile threshold maximizing it (searched over the 15th--85th percentiles), Spearman $\rho$ against continuous prevalence, and the enrichment factor at a 10\% screening budget,
+\begin{equation}
+\mathrm{EF@}K \;=\; \frac{\text{fraction of true-reactive peptides among the top $K\%$ by predicted score}}{\text{fraction of true-reactive peptides overall}},
+\label{eq:ef}
+\end{equation}
+with $K=10$; EF is computed on the continuous prevalence ranking, so it is not bounded by the prevalence of the binarized endpoints used for AUROC and MCC. Uncertainty for model-vs-baseline AUROC deltas is quantified by 200-repetition bootstrap over held-out samples (percentile confidence intervals). MCC thresholds are selected post hoc on each evaluation split and are therefore optimistic; AUROC and EF are threshold-free.
+
+\subsection{Interpretability}
+
+Integrated gradients attribute the model output to input dimensions by
+\begin{equation}
+\mathrm{IG}_i(\mathbf{x}) \;=\; \big(x_i - x_i'\big)\times\int_{0}^{1}\frac{\partial\, g_\theta\big(\mathbf{x}' + \alpha(\mathbf{x}-\mathbf{x}')\big)}{\partial x_i}\,\mathrm{d}\alpha,
+\label{eq:ig}
+\end{equation}
+with $\mathbf{x}'$ the zero baseline and 64 integration steps.
+
+The calibration subspace dimensionality is quantified by counting overlaps between top-200 attribution and top-200 movement dimensions against a random expectation of $\approx 6$:
+\begin{equation}
+\delta_{\mathrm{overlap}} \;=\; |\mathcal{A}_{200} \cap \mathcal{M}_{200}| \;-\; 6,
+\label{eq:overlap}
+\end{equation}
+where $\delta_{\mathrm{overlap}} \approx 0$ indicates no detectable alignment between the two dimension sets.
+
+
+SHAP values use the DeepExplainer on the fused head, and permutation-style importance is contextualized against random-forest variable-importance methodology \citep{Strobl200783,Strobl200884}. Per-tower shares normalize each tower's absolute attribution mass to one. The physical-concept projection correlates the top 50 attributed dimensions with five physicochemical descriptors. Calibration-move analysis compares first-layer weight norms before and after calibration and measures overlap between the top 200 attribution and movement dimensions. L1 sparse surrogates with fewer than 15 nonzero rules reproduce model scores from the physicochemical block, with fidelity reported as AUROC against the model's own scores. One-hot amino-acid and CNN distillation probes test the same knowledge-recovery channel without pretrained embeddings.
+
+\subsection{Landscape and residue-rule analyses}
+
+Within-segment landscape skill is evaluated on the 171 segments with at least 40 variants using per-segment five-fold splits of a segment-local model, reporting per-segment AUROC and Spearman $\rho$. DMS denotes deep mutational scanning. The analysis also evaluates the grouped-trained global model on held-out mutations by in-silico mutagenesis (ISM), and compare predicted and observed effects relative to each segment's wildtype across annotated alanine-scan positions. Grouped-lens residue-removal scores re-embed mutated sequences through the ESM2-650M channel of the grouped-trained model on 8{,}360 held-out mutations. Public-epitope overlap is computed by exact string matching between PEDS wildtypes and VRC2 peptides \citep{Vita201821}.
+
+\subsection{Implementation}
+
+All models were implemented in PyTorch and scikit-learn \citep{Virtanen202071,Walt201478,Pedregosa201270}. Encoders were run locally from released checkpoints \citep{Elnaggar2021101,LinZeming202396,ElnaggarAhmed202395}. Analyses were executed in the EpiPrev environment (Python 3.10); every figure regenerates from source scripts that load the released result files directly, and a data-authenticity audit re-derives all headline numbers from per-sample prediction files; code and per-sample predictions will be deposited on acceptance.
+
+
+
+
+
+
+
+
+\section{Results}
+
+\subsection{A segment-grouped benchmark defines the evaluation regime}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Headline performance of EpiCENSUS.} Internal numbers use segment-grouped five-fold cross-validation; external numbers use the 80\% held-out splits after P3 transfer. EF@10 is the enrichment factor at a 10\% screening budget.}
+\label{tab:headline}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Layer & AUROC & MCC & Spearman $\rho$ & EF@10 \\
+\midrule
+Internal PEDS (segment-grouped) & 0.8615 & 0.5085 & 0.5510 & 5.50 \\
+Within-segment DMS (171 segments; segment-local oracle) & 0.9271 (median) & 0.4823 & 0.6827 (median) & 4.82 \\
+External VRC2 (held-out, n=5{,}781) & 0.8917 & 0.5698 & 0.6481 & 5.46 \\
+External VRC2 (clean, no PEDS overlap) & 0.8883 & 0.5587 & 0.6411 & 5.41 \\
+External MyImm (held-out, n=12{,}000) & 0.8597 & 0.4712 & 0.7565 & 3.66 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight]{Fig3_internal_benchmark.png}
+\caption{\textbf{Internal benchmark on the PEDS alanine-scan panel.} EpiCENSUS is evaluated on 46{,}070 peptides from 544 segments using segment-grouped five-fold cross-validation. (\textbf{A}) ROC curves for EpiCENSUS (hybrid), the fused-MLP head, Dolphyn-RF, the six-tower BLM concat, and HistGradBoost; BepiPred-3.0 and MHCFlurry-2.0 are shown as task-adjacent molecular reference curves; AUROC values at right (logistic diagonal dashed). (\textbf{B}) Precision--recall curves with cohort prevalence reference. (\textbf{C}) Decile calibration of EpiCENSUS and Dolphyn-RF against the diagonal. (\textbf{D}) Enrichment factor versus top-$K$ screening budget (EF$=1$ dashed). (\textbf{E}) Ranked lollipop of AUROC for all models on an axis broken at 0.53--0.70 (double-slash marks; the gold band marks the final model). (\textbf{F}) Composition ladder: biological-language-model (BLM) concat $+$ invariant bio features, $+$ 580 Dolphyn features (fused-MLP), $+$ three-way hybrid; teal chips give stepwise gains. (\textbf{G}) Raincloud (half-violin, box, and jittered points) of predicted scores for reactive versus non-reactive peptides, EpiCENSUS versus Dolphyn-RF. (\textbf{H}) MCC versus score threshold percentile; gold rings mark each curve's maximum. (\textbf{I}) Observed prevalence by predicted-score decile (bars: EpiCENSUS mean with 95\% CI; open circles: Dolphyn-RF; dashed line: prior). (\textbf{J}) ECDF of scores by class for EpiCENSUS and Dolphyn-RF. (\textbf{K}) Bootstrap 95\% CIs of AUROC deltas (EpiCENSUS minus baseline; 200 resamples). (\textbf{L}) Rank-slope of model ranks across AUROC, MCC, Spearman $\rho$, and EF@10.}
+\label{fig:fig3}
+\end{figure}
+
+We assembled the internal benchmark from the Public Epitope Dataset (PEDS), which measures antibody reactivity to 544 gut-phage protein segments in 439 healthy family members using PhIP-seq \citep{Larman2011130,J2015114}. Sliding three-codon alanine scans of each segment yield 46{,}070 peptides (84.7 variants per segment on average), each labeled by the fraction of the 439 samples that react above platform background (Table \ref{tab:cohorts}). Because the binary endpoint (top-quintile reactivity) is highly imbalanced within segments \citep{Johnson201987} and variants of one segment differ by as little as one codon, we adopted segment-grouped five-fold cross-validation: all variants of a segment reside in exactly one fold, mirroring the original authors' wildtype-level partition and eliminating near-duplicate leakage \citep{Kapoor2023leakage}.
+
+The split changes the apparent difficulty of the task: the same architecture reaches 0.9863 AUROC with row-wise splits and 0.8250--0.8256 when variants are grouped by segment. We therefore use segment-grouped evaluation throughout, so that performance reflects transfer across protein segments rather than recognition of near-duplicate variants \citep{Kapoor2023leakage,Biau201682,James201377}.
+
+EpiCENSUS reached 0.8615 AUROC on the grouped benchmark, with MCC 0.5085 and Spearman $\rho$ = 0.5510 (Table \ref{tab:headline}). The composition ladder shows how the prediction signal accumulates. The six-tower representation with invariant physicochemical features reached 0.8256, the fused head with handcrafted features reached 0.8521, and the final 70/15/15 blend reached 0.8615 (Figure \ref{fig:fig3}F). The gain therefore comes from combining complementary representations and predictors within the predefined model.
+
+Under the same grouped splits, EpiCENSUS improved on the source paper's feature set and random-forest baseline, reaching 0.8615 versus 0.8295 AUROC, with parallel gains in MCC and rank correlation (Table \ref{tab:baselines}). The comparison is task aligned because both models use cohort reactivity and the same segment-grouped protocol. The composition baselines and task-adjacent tools provide complementary reference points for the distinct prediction targets described above. At a 10\% screening budget, EpiCENSUS enriched reactive peptides by 5.5-fold over random selection (Figure \ref{fig:fig3}D).
+
+\subsection{Cross-platform transfer to the VRC2 viral cohort}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Direct task baselines under identical protocols.} Internal: segment-grouped five-fold CV. External: identical 20\% calibration and 80\% held-out splits. All models in this table use the cohort-reactivity label as the prediction target; AUROC values are reported to four decimal places.}
+\label{tab:baselines}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Model & Internal PEDS & External VRC2 & External MyImm \\
+\midrule
+\textbf{EpiCENSUS} & 0.8615 & 0.8917 & 0.8597 \\
+Dolphyn-RF (source paper) & 0.8295 & 0.8751 & 0.8235 \\
+RandomForest (composition) & 0.7997 & 0.8608 & 0.8078 \\
+HistGradBoost (composition) & 0.7821 & 0.8614 & 0.8067 \\
+HGB-emb (embedding-fed) & 0.8188 & 0.8898 & 0.8526 \\
+Ridge (composition) & 0.8312 & 0.8380 & 0.8377 \\
+MLP (composition) & 0.8356 & 0.8380 & 0.8474 \\
+SVM (composition) & 0.7746 & 0.8376 & 0.8449 \\
+kNN (composition) & 0.8123 & 0.8289 & 0.7587 \\
+Logistic (composition) & 0.8089 & 0.8247 & 0.8246 \\
+GaussianNB (composition) & 0.7934 & 0.8167 & 0.8037 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Task-adjacent molecular reference tools.} BepiPred-3.0 estimates intrinsic B-cell epitope propensity, whereas MHCFlurry-2.0 estimates allele-specific class-I peptide presentation. Both tools were evaluated zero-shot with the same peptide labels and held-out partitions, but are reported separately because neither produces a cohort-level antibody-immunoprevalence score. AUROC values are reported to four decimal places.}
+\label{tab:taskadjacent}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Reference tool & Internal PEDS & External VRC2 & External MyImm \\
+\midrule
+BepiPred-3.0 & 0.4864 & 0.4269 & 0.3440 \\
+MHCFlurry-2.0 & 0.4749 & 0.4149 & 0.5792 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two reference tools are intentionally interpreted through their molecular targets rather than as direct competitors. The low AUROCs indicates the cumulative effect of several mismatches between the molecular scores and the cohort endpoint. First, the label is different: BepiPred-3.0 ranks local sequence regions by intrinsic B-cell epitope propensity, whereas our label is the fraction of donors with detectable antibody reactivity, or its cohort-level binary summary. A peptide can therefore have sequence features associated with antibody binding yet be rarely recognized in a cohort because exposure history, immune repertoire, age, pathogen history and assay chemistry determine which antibodies are present and detectable. Conversely, a peptide with a modest intrinsic propensity can be frequently observed when it is shared by common exposures or is favoured by the particular display and measurement conditions. Second, MHCFlurry-2.0 addresses a different biological branch: it scores 9-mer presentation by specified MHC-I alleles, a property relevant to antigen processing and T-cell surveillance, rather than direct binding of circulating antibodies to the linear peptides measured here \citep{ODonnell2020mhcflurry2}. Presentation can consequently be informative molecular context without being a direct readout of antibody immunoprevalence.
+
+The score construction adds two further sources of misalignment. BepiPred is reduced from per-residue values to a peptide mean, which can dilute a short local peak that dominates recognition in a linear-peptide assay. MHCFlurry is reduced from window-level predictions to the maximum 9-mer score across three representative alleles, which emphasizes the best presenting window rather than the aggregate presentation of the peptide in the study population. This summary is not equivalent to integrating the multiple class-I alleles carried by each donor, population HLA frequencies, class-II presentation or downstream antibody recognition. The three-allele maximum also gives the same weight to an allele observed in a small fraction of the cohort and one that is common, unless an additional population-weighting step is introduced. Finally, both tools are used zero-shot: their molecular score distributions are not calibrated to the PEDS, VRC2 or MyImm donor labels, and the external cohorts change antigen composition, donor age, serological platform and exposure background. These layers explain why the same peptide can receive a high molecular score but a low cohort label, or the reverse, and why the resulting AUROCs can approach or cross the random-ranking line without implying that the underlying molecular predictors lack value.
+
+This separation gives the comparison a useful diagnostic role. The values in Table~\ref{tab:taskadjacent} quantify how far intrinsic epitope propensity and allele-specific presentation alone can travel toward cohort-level immunoprevalence when they are transferred without target-specific calibration or population aggregation. Their contribution is complementary rather than redundant: BepiPred supplies a sequence-level antibody-epitope prior for candidate interpretation, and MHCFlurry supplies allele-aware presentation context for hypotheses involving antigen processing. EpiCENSUS adds the cohort-level mapping that these scores do not contain by learning directly from donor reactivity and calibrating that mapping to the target population. Together, the two tables separate three questions: what molecular property a tool measures, how that property transfers to a donor-level serological label, and what additional information is gained by learning the sequence-to-cohort relationship.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.79\textheight]{Fig4_external_vrc2.png}
+\caption{\textbf{External validation on the VRC2 viral panel.} EpiCENSUS is evaluated with 20\% calibration and 80\% held-out data to test transfer across platforms. (\textbf{A}) ROC curves for EpiCENSUS, RandomForest and HistGradBoost, with BepiPred-3.0 and MHCFlurry-2.0 shown as task-adjacent molecular reference curves. (\textbf{B}) Precision--recall curves with prevalence reference. (\textbf{C}) Decile calibration, EpiCENSUS versus RandomForest. (\textbf{D}) ROC restricted to cytomegalovirus (CMV), Epstein-Barr virus (EBV), and enterovirus (Ent) peptides, with the full panel dashed. (\textbf{E}) Full-versus-clean dumbbell of AUROC, MCC, and Spearman $\rho$ (clean excludes 39 peptides matching PEDS wildtypes; clean points offset below for visibility). (\textbf{F}) Transfer ladder: zero-shot, naive continued pretraining, scratch, and the full P3 protocol; teal chips give stepwise gains. (\textbf{G}) Enrichment factor versus top-$K$ budget. (\textbf{H}) Ranked lollipop of AUROC for all evaluated models on an axis broken at 0.50--0.62. (\textbf{I}) Hexbin of observed versus predicted prevalence (PowerNorm-scaled counts; dashed diagonal). (\textbf{J}) Genus $\times$ metric value-in-bubble matrix (CMV/EBV/Ent rows; AUROC, MCC, $\rho$, EF@10 columns; bubble size and shade scale column-wise). }
+\label{fig:fig4}
+\end{figure}
+
+A useful immunoprevalence model must transfer when the peptides, antigens, donors, and measurement platform change. We therefore froze the pretrained encoder stack, calibrated on 20\% of VRC2, and evaluated on the held-out 80\% (the P3 protocol; Materials and Methods). VRC2 contains 7{,}226 viral peptides from a VirScan-style library profiled in a healthy-adult population, with CMV, EBV, and enterovirus represented \citep{J2015114,Walls202038,Lan202039,BushmanFrederic2021136,Cao2022143,Kairouz202080,Seow2020122,Sterlin202049}.
+
+EpiCENSUS reached 0.8917 AUROC on VRC2, with MCC 0.5698, Spearman $\rho$ = 0.6481, and EF@10 5.46 (Figure \ref{fig:fig4}A; (Table \ref{tab:headline})). Removing the 39 peptides that overlap PEDS wildtypes gave a similar AUROC of 0.8883, and performance was consistent across CMV, EBV, and enterovirus (Figure \ref{fig:fig4}D,I; (Table \ref{tab:genus})). EpiCENSUS also led the embedding-fed histogram-gradient-boosting baseline on VRC2 and MyImm (Table \ref{tab:baselines}). These results place the main advantage in cross-platform transfer and stable cohort-resolved interpretation.
+
+The transfer ladder separates representation from calibration (Figure \ref{fig:fig4}F). The internally pretrained model already reaches 0.7069 AUROC without target-cohort labels, indicating a transferable sequence signal. Calibration raises performance, and the complete P3 protocol reaches 0.8872 in the matched three-seed ablation pipeline, compared with 0.8832 for scratch calibration and 0.8654 for naive continued pretraining \citep{Ash2020warm}. Shrink-perturb therefore preserves the pretrained signal while allowing the decision geometry to adapt to the target cohort.
+
+\subsection{Replication in an independent infant cohort}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{VRC2 performance by viral genus.} All metrics computed on the 80\% held-out split of the VRC2 panel.}
+\label{tab:genus}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Genus & n & AUROC & MCC & EF@10 \\
+\midrule
+Cytomegalovirus & 3222 & 0.8759 & 0.4532 & 5.03 \\
+Lymphocryptovirus (EBV) & 1795 & 0.9077 & 0.6329 & 3.42 \\
+Enterovirus & 764 & 0.8642 & 0.6193 & 4.83 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.85\textheight]{Fig5_external_myimm.png}
+\caption{\textbf{External replication on an independent infant cohort.} The cohort provides a cross-age-group test of the calibration protocol. (\textbf{A}) ROC curves for EpiCENSUS and RandomForest, with MHCFlurry-2.0 and BepiPred-3.0 shown as task-adjacent molecular reference curves. (\textbf{B}) Precision--recall curves. (\textbf{C}) Decile calibration. (\textbf{D}) Ranked lollipop of AUROC with the final model highlighted. (\textbf{E}) Model $\times$ metric value-in-bubble matrix (EpiCENSUS, RF, MHCFlurry, BP3 rows; AUROC, MCC, $\rho$, EF@10 columns). (\textbf{F}) Raincloud of predicted scores by class, EpiCENSUS versus RandomForest. (\textbf{G}) MCC versus threshold percentile; gold rings mark maxima. (\textbf{H}) Hexbin of observed versus predicted prevalence. (\textbf{I}) Observed prevalence by predicted-score decile with 95\% CIs. (\textbf{J}) Bootstrap 95\% CIs of AUROC deltas versus baselines. (\textbf{K}) ECDF of scores by class. }
+\label{fig:fig5}
+\end{figure}
+
+We repeated the protocol on MyImm, a 15{,}000-peptide panel profiled in an infant cohort (Table \ref{tab:cohorts}). EpiCENSUS reached 0.8597 AUROC, with MCC 0.4712, Spearman $\rho$ = 0.7565, and EF@10 3.66, giving the highest AUROC among the evaluated models (Figure \ref{fig:fig5}A,D; (Table \ref{tab:baselines})). Observed prevalence increased across predicted-score deciles, reaching 0.90 in the top decile compared with a cohort mean of 0.63, while the cumulative-gain curve concentrated reactive peptides within the highest-scoring fraction (Figure \ref{fig:fig5}F,I). Together with VRC2, these results show that the framework transfers across platforms, cohorts, and antigenic domains.
+\subsection{Ablation analysis of the architectural components}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Ablation summary on VRC2 (3-seed mean $\pm$ s.d.).} Each row re-runs the full pipeline with one component changed. $\Delta$ is relative to the full P3 six-tower model (AUROC 0.8872).}
+\label{tab:ablations}
+\small
+\begin{tabular}{lrc}
+\toprule
+Configuration & VRC2 AUROC & $\Delta$ vs full \\
+\midrule
+Full P3 (six towers, inv.\ 27 bio, gentle calibration) & 0.8872 $\pm$ 0.0011 & -- \\
+$-$ any single tower (best / worst of six) & 0.8846 / 0.8822 & $-$0.0026 to $-$0.0050 \\
+Single strongest tower (ESM2-650M) & 0.8711 & $-$0.0161 \\
+No physicochemical block & 0.8871 & $-$0.0001 \\
+All 30 physicochemical features & 0.8867 & $-$0.0005 \\
+Naive continued pretraining (no shrink-perturb) & 0.8654 & $-$0.0218 \\
+Scratch (no pretraining) & 0.8832 & $-$0.0040 \\
+$+$ rank-auxiliary loss & 0.8846 & $-$0.0026 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.82\textheight]{Fig6_ablations.png}
+\caption{\textbf{Ablation analysis identifies complementary contributions within the ensemble.} (\textbf{A}) Single-tower AUROC for six towers trained and calibrated identically on VRC2 and MyImm; dashed lines mark the full six-tower models. (\textbf{B}) Drop-one tower $\Delta$AUROC versus the full model on VRC2. (\textbf{C}) Drop-one tower $\Delta$MCC on VRC2. (\textbf{D}) $\Delta$MCC versus the full model on MyImm. (\textbf{E}) Physicochemical-block ablation (no bio / invariant 27 / all 30) on both cohorts. (\textbf{F}) Transfer-protocol waterfall on VRC2: naive continued pretraining, $+$shrink-perturb, and the full P3 protocol. (\textbf{G}) Hybrid blend-weight candidates on the internal benchmark. (\textbf{H}) Single-tower AUROC versus approximate encoder scale. (\textbf{I}) Rank-auxiliary loss: P3 with versus without the auxiliary term. (\textbf{J}) Row-split versus segment-grouped internal AUROC. (\textbf{K}) Seed standard deviation of AUROC across configurations. (\textbf{L}) Spearman $\rho$ across transfer protocols for both cohorts.}
+\label{fig:fig6}
+\end{figure}
+
+The analysis tests tower composition, physicochemical features, training objective, and transfer protocol (Figure \ref{fig:fig6}; (Table \ref{tab:ablations})). Single-tower models span 0.851--0.871 AUROC on VRC2, and removing any tower reduces performance by 0.003--0.005. The same complementarity appears on MCC and MyImm, showing that the ensemble integrates signal that is distributed across the encoder stack (Figure \ref{fig:fig6}A--D).
+
+The 27 domain-invariant physicochemical features match the larger blocks on both external cohorts, supporting a compact representation (Figure \ref{fig:fig6}E). The transfer waterfall separates the protocol components: shrink-perturb raises the matched three-seed result from 0.8654 to 0.8832 before gentle calibration reaches 0.8872. The 70/15/15 blend selected on the internal benchmark provides the final hybrid configuration, and seed variation remains below 0.004 AUROC across configurations (Figure \ref{fig:fig6}F--L).
+
+\subsection{A stable attribution profile across cohorts}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=1.00\textheight,keepaspectratio]{Fig7_interpretability.png}
+\caption{\textbf{Interpretability reveals a stable attribution profile across cohorts.} (\textbf{A}) Tower $\times$ context value-in-bubble matrix of integrated-gradients attribution shares (\%) across six contexts (hfc, VRC2, CMV, EBV, Ent, MyI). (\textbf{B}) IG versus SHAP per-tower shares with context-wise concordance. (\textbf{C}) Mean absolute correlation of the top-50 attributed dimensions with five physicochemical properties across contexts. (\textbf{D}) Per-genus attribution profiles. (\textbf{E}) Per-tower calibration-move norms and first-layer weight changes. (\textbf{F}) Overlap of top-200 attribution and top-200 calibration-moved dimensions versus the random expectation. (\textbf{G}) L1 surrogate fidelity with nonzero rule counts. (\textbf{H}) Signed L1 rule weights on VRC2. (\textbf{I}) Pearson correlation matrix of six context attribution profiles. (\textbf{J}) Top-10 dimensions by mean SHAP magnitude on VRC2, coloured by tower.}
+\label{fig:fig7}
+\end{figure}
+
+Integrated gradients and SHAP reveal a stable attribution profile across the internal benchmark, VRC2, its three genera, and MyImm \citep{Sundararajan201756,Lundberg201757,Samek202165}. ESM2-3B contributes 37--41\% of attribution mass, followed by ESM2-650M, ProtT5-XL, Ankh, ESM2-150M, and ESM2-35M (Figure \ref{fig:fig7}A). IG and SHAP agree closely across contexts, and the full tower profile remains highly correlated between contexts (Figure \ref{fig:fig7}B,I). The same ranking is preserved when the internal benchmark is trained with row-wise or segment-grouped splits.
+
+The attributed dimensions map onto hydrophobicity, polarity, aromaticity, net charge, and length in context-dependent combinations (Figure \ref{fig:fig7}C). Sparse L1 surrogates reproduce model scores with 0.942--0.952 AUROC using 4--12 nonzero rules, providing a compact description of the learned physicochemical signal (Figure \ref{fig:fig7}G,J).
+
+Calibration changes the decision geometry while preserving the attribution profile. The weight change is distributed across towers, and the overlap between the top calibration-moved and attribution dimensions remains close to the random expectation in both VRC2 and MyImm (Figure \ref{fig:fig7}E,F). This separation links the stable zero-shot signal to the transfer gains from gentle cohort calibration.
+
+\subsection{Within-segment landscapes and residue preferences}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.74\textheight]{Fig8_discovery.png}
+\caption{\textbf{Landscape analysis: the model internalizes biologically grounded antibody-epitope rules.} (\textbf{A}) Composite distribution of within-segment landscape AUROC over 171 segments (beeswarm strip, quartile box, peak-normalized density; dashed chance line; solid median line). (\textbf{B}) ECDF of per-segment Spearman $\rho$ with the median marked. (\textbf{C}) Hexbin of predicted versus observed codon-level effects (27{,}913 comparisons; dashed diagonal). (\textbf{D}) Ranked residue-removal effects from grouped-lens ISM (gold rings: transferable K/C/R/L/I/V group; held-out AUROC of the 650M-channel model in the axis label). (\textbf{E}) Mean residue-removal effect for the transferable cationic/branched group versus the aromatic W/M pair under the grouped and row-level lenses. (\textbf{F}) Codon-position profile of the absolute predicted effect (median and P5--P90 band). (\textbf{G}) Per-segment AUROC versus segment size, colored by per-segment $\rho$. (\textbf{H}) Rank-rank readout of the largest segment (rank by observed prevalence versus rank by model score). (\textbf{I}) VRC2 genus composition as count bubbles. (\textbf{J}) Peak-normalized score ridgelines for PEDS-wildtype-matching peptides and remaining VRC2 peptides with median bars and the median-shift chip. (\textbf{K}) EpiCENSUS score versus aromatic-plus-hydrophobic fraction with binned means. (\textbf{L}) Decile calibration within CMV, EBV, and enterovirus peptides.}
+\label{fig:fig8}
+\end{figure}
+
+Within the 171 segments with at least 40 variants, a within-segment five-fold model ranks held-out variants with median AUROC 0.9271 (IQR 0.84--0.97; (Figure \ref{fig:fig8}A)). The grouped-trained global model reaches 0.8314 AUROC on held-out mutations by in-silico mutagenesis, while predicted scores track within-segment prevalence with median Spearman $\rho$ = 0.683 (Figure \ref{fig:fig8}B). Predicted and observed alanine-scan effects are positively aligned across 27{,}913 variant--codon comparisons (Spearman $\rho$ = 0.1425; (Figure \ref{fig:fig8}C)). The per-position profile and the largest-segment rank readout further support a structured within-segment signal (Figure \ref{fig:fig8}F--H).
+
+Residue removal converts the landscape into a transferable preference hierarchy, K$>$C$>$R$>$L/I/V, with a grouped-lens signal enriched for charged and branched-hydrophobic residues (Figure \ref{fig:fig8}D,E). The sparse surrogate and distillation analyses show that this signal is expressed through pretrained embeddings rather than composition alone (Figure \ref{fig:fig7}G; \citep{JainSarthak201958,Gawlikowski202366,Abdar202190}).
+
+Among PEDS wildtypes represented in VRC2, matching peptides receive higher EpiCENSUS scores than the remaining VRC2 peptides (median shift +0.76; (Figure \ref{fig:fig8}J)). Per-genus calibration preserves the probabilistic meaning of the score (Figure \ref{fig:fig8}L), linking the internal phageome benchmark to public-epitope prioritization in human virology \citep{J2015114,Larman2011130}.
+
+
+
+
+
+
+
+\section{Discussion}
+
+EpiCENSUS frames population-level antibody immunoprevalence as a sequence-to-cohort problem. The endpoint is not intrinsic epitope propensity or presentation by one HLA allele; it summarizes antibody recognition across donors with different HLA backgrounds, exposure histories and immune repertoires. Segment-grouped evaluation and the two external cohorts indicate that sequence-related signal is retained when peptides, donors and serological platforms change \citep{Larman2011130,J2015114,Ash2020warm,Sundararajan201756,Lundberg201757}. This capability is specific and testable: a small calibration panel can connect peptide sequence to cohort-relative antibody recognition.
+
+That task boundary sets how software comparisons should be interpreted. BepiPred-3.0 estimates sequence-level B-cell epitope propensity, whereas MHCFlurry-2.0 estimates presentation for specified alleles and peptide windows \citep{CliffordJoakim202219,ODonnell2020mhcflurry2}. Their numerical gap reflects differences in prediction target, biological pathway, aggregation level and calibration; it does not assess the tools against their intended objectives. BepiPred supplies a sequence-level antibody-epitope prior, while MHCFlurry supplies allele-aware presentation context; neither records whether antibodies to that sequence were generated in the sampled donors. Per-residue averaging, maximum-window selection, the three-allele summary and zero-shot transfer further separate their scores from a donor-level prevalence label. EpiCENSUS learns the cohort mapping directly from donor reactivity and calibrates it to the target population.
+
+Together, the transfer and ablation results define a modular architecture. Pretrained encoders provide a reusable sequence representation, while shrink-perturb calibration adapts the decision geometry to a new cohort without retraining the encoder stack. Drop-one analyses indicate that the towers contribute distinct information, and the stable attribution profile suggests that calibration changes the cohort-specific decision layer more than the sequence-reading signal \citep{Ash2020warm,HayesThomas202594,Hie2023111,Rives2021esm,Brandes2022106}. Within-segment predictions and residue-level preferences extend this signal from cohort ranking to experimentally testable antibody-prevalence landscapes \citep{DoudMichael201604,Starr202005,Greaney202111,Larman2011130,J2015114}.
+
+The framework supports a focused serosurveillance workflow: sequence models prioritize peptides before laboratory measurement. At a 10\% screening budget, the score enriches reactive peptides by up to 5.5-fold, while the landscape and public-epitope analyses provide biological hypotheses for follow-up. The present claim is limited to cohort-relative reactivity measured with linear-peptide assays: labels reflect display chemistry, and attribution identifies model-used sequence features without establishing causal binding mechanisms. A prospective cross-platform study using bead-based or full-length-antigen assays, with HLA composition and population structure recorded as covariates, would test how broadly this sequence-to-cohort formulation transfers \citep{Sundararajan201756,Lundberg201757,Larman2011130,J2015114,Walls202038,Lan202039,Vita201821,Fleri201734,Dhanda201935}.
+
+\section{Conclusion}
+
+EpiCENSUS defines population-level antibody immunoprevalence as a sequence-to-cohort prediction task and addresses it with a calibrated, explainable protein language model ensemble. EpiCENSUS transfers across cohorts and serological platforms, ranks peptides for focused screening, and exposes residue-level sequence signals that can guide follow-up experiments. At a 10\% screening budget, it enriches reactive peptides by up to 5.5-fold, supporting a practical route to epitope-prioritized serosurveillance \citep{Larman2011130,J2015114,Erbelding201852,Pardi201854,Vatti201755,Crotty2015tfh,Pollard2021vaccinology}.
+
+
+
+
+\section*{Conflict of Interest Statement}
+The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.
+
+\section*{Author Contributions}
+[To be completed by the authors.]
+
+\section*{Ethics statement}
+The PEDS, VRC2, and MyImm datasets were collected under protocols approved by the respective institutional review boards of the original studies, with written informed consent from all adult participants and from parents or guardians of infant participants. All data were analyzed de-identified.
+
+\section*{Data availability}
+All per-sample prediction files, result files, and source scripts that regenerate every figure and headline number will be deposited in a public repository (Zenodo) upon acceptance. The PEDS dataset is available from the original publication \citep{Larman2011130,J2015114}; VRC2 and MyImm processed peptide panels and their provenance will be released with the code.
+
+\section*{Funding}
+[To be completed by the authors.]
+
+\section*{Acknowledgments}
+[To be completed by the authors.]
+
+\phantomsection
+\bibliographystyle{Frontiers-Harvard}
+\bibliography{references}
+
+\end{document}
