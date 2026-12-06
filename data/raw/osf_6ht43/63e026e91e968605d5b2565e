@@ -1,0 +1,402 @@
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/effectOfSex/VAEs_SpeciesXsex.csv")
+head(data)
+lapply(1:nrow(data), function(X) X+1)
+head(data)
+unlist(lapply(1:nrow(data), function(X) testbinom(data[X,"male"],(data[X,"male"]+data[X,"female"]))))
+testbinom=function(m,t){#
+	p=19/(19+46)#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/effectOfSex/VAEs_SpeciesXsex.csv")#
+unlist(lapply(1:nrow(data), function(X) testbinom(data[X,"male"],(data[X,"male"]+data[X,"female"]))))
+unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))
+m=data[X,"male"],t=(data[X,"male"]+data[X,"female"])
+X=1;m=data[X,"male"];t=(data[X,"male"]+data[X,"female"])
+m
+t
+testbinom(m,t)
+m/t
+testbinom=function(m,t){#
+	p=19/(19+46)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/effectOfSex/VAEs_SpeciesXsex.csv")#
+unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))
+plot(-log(Ps,10))
+length(P)
+length(Ps)
+0.05/48
+log(0.05/48,10)
+testbinom=function(m,t){#
+	p=19/(19+46)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/effectOfSex/VAEs_SpeciesXsex.csv")#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))
+Ps
+data
+data[,2]
+data[,3]
+data[,4]
+data[,3]+data[,4]
+which(data[,3]+data[,4]>0)
+testbinom=function(m,t){#
+	p=19/(19+46)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/effectOfSex/VAEs_SpeciesXsex.csv")#
+data=data[which(data[,3]+data[,4]>0),]#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))
+Ps
+data[,"male"]/(data[,"male"]+data[,"female"])
+data[,"male"]/(data[,"male"]+data[,"female"])/(19/(19+46))
+19/(19+46)
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))#
+FCs=data[,"male"]/(data[,"male"]+data[,"female"])/(19/(19+46))
+plot(FCs,-log(Ps,10))
+data[,2]
+data[,3]+data[,4]
+cbind(data[,2],data[,3]+data[,4])
+cbind(data[,2],Ps)
+data[,3]+data[,4]
+cex=log(data[,3]+data[,4],10)
+cex
+cex=log(1+data[,3]+data[,4],10)
+cex
+cex=log(1+data[,3]+data[,4],10)
+testbinom=function(m,t){#
+	p=19/(19+46)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/effectOfSex/VAEs_SpeciesXsex.csv")#
+data=data[which(data[,3]+data[,4]>0),]#
+#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))#
+FCs=data[,"male"]/(data[,"male"]+data[,"female"])/(19/(19+46))			#address#
+plot(FCs,-log(Ps,10),cex=log(1+data[,3]+data[,4],10))
+testbinom=function(m,t){#
+	p=19/(19+46)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/effectOfSex/VAEs_SpeciesXsex.csv")#
+data=data[which(data[,3]+data[,4]>0),]#
+#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))#
+FCs=data[,"male"]/(data[,"male"]+data[,"female"])/(19/(19+46))			#address#
+plot(FCs,-log(Ps,10),cex=log(1+data[,3]+data[,4],10));abline(v=1,lty="dashed")
+10^-1.3
+testbinom=function(m,t){#
+	p=19/(19+46)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/effectOfSex/VAEs_SpeciesXsex.csv")#
+data=data[which(data[,3]+data[,4]>0),]#
+#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))#
+FCs=data[,"male"]/(data[,"male"]+data[,"female"])/(19/(19+46))			#address#
+plot(FCs,-log(Ps,10),cex=log(1+data[,3]+data[,4],10));abline(v=1,lty="dashed");abline(h=1.3,lty="dashed")
+testbinom=function(m,t){#
+	p=19/(19+46)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/effectOfSex/VAEs_SpeciesXsex.csv")#
+data=data[which(data[,3]+data[,4]>0),]#
+#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))#
+FCs=(data[,"male"]/(data[,"male"]+data[,"female"]))-(19/(19+46))			#address#
+plot(FCs,-log(Ps,10),cex=log(1+data[,3]+data[,4],10));abline(v=1,lty="dashed");abline(h=1.3,lty="dashed")
+testbinom=function(m,t){#
+	p=19/(19+46)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/effectOfSex/VAEs_SpeciesXsex.csv")#
+data=data[which(data[,3]+data[,4]>0),]#
+#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))#
+FCs=(data[,"male"]/(data[,"male"]+data[,"female"]))-(19/(19+46))			#address#
+plot(FCs,-log(Ps,10),cex=log(1+data[,3]+data[,4],10));abline(v=0,lty="dashed");abline(h=1.3,lty="dashed")
+10^-0.5
+log(1+data[,3]+data[,4],10))
+log(1+data[,3]+data[,4],10)
+FCs
+Ps
+max(Ps)
+-log(Ps,10)
+max(-log(Ps,10))
+min(-log(Ps,10))
+10^-0.2
+plot(FCs,-log(Ps,10),cex=log(1+data[,3]+data[,4],10));abline(v=0,lty="dashed");abline(h=1.3,lty="dashed")
+plot(FCs,-log(Ps,10),cex=1);abline(v=0,lty="dashed");abline(h=1.3,lty="dashed")
+FCs
+-log(Ps,10)
+plot(FCs,-log(Ps,10))
+plot(FCs[1:10],-log(Ps,10)[1:10])
+plot(FCs[1:20],-log(Ps,10)[1:20])
+plot(FCs[1:20],-log(Ps,10)[1:20],cex=0.2)
+FCs
+sort(FCs)
+plot(sort(FCs))
+plot(FCs,-log(Ps,10),cex=log(1+data[,3]+data[,4],10));abline(v=0,lty="dashed");abline(h=1.3,lty="dashed")
+testbinom=function(m,t){#
+	p=19/(19+46)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/effectOfSex/VAEs_SpeciesXsex.csv")#
+data=data[which(data[,3]+data[,4]>0),]#
+#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))#
+FCs=(data[,"male"]/(data[,"male"]+data[,"female"]))-(19/(19+46))			#address#
+plot(FCs,-log(Ps,10),cex=log(1+data[,3]+data[,4],10),xlab="fraction male (observed-expected)",ylab="-log10(P-value)");abline(v=0,lty="dashed");abline(h=1.3,lty="dashed")
+data
+data[,2]
+text(FCs,-log(Ps,10),data[,2])
+testbinom=function(m,t){#
+	p=19/(19+46)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/effectOfSex/VAEs_SpeciesXsex.csv")#
+data=data[which(data[,3]+data[,4]>0),]#
+#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))#
+FCs=(data[,"male"]/(data[,"male"]+data[,"female"]))-(19/(19+46))			#address#
+plot(FCs,-log(Ps,10),cex=log(1+data[,3]+data[,4],10),xlab="fraction male (observed-expected)",ylab="-log10(P-value)")#
+abline(v=0,lty="dashed")#
+abline(h=1.3,lty="dashed")#
+text(FCs,-log(Ps,10),data[,2],cex=0.2)
+plot(FCs,-log(Ps,10),cex=log(1+data[,3]+data[,4],10),xlab="fraction male (observed-expected)",ylab="-log10(P-value)")#
+abline(v=0,lty="dashed")#
+abline(h=1.3,lty="dashed")#
+text(FCs,0.2-log(Ps,10),data[,2],cex=0.2)
+plot(FCs,-log(Ps,10),cex=log(1+data[,3]+data[,4],10),xlab="fraction male (observed-expected)",ylab="-log10(P-value)")#
+abline(v=0,lty="dashed")#
+abline(h=1.3,lty="dashed")#
+text(FCs,0.1-log(Ps,10),data[,2],cex=0.2)
+plot(FCs,-log(Ps,10),ylim=c(0,2.7),cex=log(1+data[,3]+data[,4],10),xlab="fraction male (observed-expected)",ylab="-log10(P-value)")#
+abline(v=0,lty="dashed")#
+abline(h=1.3,lty="dashed")#
+text(FCs,0.1-log(Ps,10),data[,2],cex=0.2)
+plot(FCs,-log(Ps,10),ylim=c(0,2.7),cex=log(1+data[,3]+data[,4],10),xlab="fraction male (observed-expected)",ylab="-log10(P-value)")#
+abline(v=0,lty="dashed")#
+abline(h=1.3,lty="dashed")#
+text(FCs-0.05,0.1-log(Ps,10),data[,2],cex=0.25)
+which(-log(Ps,10)>1.3)
+plot(FCs,-log(Ps,10),ylim=c(0,2.7),cex=log(1+data[,3]+data[,4],10),xlab="fraction male (observed-expected)",ylab="-log10(P-value)")#
+abline(v=0,lty="dashed")#
+abline(h=1.3,lty="dashed")#
+selected=which(-log(Ps,10)>1.3)#
+text(FCs[selected]-0.05,0.1-log(Ps,10)[selected],data[selected,2],cex=0.25)
+data
+1+5+9+11+17+15+7
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogData.R")#
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogGlobalData.R")#
+S=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotations/PV2species.csv",head=F)
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/dotbox.R")
+P1=grep("040718|040695|070259|070262|070390|070630|070663|071153",colnames(I1events))#
+NP1=grep("040718|040695|070259|070262|070390|070630|070663|071153",colnames(I1events),invert=TRUE)#
+P2=grep("040718|040695|070259|070262|070390|070630|070663|071153",colnames(I2events))#
+NP2=grep("040718|040695|070259|070262|070390|070630|070663|071153",colnames(I2events),invert=TRUE)#
+P3=grep("040718|040695|070259|070262|070390|070630|070663|071153",colnames(I3events))#
+NP3=grep("040718|040695|070259|070262|070390|070630|070663|071153",colnames(I3events),invert=TRUE)#
+P4=grep("040718|040695|070259|070262|070390|070630|070663|071153",colnames(I4events))#
+NP4=grep("040718|040695|070259|070262|070390|070630|070663|071153",colnames(I4events),invert=TRUE)#
+par(mfrow=c(1,4))#
+dotbox(apply(I1events[,NP1],2,sum),apply(I1events[,P1],2,sum),jitter=0.3,names=c("nonProg","Prog"),ylab="#VAEs")#
+wilcox.test(apply(I1events[,NP1],2,sum),apply(I1events[,P1],2,sum))#
+dotbox(apply(I2events[,NP2],2,sum),apply(I2events[,P2],2,sum),jitter=0.3,names=c("nonProg","Prog"),ylab="#VAEs")#
+wilcox.test(apply(I2events[,NP2],2,sum),apply(I2events[,P2],2,sum))#
+dotbox(apply(I3events[,NP3],2,sum),apply(I3events[,P3],2,sum),jitter=0.3,names=c("nonProg","Prog"),ylab="#VAEs")#
+wilcox.test(apply(I3events[,NP3],2,sum),apply(I3events[,P3],2,sum))#
+dotbox(apply(I4events[,NP4],2,sum),apply(I4events[,P4],2,sum),jitter=0.3,names=c("nonProg","Prog"),ylab="#VAEs")#
+wilcox.test(apply(I4events[,NP4],2,sum),apply(I4events[,P4],2,sum))
+dotbox(apply(I1events[,NP1],2,sum)+apply(I2events[,NP2],2,sum)+apply(I3events[,NP3],2,sum)+apply(I4events[,NP4],2,sum),apply(I1events[,P1],2,sum)+apply(I2events[,P2],2,sum)+apply(I3events[,P3],2,sum)+apply(I4events[,P4],2,sum),names=c("nonProg","Prog"),ylab="#VAEs")
+par(mar=c(2,2,2,1.3))#
+par(mfrow=c(1,2))#
+#
+###############sex################
+#
+testbinom=function(m,t){#
+	p=19/(19+46)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/RscriptsManuscript/suppFigScripts/TBProgressionSexbySpecies/VAEs_SpeciesXsex.csv")#
+data=data[which(data[,3]+data[,4]>0),]#
+#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))#
+FCs=(data[,"male"]/(data[,"male"]+data[,"female"]))-(19/(19+46))			#address#
+#
+selected=which(-log(Ps,10)>1.3)#
+cols=rep("black",length(Ps));cols[selected]="red"#
+plot(FCs,-log(Ps,10),ylim=c(0,2.7),cex=log(1+data[,3]+data[,4],10),xlab="fraction male (observed-expected)",ylab="-log10(P-value)",col=cols)#
+abline(v=0,lty="dashed")#
+abline(h=1.3,lty="dashed")#
+#text(FCs[selected]-0.05,0.1-log(Ps,10)[selected],data[selected,2],cex=0.25)#
+###############progression################
+par(mar=c(2,1.3,2,2))#
+#
+testbinom=function(m,t){#
+	p=8/(8+57)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/RscriptsManuscript/suppFigScripts/TBProgressionSexbySpecies/VAEs_SpeciesXprog.csv")#
+data=data[which(data[,3]+data[,4]>0),]#
+#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"P"],t=(data[X,"P"]+data[X,"NP"]))))#
+FCs=(data[,"P"]/(data[,"P"]+data[,"NP"]))-(8/(8+57))			#address#
+#
+selected=which(-log(Ps,10)>1.3)#
+cols=rep("black",length(Ps));cols[selected]="red"#
+plot(FCs,-log(Ps,10),ylim=c(0,2.7),cex=log(1+data[,3]+data[,4],10),xlab="fraction progressor (observed-expected)",ylab="-log10(P-value)",col=cols,xlim=c(-0.3,0.9))#
+abline(v=0,lty="dashed")#
+abline(h=1.3,lty="dashed")#
+#text(FCs[selected]-0.05,0.1-log(Ps,10)[selected],data[selected,2],cex=0.25)
+par(mar=c(2,2,2,1.3))#
+par(mfrow=c(1,2))#
+#
+###############sex################
+#
+testbinom=function(m,t){#
+	p=19/(19+46)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/RscriptsManuscript/suppFigScripts/TBProgressionSexbySpecies/VAEs_SpeciesXsex.csv")#
+data=data[which(data[,3]+data[,4]>0),]#
+#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))#
+FCs=(data[,"male"]/(data[,"male"]+data[,"female"]))-(19/(19+46))			#address#
+#
+selected=which(-log(Ps,10)>1.3)#
+cols=rep("black",length(Ps));cols[selected]="red"#
+plot(FCs,-log(Ps,10),ylim=c(0,5),cex=log(1+data[,3]+data[,4],10),xlab="fraction male (observed-expected)",ylab="-log10(P-value)",col=cols)#
+abline(v=0,lty="dashed")#
+abline(h=1.3,lty="dashed")#
+#text(FCs[selected]-0.05,0.1-log(Ps,10)[selected],data[selected,2],cex=0.25)#
+###############progression################
+par(mar=c(2,1.3,2,2))#
+#
+testbinom=function(m,t){#
+	p=8/(8+57)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/RscriptsManuscript/suppFigScripts/TBProgressionSexbySpecies/VAEs_SpeciesXprog.csv")#
+data=data[which(data[,3]+data[,4]>0),]#
+#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"P"],t=(data[X,"P"]+data[X,"NP"]))))#
+FCs=(data[,"P"]/(data[,"P"]+data[,"NP"]))-(8/(8+57))			#address#
+#
+selected=which(-log(Ps,10)>1.3)#
+cols=rep("black",length(Ps));cols[selected]="red"#
+plot(FCs,-log(Ps,10),ylim=c(0,5),cex=log(1+data[,3]+data[,4],10),xlab="fraction progressor (observed-expected)",ylab="-log10(P-value)",col=cols,xlim=c(-0.3,0.9))#
+abline(v=0,lty="dashed")#
+abline(h=1.3,lty="dashed")#
+#text(FCs[selected]-0.05,0.1-log(Ps,10)[selected],data[selected,2],cex=0.25)
+par(mar=c(2,2,2,1.3))#
+par(mfrow=c(1,2))#
+#
+###############sex################
+#
+testbinom=function(m,t){#
+	p=19/(19+46)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/RscriptsManuscript/suppFigScripts/TBProgressionSexbySpecies/VAEs_SpeciesXsex.csv")#
+data=data[which(data[,3]+data[,4]>0),]#
+#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))#
+FCs=(data[,"male"]/(data[,"male"]+data[,"female"]))-(19/(19+46))			#address#
+#
+selected=which(-log(Ps,10)>1.3)#
+cols=rep("black",length(Ps));cols[selected]="red"#
+plot(FCs,-log(Ps,10),ylim=c(0,2.2),cex=log(1+data[,3]+data[,4],10),xlab="fraction male (observed-expected)",ylab="-log10(P-value)",col=cols)#
+abline(v=0,lty="dashed")#
+abline(h=1.3,lty="dashed")#
+#text(FCs[selected]-0.05,0.1-log(Ps,10)[selected],data[selected,2],cex=0.25)#
+###############progression################
+par(mar=c(2,1.3,2,2))#
+#
+testbinom=function(m,t){#
+	p=8/(8+57)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/RscriptsManuscript/suppFigScripts/TBProgressionSexbySpecies/VAEs_SpeciesXprog.csv")#
+data=data[which(data[,3]+data[,4]>0),]#
+#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"P"],t=(data[X,"P"]+data[X,"NP"]))))#
+FCs=(data[,"P"]/(data[,"P"]+data[,"NP"]))-(8/(8+57))			#address#
+#
+selected=which(-log(Ps,10)>1.3)#
+cols=rep("black",length(Ps));cols[selected]="red"#
+plot(FCs,-log(Ps,10),ylim=c(0,2.2),cex=log(1+data[,3]+data[,4],10),xlab="fraction progressor (observed-expected)",ylab="-log10(P-value)",col=cols,xlim=c(-0.3,0.9))#
+abline(v=0,lty="dashed")#
+abline(h=1.3,lty="dashed")#
+#text(FCs[selected]-0.05,0.1-log(Ps,10)[selected],data[selected,2],cex=0.25)
+par(mar=c(2,2,2,1.3))#
+par(mfrow=c(1,2))#
+#
+###############sex################
+#
+testbinom=function(m,t){#
+	p=19/(19+46)#
+	if(t>0){#
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}#
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}#
+	if(t==0){return(1)}}#
+data=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/RscriptsManuscript/suppFigScripts/TBProgressionSexbySpecies/VAEs_SpeciesXsex.csv")#
+data=data[which(data[,3]+data[,4]>0),]#
+#
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))#
+FCs=(data[,"male"]/(data[,"male"]+data[,"female"]))-(19/(19+46))			#address#
+#
+selected=which(-log(Ps,10)>1.3)#
+cols=rep("black",length(Ps));cols[selected]="red"#
+plot(FCs,-log(Ps,10),ylim=c(0,2.2),cex=log(1+data[,3]+data[,4],10),xlab="fraction male (observed-expected)",ylab="-log10(P-value)",col=cols)#
+abline(v=0,lty="dashed")#
+abline(h=1.3,lty="dashed")#
+#text(FCs[selected]-0.05,0.1-log(Ps,10)[selected],data[selected,2],cex=0.25)
+Ps
+species
+selected
+nrow(dat)
+nrow(data)
+data[selected]
+data
+data[selected,]
+cbind(data[selected,],Ps)
+cbind(data[selected,],t(Ps))
+data[selected,]
+Ps
+cbind(data[selected,],Ps[selected])
+cbind(data[selected,],FCs[selected])
+data

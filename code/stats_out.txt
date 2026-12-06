@@ -1,0 +1,26 @@
+Total citep: 151
+Unique keys: 146
+Refs: 54
+Equations: 12
+Invalid keys: 12
+INVALID KEYS:
+  Ahn2022survey
+  Beauchene2022155
+  Hastie2001150
+  Horton2012protein
+  Kirkpatrick2017forgetting
+  Lovell2003structure
+  Ragotte2021156
+  Richardson2002protein
+  Samaey2022154
+  Venturelli2019continual
+  Xia2020overcoming
+  Xu2015114
+Unconverted author-year: 0
+Unused bib keys: 27
+  Introduction: citep=26, ref=0
+  Results: citep=12, ref=52
+  Discussion: citep=91, ref=1
+  Materials and methods: citep=15, ref=1
+  Conclusion: citep=7, ref=0
+Table dashes (potential missing): ~0

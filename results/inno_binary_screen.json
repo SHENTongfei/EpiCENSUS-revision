@@ -1,0 +1,26 @@
+[
+  {
+    "tag": "baseline_MLP",
+    "AUROC": 0.6780879220305448
+  },
+  {
+    "tag": "arch_ensemble(mlp+ft)",
+    "AUROC": 0.6819374239829037
+  },
+  {
+    "tag": "FeatureTrans_alone",
+    "AUROC": 0.6769971219175234
+  },
+  {
+    "tag": "domain_invariant_select",
+    "AUROC": 0.6789591912428304
+  },
+  {
+    "tag": "domain_curriculum_binary",
+    "AUROC": 0.6788921705341932
+  },
+  {
+    "tag": "combined_all",
+    "AUROC": 0.6764459146689292
+  }
+]

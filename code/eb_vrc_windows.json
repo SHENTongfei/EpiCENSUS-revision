@@ -1,0 +1,11 @@
+{
+  "_comment": "EB config: VRC 15-mer windows for window-aggregation external test. GPU.",
+  "python": "C:/Users/TS/.conda/envs/EpiPrev/python.exe",
+  "output_root": "C:/EpiPrev/data/external/vrc7k/embeddings/windows15",
+  "towers": {
+    "ankh_base": {"kind": "ankh", "dim": 768,  "heads": 12, "weight": "C:/PLM/models/ankh_base", "dtype": "bfloat16"}
+  },
+  "datasets": {
+    "vrcwin": {"type": "fasta", "path": "C:/EpiPrev/data/external/vrc7k/vrc7k_windows15.fasta", "expected_rows": 260136}
+  }
+}

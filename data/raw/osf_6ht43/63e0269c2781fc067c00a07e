@@ -1,0 +1,39 @@
+WD=file.path(getwd(), "dataAndCode/")
+data=read.csv(file=file.path(WD,"data", "MyImmunity", "scores_MyImmunity.csv"),head=T)
+input=read.csv(file=file.path(WD,"data", "MyImmunity", "counts_annotated_MyImmunity.csv"),head=T)
+
+source(file.path(WD,"functions", "annotatePV.R"))
+source(file.path(WD,"functions", "getsamplesabovedonorthreshold.R"))
+source(file.path(WD,"functions", "getLE.R"))
+source(file.path(WD,"functions", "spaghetti.R"))
+
+PV1speciesannotation=read.csv(file=file.path(WD,"data", "MyImmunity", "PV1_annot_tax.csv"),head=T)
+input[,"annotation"]=PV1speciesannotation[,"species"]
+
+selectedpeptides=which(apply(data,1,max)>2.2)
+data=data[selectedpeptides,]
+input=input[selectedpeptides,]
+annotatePV()
+
+pdf(file.path(WD,"outputs", "Fig5c.pdf"),3,5)
+par(mfrow=c(4,1));par(mar=c(2,2,1,1))
+substring="P3_"
+timepoints=getsamplesabovedonorthreshold(colnames(data)[grep(substring,colnames(data))])
+LE=getLE("138948",c("P3_10.7.19_P6.5E_expt8","P3_10.17.19_P6.5F_expt8"))
+plot=spaghetti(timepoints,peptides=LE,norm="spline",medianline="green",colors="gray",ymax=7)
+
+substring="P21"
+timepoints=getsamplesabovedonorthreshold(colnames(data)[grep(substring,colnames(data))])
+LE=getLE("11983",c("P21_7.6.19_3.12D_expt11","P21_7.13.19_3.12E_expt11"))
+plot=spaghetti(timepoints,peptides=LE,norm="spline",medianline="green",colors="gray",ymax=7)
+
+substring="P10"
+timepoints=getsamplesabovedonorthreshold(colnames(data)[grep(substring,colnames(data))])
+LE=getLE("147711",c("P10_6.24.19_3.7D_expt11","P10_7.15.19_4.5A_expt13"),threshold=2.5)
+plot=spaghetti(timepoints,peptides=LE,norm="spline",medianline="green",colors="gray",ymax=7)
+
+substring="P16"
+timepoints=getsamplesabovedonorthreshold(colnames(data)[grep(substring,colnames(data))])
+LE=getLE("10376",c("P16_11.4.19_7.1F_expt13","P16_12.3.19_7.4A_expt13"))
+plot=spaghetti(timepoints,peptides=LE,norm="spline",medianline="green",colors="gray",ymax=7)
+dev.off()

@@ -1,0 +1,110 @@
+WD=file.path(getwd(), "dataAndCode/")
+source(file.path(WD,"functions", "normPV.R"))
+source(file.path(WD,"functions", "annotatePV.R"))
+source(file.path(WD,"functions", "runPSEA.R"))
+source(file.path(WD,"functions", "MaxDeltabySpline.R"))
+source(file.path(WD,"functions", "splinenorm.R"))
+library(stringr)
+
+normPV(file.path(WD,"data", "SISCAPA", "counts_annotated_SISCAPA.csv"))
+annotatePV()
+
+base=2;offset=3
+
+datain=read.table(file=file.path(WD,"data", "SISCAPA", "Zscores_SISCAPA.tsv"),head=T,sep="\t",row.names=1)
+data1=base^offset+datain[order(row.names(datain)),]
+data1[data1<1]=1
+data=log(data1,base)-offset
+
+S=read.csv(file=file.path(WD,"data", "PV2species.csv"),head=F)
+
+############scatterplots############
+
+donor18=c("X534_8.16.2008_SISCAPA_2D","X542_9.8.2008_SISCAPA_2E","X552_11.10.2009_SISCAPA_2F","X573_3.28.2011_SISCAPA_2G","X579_5.4.2011_SISCAPA_2H","X580_6.10.2011_SISCAPA_3A","X619_2.14.2012_SISCAPA_3B","X623_3.24.2012_SISCAPA_3C","X627_8.8.2012_SISCAPA_3D","X635_10.26.2012_SISCAPA_3E","X648_2.22.2013_SISCAPA_3F","X658_6.24.2013_SISCAPA_3G","X661_9.30.2013_SISCAPA_3H","X664_11.3.2013_SISCAPA_4A","X671_1.4.2014_SISCAPA_4B","X698_8.5.2014_SISCAPA_4C","X706_9.19.2014_SISCAPA_4D","X886_3.6.2015_SISCAPA_4H","X898_5.29.2015_SISCAPA_5A","X904_9.2.2015_SISCAPA_5B","X907_9.22.2015_SISCAPA_5C","X935_1.13.2016_SISCAPA_5D","X1534_6.18.2016_SISCAPA_7H","X1539_8.20.2016_SISCAPA_8A","X1546_9.30.2016_SISCAPA_8B","X1566_2.27.2017_SISCAPA_8C")
+
+############PSEA############
+allpairs=cbind(donor18[4:25],donor18[5:26])
+thresh=0.5; minES=0.5; minP=1e-5; enrichmentMetric="NES"; pMetric="p.adjust" #enrichmentMetric="enrichmentScore"
+Ptable=mat.or.vec(nrow(S),nrow(allpairs));colnames(Ptable)=apply(allpairs,1,paste,collapse="_");row.names(Ptable)=S[,2]
+EStable=mat.or.vec(nrow(S),nrow(allpairs));colnames(EStable)=apply(allpairs,1,paste,collapse="_");row.names(EStable)=S[,2]
+CEtable=mat.or.vec(nrow(S),nrow(allpairs));colnames(CEtable)=apply(allpairs,1,paste,collapse="_");row.names(CEtable)=S[,2]
+APtable=mat.or.vec(nrow(S),nrow(allpairs));colnames(APtable)=apply(allpairs,1,paste,collapse="_");row.names(APtable)=S[,2]
+
+for (paircounter in 1:nrow(allpairs)){
+
+###fit spline
+maxDelta=MaxDeltabySpline(allpairs[paircounter,1],allpairs[paircounter,2])
+maxZ=maxDelta[[1]];deltaZ=maxDelta[[2]];SSx=maxDelta[[3]];SSy=maxDelta[[4]]
+
+###runPSEA
+outtable=runPSEA(maxZ,deltaZ,threshold=thresh)
+if (nrow(outtable)>0){
+	EStable[match(outtable[,"ID"],row.names(EStable)),paircounter]=outtable[,enrichmentMetric]
+	Ptable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=-log(outtable[,pMetric],10)
+	CEtable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=outtable[,"core_enrichment"]
+	APtable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=outtable[,"alltestedpeptides"]}
+print(paircounter)
+}
+
+###### analysis of MassSpec data
+MS=read.csv(file=file.path(WD,"data", "SISCAPA", "MSdata_SISCAPA.csv"),head=T)
+subject="S-18";subjectindeces=which(MS[,"Short.subject.code"]==subject)
+MSdates=paste0(substring(MS[subjectindeces,"Date.of.Collection"],nchar(MS[subjectindeces,"Date.of.Collection"])-1,nchar(MS[subjectindeces,"Date.of.Collection"])),"/",substring(MS[subjectindeces,"Date.of.Collection"],1,nchar(MS[subjectindeces,"Date.of.Collection"])-3))
+X=as.Date(MSdates)-as.Date(min(MSdates))
+
+pdf(file.path(WD,"outputs", "Fig5a.pdf"),3,6)
+par(mar=c(0.2,2,0.2,1));par(mfrow=c(9,1))
+for (analyte in c("CRP","SAA","MPO","IgM")){
+Y=log(MS[subjectindeces,analyte],2)
+
+if(analyte=="CRP"){threshold=1.66};if(analyte=="SAA"){threshold=1.66};if(analyte=="MPO"){threshold=0.66};if(analyte=="IgM"){threshold=0.17}
+
+abovethreshold=which(Y>threshold)
+cols=rep("black",length(Y));cexs=rep(0,length(Y))
+cols[abovethreshold[union(which(diff(abovethreshold)==1),which(diff(abovethreshold)==1)+1)]]="red"
+cexs[abovethreshold[union(which(diff(abovethreshold)==1),which(diff(abovethreshold)==1)+1)]]=1
+
+plot(X,Y,type="o",ylab=analyte,xlab="days since first sample",cex=cexs,pch=16,col=cols,xaxt="n");abline(h=threshold,lty="dashed",col="red")}
+
+
+######PepSeq data
+
+#####convert PepSeq sample dates
+focalsamples=colnames(data)[which(colnames(data) %in% donor18)][4:26]
+dates=unlist(lapply(str_split(focalsamples,"_"),function(X) X[2]))
+dates2=paste(substring(dates,nchar(dates)-3),substring(dates,1,nchar(dates)-5),sep=".")
+dates3=gsub("\\.","-",dates2)
+X=as.Date(dates3)-as.Date("2011-01-01")
+
+#####plot
+
+datatouse=splinenorm(colnames(data[,focalsamples]),indata=data[,focalsamples])
+PF3=unlist(str_split(CEtable["11216","X573_3.28.2011_SISCAPA_2G_X579_5.4.2011_SISCAPA_2H"],"/"))
+plot(X,apply(datatouse[which(input[,"library_member"] %in% PF3),focalsamples],2,mean),type="o",xlim=c(0,2424),ylim=c(0,2),cex=0,xaxt="n",col="gray")
+axis(3,at=X,labels=FALSE,tck=-0.1)
+
+Norovirus=unlist(str_split(CEtable["11983","X619_2.14.2012_SISCAPA_3B_X623_3.24.2012_SISCAPA_3C"],"/"))
+plot(X,apply(datatouse[which(input[,"library_member"] %in% Norovirus),focalsamples],2,mean),type="o",xlim=c(0,2424),ylim=c(0,2.5),cex=0,xaxt="n",col="green")
+axis(3,at=X,labels=FALSE,tck=-0.1)
+
+RhC=unlist(str_split(CEtable["463676","X635_10.26.2012_SISCAPA_3E_X648_2.22.2013_SISCAPA_3F"],"/"))
+plot(X,apply(datatouse[which(input[,"library_member"] %in% RhC),focalsamples],2,mean),type="o",xlim=c(0,2424),ylim=c(0,1.5),cex=0,xaxt="n",col="cyan")
+axis(3,at=X,labels=FALSE,tck=-0.1)
+
+Flu=unlist(str_split(CEtable["11320","X1546_9.30.2016_SISCAPA_8B_X1566_2.27.2017_SISCAPA_8C"],"/"))
+plot(X,apply(datatouse[which(input[,"library_member"] %in% Flu),focalsamples],2,mean),type="o",xlim=c(0,2424),ylim=c(0,1.75),cex=0,col="blue")
+axis(3,at=X,labels=FALSE,tck=-0.1)
+
+dev.off()
+
+###testing length of elevations
+focalvirus=PF3;baseline="X573_3.28.2011_SISCAPA_2G"
+#focalvirus=Norovirus;baseline="X619_2.14.2012_SISCAPA_3B"
+#focalvirus=RhC;baseline="X635_10.26.2012_SISCAPA_3E"
+L=lapply(1:length(focalsamples), function(X) datatouse[which(input[,"library_member"] %in% focalvirus),focalsamples[X]])
+names(L)=focalsamples
+unlist(lapply(1:length(focalsamples),function(X) t.test(L[[baseline]],L[[X]],paired=TRUE,alternative="less")$p.value))
+
+
+###CRP spike v viral infection correlation
+fisher.test(matrix(c(4,5,0,13),nrow=2))$p.value

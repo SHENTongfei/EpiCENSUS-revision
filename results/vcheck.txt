@@ -1,0 +1,6 @@
+0.8597 in body: True
+0.8478 in body: False
+0.8597 in tables: True
+0.8478 in tables: True
+Table3 EpiCENSUS: \textbf{EpiCENSUS} & 0.8615 & 0.8917 & 0.8478 \\
+FOUND 0.8597 in results\final_p3_externals.json [MyImm_ensemble]

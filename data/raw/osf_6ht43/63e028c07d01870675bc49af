@@ -1,0 +1,1 @@
+fetchUniprot=function(UID){command=paste("curl https://rest.uniprot.org/uniprotkb/",noquote(UID),".fasta -s | awk 'NR!=1' | tr -d '\n'",sep="");return(system(command,intern=TRUE))}

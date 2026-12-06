@@ -1,0 +1,15 @@
+{
+  "no_lenfeat": {
+    "internal_cv_auroc": 0.7286197221322155,
+    "internal_std": 0.004191674516432063,
+    "vrc_auroc": 0.4861394434256052,
+    "vrc_mcc": 0.0025234457759951766
+  },
+  "lenfeat": {
+    "internal_cv_auroc": 0.726939797975857,
+    "internal_std": 0.00417454877703906,
+    "vrc_auroc": 0.48171818447141856,
+    "vrc_mcc": 0.0015978990901460266
+  },
+  "dolphyn_published_vrc_auroc": 0.5806667479521428
+}

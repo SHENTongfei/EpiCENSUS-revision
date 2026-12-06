@@ -1,0 +1,12 @@
+{
+  "_comment": "GPU embed remaining towers for VRC: esm2_3B, esm2_8M. Plus esm_c/esm3 need SDK not EB.",
+  "python": "C:/Users/TS/.conda/envs/EpiPrev/python.exe",
+  "output_root": "C:/EpiPrev/data/vrc_embeddings",
+  "towers": {
+    "esm2_3B":  {"kind":"esm","dim":2560,"heads":20,"weight":"C:/PLM/models/esm2_3B","dtype":"float16"},
+    "esm2_8M":  {"kind":"esm","dim":320,"heads":20,"weight":"C:/Users/TS/.cache/huggingface/hub/models--facebook--esm2_t6_8M_UR50D/snapshots/main","dtype":"float16"}
+  },
+  "datasets": {
+    "vrc": {"type":"fasta","path":"C:/EpiPrev/data/vrc_immunoprev.fasta","expected_rows":7226}
+  }
+}

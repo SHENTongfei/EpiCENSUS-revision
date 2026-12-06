@@ -1,0 +1,119 @@
+##############################SUB-SPECIES#########################
+library(stringr)
+WD=file.path(getwd(), "dataAndCode/")
+source(file.path(WD,"functions", "loadTBprogData.R"))
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5
+source(file.path(WD,"functions", "loadTBprogGlobalData.R"))
+source(file.path(WD,"functions","fetchUniprot.R"))
+source(file.path(WD,"functions", "runMSA.R"))
+source(file.path(WD,"functions", "getkmers.R"))
+
+k=7
+species="FluA"		# focal species: FluA or enteroD
+plot="MSA"			# Important--- set plot variable: "MSA" and species variable "enteroD" for Fig4a or "strain" for Fig4b
+
+if (plot=="MSA"){pdf(file.path(WD,"outputs", "Fig4a.pdf"),10,5)}
+if (plot=="strain"){pdf(file.path(WD,"outputs", "Fig4b.pdf"),5,5)}
+
+####enteroD
+if (species=="enteroD"){
+focalspecies="138951"
+selectedevents=colnames(ESbyPtable)[intersect(grep("D000",colnames(ESbyPtable)),which(ESbyPtable[focalspecies,]<0))]
+
+proteintable=mat.or.vec(3,4);colnames(proteintable)=c("Gene","UID","seq","MSAseq")
+proteintable[,"Gene"]=c("Polyprotein","Polyprotein","Polyprotein")
+proteintable[,"UID"]=c("Q68T42","P32537","P32537")
+proteintable[,"seq"]=unlist(lapply(proteintable[,2],function(X) fetchUniprot(X)))
+source(file.path(WD,"functions", "EVD94.R"));proteintable[3,3]=EVD94
+proteintable[,"MSAseq"]=runMSA(proteintable[,3])
+
+refkmers=lapply(proteintable[,"seq"],function(X) getkmers(X,k))
+
+layout(matrix(c(1,2,3,4,4),nrow=5,ncol=1,byrow=TRUE))
+par(mar=c(0.2,0.2,0.2,0.2))
+ymax=0.35}
+
+
+####influenza
+if (species=="fluA"){
+focalspecies="11320"
+selectedevents=c(intersect(colnames(ESbyPtable)[which(ESbyPtable[focalspecies,]>0)],colnames(ESbyPtable)[which(substring(colnames(ESbyPtable),9,12)=="D000")]), intersect(colnames(ESbyPtable)[which(ESbyPtable[focalspecies,]>0)],colnames(ESbyPtable)[which(substring(colnames(ESbyPtable),9,12)=="D180")]))
+
+proteintable=mat.or.vec(10,4);colnames(proteintable)=c("Gene","UID","seq","MSAseq")
+proteintable[,"Gene"]=c("HA","NA","M1","NP","NS1","HA","NA","M1","NP","NS1")
+proteintable[,"UID"]=c("Q6WG00","Q7TG96","Q1K9M9","Q1K9N2","Q1K9M7","W0RXT2","B4URC8","Q0PEM7","C9S3S7","B2BUJ3")
+proteintable[,"seq"]=unlist(lapply(proteintable[,2],function(X) fetchUniprot(X)))
+for (n in 1:5) {proteintable[c(n,n+5),"MSAseq"]=runMSA(c(proteintable[n,"seq"],proteintable[n+5,"seq"]))}
+refkmers=lapply(proteintable[c(1,6),"seq"],function(X) getkmers(X,k))
+#refkmers=lapply(paste0(proteintable[c(1,6),"seq"],proteintable[c(2,7),"seq"]),function(X) getkmers(X,k))
+
+
+relativeProteinSizes=round(nchar(proteintable[1:5,"MSAseq"])/50,0)
+sizes=c(rep(1:15,rep(relativeProteinSizes,3)),rep(11:15,relativeProteinSizes))
+layout(matrix(sizes,nrow=4,ncol=length(sizes)/4,byrow=TRUE))
+par(mar=c(0.2,0.2,0.2,0.2))
+ymax=0.2}
+
+
+####list responsive peptides
+responsivepeptides=vector("list",length(selectedevents))
+names(responsivepeptides)=selectedevents
+for (event in selectedevents){responsivepeptides[[event]]=substring(input[which(input[,"library_member"] %in% str_split(CEtable[focalspecies,event],"/")[[1]]),"peptide"],1,30)}
+
+
+##################MSA plots##################
+if (plot=="MSA"){
+source(file.path(WD,"functions", "traceidentity.R"))
+k=7;seqtouse="MSAseq"
+
+for (n in 1:nrow(proteintable)){
+protein=proteintable[n,seqtouse]
+listedkmers=lapply(responsivepeptides, function(X) unique(getkmers(X,k)))
+locatematches=function(kmers,protein){return(unlist(lapply(kmers,function(X) gregexpr(X,protein)[[1]][1])))}
+startpositions=lapply(lapply(listedkmers,function(X) locatematches(X,protein)),function(X) setdiff(X,-1))
+
+allpositions=startpositions
+for (m in 1:k) {allpositions=mapply(c,allpositions,lapply(startpositions,function(X) X+m-1),SIMPLIFY=FALSE)}
+allpositions=lapply(allpositions,function(X) unique(sort(X)))
+
+plot(1:nchar(protein),rep(1,nchar(protein)),col="white",yaxt="n",xaxt="n",ylab="",xlab="")
+countedpositions=plyr::count(unlist(allpositions))
+percentages=100*countedpositions[,2]/length(selectedevents)
+library(viridis)
+pallet=viridis(85)
+abline(v=countedpositions[,1],col=pallet[percentages])}
+
+par(mar=c(2,0.2,0.2,0.2))
+
+if(species=="fluA"){for (n in 1:5){plot(traceidentity(proteintable[n,"MSAseq"],proteintable[n+5,"MSAseq"]),ylim=c(0,1),type="l",yaxt="n")}}
+if(species=="enteroD"){plot(traceidentity(proteintable[1,"MSAseq"],proteintable[2,"MSAseq"]),ylim=c(0,1),type="l",yaxt="n")}
+}
+
+##################dominant-strain plots##################
+if (plot=="strain"){
+
+par(mfrow=c(2,1))
+if(species=="fluA") {layout(matrix(c(1,2,2,2,2,2),ncol=1,byrow=TRUE));xmax=60;xmaxall=500;cols=colorRampPalette(c("cyan","blue"))(5)[c(1,3)]}
+if(species=="enteroD") {layout(matrix(c(1,2,2,2),ncol=1,byrow=TRUE));xmax=120;xmaxall=800;cols=colorRampPalette(c("orange","purple"))(3)}
+
+peptidesALL=substring(input[which(input$annotation==focalspecies),"peptide"],1,30)
+kmersALL=getkmers(peptidesALL,k)
+uniquerefkmers=lapply(1:length(refkmers),function(X) setdiff(refkmers[[X]],unlist(refkmers[setdiff(1:length(refkmers),X)])))
+
+librarykmercounts=unlist(lapply(1:length(refkmers),function(Y) length(intersect(kmersALL,uniquerefkmers[[Y]]))))
+par(mar=c(2,2,0,2))
+barplot(cbind(c(librarykmercounts)),xlim=c(0,xmaxall),col=cols,border=cols,ylab="",horiz=TRUE,cex.axis=2.5)
+
+tabulatedkmerCounts=mat.or.vec(length(selectedevents),length(refkmers));row.names(tabulatedkmerCounts)=selectedevents
+for (event in selectedevents){
+peptidesENRICHED=substring(input[which(input[,"library_member"] %in% str_split(CEtable[focalspecies,event],"/")[[1]]),"peptide"],1,30)
+kmersENRICHED=getkmers(peptidesENRICHED,k)
+tabulatedkmerCounts[event,]=unlist(lapply(1:length(refkmers),function(Y) length(intersect(kmersENRICHED,uniquerefkmers[[Y]]))))}
+
+season=rep(0,nrow(tabulatedkmerCounts));season[grep("D000",row.names(tabulatedkmerCounts))]=1
+tabulatedkmerCounts=tabulatedkmerCounts[order(season,apply(tabulatedkmerCounts,1,sum)),]
+barplot(t(tabulatedkmerCounts),xlim=c(0,xmax),col=cols,border=cols,xlab="",yaxt="n",horiz=TRUE,cex.axis=2.5)
+unlist(lapply(1:nrow(tabulatedkmerCounts),function(X) fisher.test(rbind(librarykmercounts,tabulatedkmerCounts[X,]))$p.value))
+}
+
+dev.off()

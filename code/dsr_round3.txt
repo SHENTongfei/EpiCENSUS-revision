@@ -1,0 +1,55 @@
+=== DSR AUDIT ROUND 3: Innovation Support ===
+
+--- Novelty Claims ---
+  first to predict: 0 occurrence(s)
+  no method currently: 0 occurrence(s)
+  remains unexplored: 1 occurrence(s)
+    "remains unexplored"
+  not been tested: 1 occurrence(s)
+    "has not been tested"
+
+--- Contribution Claims ---
+  Contribution-related terms: 0
+  ✓ Explicit contribution list present
+
+--- Baseline Comparison ---
+  ✓ Dolphyn-RF (0.8295) compared and defeated
+  ✓ BepiPred-3.0 (0.6295) compared and defeated
+  ✓ MHCFlurry-2.0 (0.4149) compared and defeated
+
+--- Mechanistic Insights ---
+  attribution lens: 6 mention(s) ✓
+  transferable: 10 mention(s) ✓
+  dissociation: 5 mention(s) ✓
+  residue-level rules: 5 mention(s) ✓
+  public epitope: 7 mention(s) ✓
+  within-segment landscape: 4 mention(s) ✓
+
+--- Evidence Support for Innovations ---
+  multi-encoder fusion: 11 support mention(s) ✓
+  shrink-perturb transfer: 9 support mention(s) ✓
+  attribution-calibration dissociation: 7 support mention(s) ✓
+  within-segment landscapes: 7 support mention(s) ✓
+  residue-level rules: 7 support mention(s) ✓
+
+--- Pre-empting Counter-arguments ---
+  data leakage concern: 13 address(es) ✓
+  cohort-specific bias: 11 address(es) ✓
+  overfitting concern: 40 address(es) ✓
+  black box concern: 9 address(es) ✓
+
+--- Claim Strength Calibration ---
+  demonstrates: 7 use(s)
+  establishes: 0 use(s)
+  proves: 0 use(s)
+  shows: 14 use(s)
+  suggests: 2 use(s)
+  indicates: 0 use(s)
+  may: 0 use(s)
+  could: 4 use(s)
+
+=== INNOVATION SUPPORT SUMMARY ===
+Key innovations documented: 5/5 ✓
+Baseline comparisons: All defeated ✓
+Counter-arguments addressed: Yes ✓
+Claim strength: Balanced (strong + modest claims) ✓

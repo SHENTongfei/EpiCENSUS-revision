@@ -1,0 +1,28 @@
+Introduction: citep=19, ref=0, words=740
+Results: citep=8, ref=0, words=2127
+Discussion: citep=9, ref=0, words=784
+Materials and methods: citep=22, ref=0, words=1077
+Conclusion: citep=0, ref=0, words=137
+TOTAL: citep=58, ref=0
+UNCITED: '(Dolphyn-RF, 0.8295)'
+UNCITED: '(median within-segment AUROC 0.9271)'
+UNCITED: '(Spearman $\\rho$ = 0.1425, $n$ = 27{,}913 codon-level comparisons, $p$ = 1.8$\\times$10$^{-126}$)'
+UNCITED: '(Kolaskar and Tongaonkar, 1990; Larsen et al., 2006; Saha and Raghava, 2006; Chen et al., 2007; Ponomarenko and Bourne, 2008; Kringelum et al., 2012; Sanchez-Trincado et al., 2017)'
+UNCITED: '(median AUROC 0.9271)'
+UNCITED: '(Matthews correlation coefficient [MCC] 0.5085, Spearman $\\rho$ = 0.5510)'
+UNCITED: '(MCC 0.4340, $\\rho$ = 0.5098)'
+UNCITED: '(MCC 0.5698, $\\rho$ = 0.6481, enrichment factor at 10\\% [EF@10] 5.46)'
+UNCITED: '(support vector machine 0.7928, HistGradientBoosting 0.7858, multilayer perceptron 0.7829, logistic regression 0.7523, k-nearest neighbors 0.7521, ridge 0.7475, Gaussian naive Bayes 0.7130)'
+UNCITED: '(BepiPred-3.0 0.6295, MHCFlurry 0.4149)'
+UNCITED: '(MCC 0.4712, $\\rho$ = 0.7565, EF@10 3.66)'
+UNCITED: '(random forest, 0.7230)'
+UNCITED: '(HistGradientBoosting 0.6501, MHCFlurry 0.579, logistic regression 0.417, BepiPred-3.0 0.344)'
+UNCITED: '($-$0.0026)'
+UNCITED: '(+0.0000)'
+UNCITED: '(0.7069 on VRC2)'
+UNCITED: '(median AUROC 0.9271 across 171 segments)'
+UNCITED: '($\\rho$ = 0.1425, $n$ = 27{,}913)'
+UNCITED: '(0.9863 vs 0.8250 AUROC)'
+UNCITED: '(Jain and Wallace, 2019; Adebayo et al., 2018; Samek et al., 2021)'
+UNCITED: '(held-out AUROC 0.8314)'
+Figure refs: ['Figure 3', 'Figure 4', 'Figure 5', 'Figure 6', 'Figure 7', 'Figure 8']

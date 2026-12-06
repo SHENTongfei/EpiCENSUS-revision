@@ -1,0 +1,5 @@
+esm2_150M    shape=(3456, 640) miss=0 AUROC=0.6715±0.0035
+esm2_35M     shape=(3456, 480) miss=0 AUROC=0.6910±0.0020
+esm2_650M    shape=(3456, 1280) miss=0 AUROC=0.7159±0.0020
+prot_bert    shape=(3456, 1024) miss=0 AUROC=0.5000±0.0000
+ankh_base    shape=(3456, 768) miss=0 AUROC=0.7343±0.0013

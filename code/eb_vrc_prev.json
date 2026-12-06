@@ -1,0 +1,12 @@
+{
+  "_comment": "VRC external embedding, best-2 towers (prot_t5_xl, esm2_650M) for hfc->VRC migration probe. GPU.",
+  "python": "C:/Users/TS/.conda/envs/EpiPrev/python.exe",
+  "output_root": "C:/EpiPrev/data/vrc_embeddings",
+  "towers": {
+    "prot_t5_xl": {"kind": "t5", "dim": 1024, "heads": 16, "weight": "C:/PLM/models/prot_t5_xl", "dtype": "bfloat16"},
+    "esm2_650M":  {"kind": "esm", "dim": 1280, "heads": 20, "weight": "C:/PLM/models/esm2_650M", "dtype": "float16"}
+  },
+  "datasets": {
+    "vrc": {"type": "fasta", "path": "C:/EpiPrev/data/vrc_immunoprev.fasta", "expected_rows": 7226}
+  }
+}

@@ -1,0 +1,11 @@
+OURS: BLM-6tower concat (20%->80%) External-MyImm 0.8597220838513593
+BepiPred-3.0 (zero-shot) External-MyImm 0.3440442326678387
+MHCFlurry-2.0 (zero-shot, 9mer max) External-MyImm 0.5792197837816895
+classical: Ridge External-MyImm 0.42029107521770925
+classical: LogReg_L2 External-MyImm 0.41697977398503244
+classical: RandomForest External-MyImm 0.7230095956734198
+classical: SVM_RBF External-MyImm 0.6168468428266123
+classical: HistGradBoost External-MyImm 0.6500724976840176
+classical: KNN_k15 External-MyImm 0.523656898894486
+classical: MLP_sk_64_32 External-MyImm 0.6559504054612212
+classical: GaussianNB External-MyImm 0.42282326201007203

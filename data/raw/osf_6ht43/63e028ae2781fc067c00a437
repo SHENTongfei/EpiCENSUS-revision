@@ -1,0 +1,29 @@
+spagplot=function(species,subjects,title=TRUE,ymax=4){
+
+source(file.path(WD,"functions", "splinenorm.R"))
+
+names=lapply(subjects,function(X) c(paste0(X,"_D000.Pro_PV2T"),paste0(X,"_D180.Pro_PV2T"),paste0(X,"_D360.Pro_PV2T"),paste0(X,"_D540.Pro_PV2T")))
+Zlist=lapply(names,function(X) data[,X])
+Slist=lapply(1:length(Zlist),function(X) splinenorm(colnames(Zlist[[X]]),indata=Zlist[[X]]))
+names(Zlist)=subjects;names(Slist)=subjects
+
+library(stringr)
+focalpeptides=setdiff(str_split(paste(CEbyPtable[as.character(species),grep(subject,colnames(CEbyPtable))],collapse="/"),"/")[[1]],"0")
+toplot=Slist[[subject]][focalpeptides,]
+print(length(focalpeptides))
+
+
+if(title==TRUE){main=paste(S[grep(species,S[,2]),1],"\nsubject#",gsub("X","",subject))}
+if(title==FALSE){main=""}
+plot(1,xlim=c(0,540),ylim=c(0,ymax),col="white",xlab="",main=main,cex.main=2,cex.axis=2,yaxt="n")
+Axis(side=2,labels=FALSE)
+Axis(side=1,labels=FALSE)
+
+segments(rep(0,nrow(toplot)),toplot[,1],rep(180,nrow(toplot)),toplot[,2],col="gray")
+segments(rep(180,nrow(toplot)),toplot[,2],rep(360,nrow(toplot)),toplot[,3],col="gray")
+segments(rep(360,nrow(toplot)),toplot[,3],rep(540,nrow(toplot)),toplot[,4],col="gray")
+segments(0,median(toplot[,1]),180,median(toplot[,2]),col="green",lwd=5)
+segments(180,median(toplot[,2]),360,median(toplot[,3]),col="green",lwd=5)
+segments(360,median(toplot[,3]),540,median(toplot[,4]),col="green",lwd=5)
+
+abline(v=c(0,180,360,540),lty="dashed")}

@@ -1,0 +1,31 @@
+=== HUMANIZE: Remove AI Writing Patterns ===
+Input: C:\EpiPrev\manuscript\final_paper\body_fixed_polished.tex
+Original: 61583 chars, 6525 words
+  Replaced "at unprecedented scale" (1x) -> ""
+  Replaced "a central question" (1x) -> "a question"
+  Replaced "deserve emphasis" (1x) -> "matter"
+  Replaced "strikingly stable" (1x) -> "stable"
+
+--- Rule of Three Check ---
+  Found 6 three-item lists (review for AI pattern)
+
+--- Negative Parallelism Check ---
+  Found 0 "not just...but also" patterns
+
+--- Vague Attribution Check ---
+
+--- Hedging Check ---
+
+--- Filler Phrase Check ---
+
+--- Sentence Length ---
+  Average: 29.7 words/sentence
+  Min: 6, Max: 88
+  ⚠ Long sentences detected (>50 words) - consider splitting
+
+--- Post-Humanize Validation ---
+  citep: 133
+  unique: 136
+  invalid: 0
+
+Saved: C:\EpiPrev\manuscript\final_paper\body_fixed_humanized.tex

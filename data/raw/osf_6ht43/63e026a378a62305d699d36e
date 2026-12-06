@@ -1,0 +1,111 @@
+#######Figure 2a#######
+
+WD=file.path(getwd(), "dataAndCode/")
+library(gplots)
+source(file.path(WD,"functions", "loadTBprogData.R"))
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5
+source(file.path(WD,"functions", "loadTBprogGlobalData.R"))
+S=read.csv(file=file.path(WD, "data", "PV2species.csv"),head=F)
+
+plottype="1interval"
+
+pdf(file.path(WD,"outputs", "Fig2a.pdf"),10,7)
+
+if(plottype=="3interval"){
+toplot=ESbyPtable[union(which(apply(ESbyPtable,1,max)>0),which(apply(ESbyPtable,1,min)<0)),]
+decreasingDonorlist=substring(names(eventSums)[order(eventSums,decreasing=TRUE)],1,7)
+colOrder=unlist(lapply(decreasingDonorlist,function(X) grep(X,colnames(toplot))))
+toplotordered=as.matrix(toplot[order(-apply(toplot,1,function(X) length(which(X>0)))),colOrder])
+colsep=c(0,cumsum(count(substring(colnames(EStable),2,7))[order(match(count(substring(colnames(EStable),2,7))[,1],substring(colnames(EStable),2,7))),2]))
+colnames(toplotordered)=gsub("X","S",substring(colnames(toplotordered),1,7))
+row.names(toplotordered)=S[match(row.names(toplotordered),S[,2]),1]
+heatmap.2(toplotordered,scale="none",Rowv=FALSE,Colv=FALSE,cexCol=0.7,cexRow=0.55,tracecol=NA,key=F,dendrogram="none",col=bluered(75),colsep=colsep,sepcolor="black")}
+
+if(plottype=="1interval"){
+I1indeces=which(as.vector(I1events)==1)
+I2indeces=which(as.vector(I2events)==1)
+I3indeces=which(as.vector(I3events)==1)
+I4indeces=which(as.vector(I4events)==1)
+
+multipleEvents=unique(c(I1indeces,I2indeces,I3indeces,I4indeces)[duplicated(c(I1indeces,I2indeces,I3indeces,I4indeces))])
+
+colorVector=rep(0,length(as.vector(ESbyPtable))/3)
+colorVector[I1indeces]=1
+colorVector[I2indeces]=2
+colorVector[I3indeces]=3
+colorVector[I4indeces]=4
+colorVector[multipleEvents]=5
+colorMatrix=matrix(colorVector,ncol=65,byrow=FALSE)
+colnames(colorMatrix)=substring(colnames(I1events),1,7)
+row.names(colorMatrix)=row.names(I1events)
+
+summed=apply(I1events+I2events+I3events+I4events,1,sum)
+virusOrder=names(sort(summed[which(summed>0)],decreasing=TRUE))
+decreasingDonorlist=substring(names(eventSums)[order(eventSums,decreasing=TRUE)],1,7)
+toplotordered=as.matrix(colorMatrix[virusOrder,decreasingDonorlist])
+
+heatmap.2(toplotordered,scale="none",Rowv=FALSE,Colv=FALSE,cexCol=0.7,colsep=0:ncol(toplotordered),rowsep=0:nrow(toplotordered),sepcolor="black",cexRow=0.0001,tracecol=NA,key=F,dendrogram="none",col=c("white","#009E73","#F0E442","#D55E00","#56B4E9","black"))
+}
+
+dev.off()
+
+#y-legend of Figure 2a
+pdf(file.path(WD,"outputs","Fig2aSpeciesLegend.pdf"),3,5.5)
+par(mar=c(0,0,0,0))
+plot(1:nrow(toplotordered),col="white",axes=F);text(10,(nrow(toplotordered)-1):0,S[match(row.names(toplotordered),S[,2]),1],cex=0.6,0)
+dev.off()
+
+#side barplots
+barplot(eventsPerVirus[which(eventsPerVirus>0)])
+barplot(eventsPerSubject)
+
+
+#######Figure 2bc#######
+
+#cases to highlight
+species1="11234"; pair1=c("X070177_D180.Pro_PV2T","X070177_D360.Pro_PV2T")
+species2="10335"; pair2=c("X070200_D180.Pro_PV2T","X070200_D360.Pro_PV2T")
+species3="694003"; pair3=c("X040695_D000.Pro_PV2T","X040695_D180.Pro_PV2T")
+species4="95342"; pair4=c("X070167_D000.Pro_PV2T","X070167_D180.Pro_PV2T")
+species5="11216"; pair5=c("X070663_D180.Pro_PV2T","X070663_D360.Pro_PV2T")
+species6="11983"; pair6=c("X070157_D000.Pro_PV2T","X070157_D180.Pro_PV2T")
+
+pdf(file.path(WD,"outputs", "Fig2bc.pdf"),12,4.5)
+
+par(mfrow=c(2,6),mar=c(2,0.5,0.5,0.5))
+
+makeplot=function(A,B,species){
+
+order=c(which(input$annot!=species),which(input$annot==species))
+
+col=rep("black",nrow(data))
+col[which(input[order,"annotation"]==species)]="red"
+cex=rep(0.2,nrow(data))
+cex[which(input[order,"annotation"]==species)]=1
+
+plot(data[order,A],data[order,B],xlim=c(-1,5),ylim=c(-1,5),pch=16,cex=cex,col=col,yaxt="n",xlab="",ylab="",cex.axis=2)
+Axis(side=2,labels=FALSE)
+text(-1,4.8,S[match(species,S[,2]),1],col="red",adj=0,cex=1.32)}
+
+makeplot(pair1[1],pair1[2],species=species1)
+makeplot(pair2[1],pair2[2],species=species2)
+makeplot(pair3[1],pair3[2],species=species3)
+makeplot(pair4[1],pair4[2],species=species4)
+makeplot(pair5[1],pair5[2],species=species5)
+makeplot(pair6[1],pair6[2],species=species6)
+
+par(mar=c(2,0.5,4,0.5))
+
+source(file.path(WD,"functions", "spagplot.R"))
+counts=c(9,22,11,5,14,14)
+for (focal in 1:6){
+if(focal==1){subject=substring(pair1[1],1,7);species=species1}
+if(focal==2){subject=substring(pair2[1],1,7);species=species2}
+if(focal==3){subject=substring(pair3[1],1,7);species=species3}
+if(focal==4){subject=substring(pair4[1],1,7);species=species4}
+if(focal==5){subject=substring(pair5[1],1,7);species=species5}
+if(focal==6){subject=substring(pair6[1],1,7);species=species6}
+spagplot(species,subject,title=FALSE,ymax=2.5)
+text(500,2.4,counts[focal],col="black",cex=1.75)}
+dev.off()
+

@@ -1,0 +1,45 @@
+{
+  "_meta": {
+    "document": "EpiCENSUS frozen clf pipeline registration (quartet F1-F4 + freeze metadata)",
+    "version": "0.1-draft",
+    "created": "2026-09-10",
+    "owner_role": "ext-protocol",
+    "status": "SCHEMA ONLY - all numeric values null until internal C-drive pipeline reproduces REBUILD_SPEC section 4 anchors. No back-filling from memory; every value must be recomputed and hash-verified on C:/EpiPrev.",
+    "companion_docs": [
+      "external_eval_protocol_draft.md",
+      "external_validation_inventory.md"
+    ]
+  },
+  "freeze_date": null,
+  "pipeline_md5": null,
+  "model_fingerprints": {
+    "_description": "sha256 of each weight artifact actually loaded at freeze time; any mismatch vs on-disk artifact voids the freeze",
+    "esm2_3B": null,
+    "esmc_600M": null,
+    "esm3_sm_open": null,
+    "head_b0_rf": null,
+    "head_b2_mlp": null,
+    "head_b3_mlp": null,
+    "fusion_net": null
+  },
+  "thresholds": {
+    "_description": "cross-fitted on internal validation only (y2_calibration.py); external use is read-only under the three-prohibition discipline",
+    "mcc_optimal": null,
+    "topk_10pct": {
+      "fraction": 0.10,
+      "score_threshold": null
+    }
+  },
+  "lr_coef": {
+    "_description": "logit_stack logistic-regression stacking coefficients + intercept; external stacking features = within-tower 5-seed probability mean, 3-dim (lead ruling D1)",
+    "feature_order": ["esm2_3B_prob_5seed_mean", "esmc_600M_prob_5seed_mean", "esm3_sm_open_prob_5seed_mean"],
+    "coef": [null, null, null],
+    "intercept": null,
+    "seeds": [0, 1, 2, 3, 4]
+  },
+  "provenance": {
+    "internal_split_locks_verified": null,
+    "anchor_numbers_reproduced": null,
+    "rebuild_spec_version": "v1"
+  }
+}

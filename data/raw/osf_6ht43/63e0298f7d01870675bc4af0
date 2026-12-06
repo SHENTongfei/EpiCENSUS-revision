@@ -1,0 +1,81 @@
+annotation,Species,female,male
+10245,Vaccinia virus,0,0
+10279,Molluscum contagiosum virus,0,0
+10298,Human alphaherpesvirus 1,34,15
+10310,Human alphaherpesvirus 2,24,6
+10335,Human alphaherpesvirus 3,5,6
+10359,Human betaherpesvirus 5,20,8
+10368,Human betaherpesvirus 6,3,1
+10372,Human betaherpesvirus 7,0,1
+10376,Human gammaherpesvirus 4,7,7
+10407,Hepatitis B virus,0,1
+108098,Human mastadenovirus B,12,12
+11041,Rubella virus,4,4
+11072,Japanese encephalitis virus,0,0
+11082,West Nile virus,0,0
+11089,Yellow fever virus,0,0
+11103,Hepacivirus C,2,0
+11137,Human coronavirus 229E,0,1
+11216,Human respirovirus 3,11,5
+11234,Measles morbillivirus,2,0
+11250,Human orthopneumovirus,3,1
+11292,Rabies lyssavirus,0,0
+11320,Influenza A virus,17,5
+11520,Influenza B virus,2,5
+11552,Influenza C virus,0,3
+11623,Lymphocytic choriomeningitis mammarenavirus,0,0
+11676,Human immunodeficiency virus 1,0,0
+11983,Norwalk virus,40,23
+12092,Hepatovirus A,2,0
+1239565,Mamastrovirus 1,1,1
+12637,Dengue virus,0,0
+12730,Human respirovirus 1,3,1
+129875,Human mastadenovirus A,1,4
+129951,Human mastadenovirus C,14,11
+130310,Human mastadenovirus D,12,8
+1330491,Cosavirus A,0,0
+1330524,Salivirus A,0,0
+1348384,Rotavirus H,0,0
+138948,Enterovirus A,17,5
+138949,Enterovirus B,19,12
+138950,Enterovirus C,37,13
+138951,Enterovirus D,8,7
+145856,Human picobirnavirus,0,0
+147711,Rhinovirus A,38,20
+147712,Rhinovirus B,23,6
+162145,Human metapneumovirus,2,1
+1678143,Orthohepevirus A,1,1
+1803956,Parechovirus A,0,1
+1821750,Cardiovirus B,0,0
+1891762,Human polyomavirus 1,0,0
+1891763,Human polyomavirus 2,0,0
+1891764,Human polyomavirus 3,2,0
+1933264,California encephalitis orthobunyavirus,0,0
+194440,Primate T-lymphotropic virus 1,0,0
+1979160,Human rubulavirus 2,3,3
+1979161,Human rubulavirus 4,2,1
+1979165,Mumps rubulavirus,0,0
+277944,Human coronavirus NL63,0,1
+28875,Rotavirus A,1,0
+28876,Rotavirus B,0,0
+290028,Human coronavirus HKU1,0,1
+329641,Human bocavirus,0,0
+333754,Alphapapillomavirus 10,0,0
+333767,Alphapapillomavirus 3,0,0
+333924,Betapapillomavirus 2,0,0
+337041,Alphapapillomavirus 9,0,0
+337042,Alphapapillomavirus 7,0,0
+337051,Betapapillomavirus 1,0,0
+351073,Mammalian orthoreovirus,0,0
+36427,Rotavirus C,2,0
+37124,Chikungunya virus,0,0
+37296,Human gammaherpesvirus 8,0,0
+432261,Torque teno midi virus,0,0
+463676,Rhinovirus C,23,11
+64320,Zika virus,0,1
+68887,Torque teno virus,1,0
+694003,Betacoronavirus 1,2,6
+694009,Severe acute respiratory syndrome coronavirus,0,1
+72149,Aichivirus A,15,14
+93678,TTV-like mini virus,0,0
+95342,Sapporo virus,8,2

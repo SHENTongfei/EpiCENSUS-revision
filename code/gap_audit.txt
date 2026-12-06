@@ -1,0 +1,31 @@
+=== 1. RESIDUAL PREVIOUS-PAPER CONTENT ===
+  NONE — clean
+
+=== 2. TABLE DASHES / MISSING VALUES ===
+  standaLONE dash cells in tables: 0 []
+  "--" cells (delta reference): 0
+
+=== 3. ABBREVIATION FIRST-USE ===
+  AUROC: abs_use=3, full_form_found=True -> UNDEFINED?
+  MCC: abs_use=0, full_form_found=True -> DEFINED
+  PLM: abs_use=1, full_form_found=True -> DEFINED
+  PhIP-seq: abs_use=0, full_form_found=False -> UNDEFINED?
+  DMS: abs_use=0, full_form_found=True -> DEFINED
+  EF@10: abs_use=0, full_form_found=True -> DEFINED
+  VRC2: abs_use=0, full_form_found=True -> DEFINED
+  MyImm: abs_use=0, full_form_found=True -> DEFINED
+  PEDS: abs_use=0, full_form_found=True -> DEFINED
+  CMV: abs_use=0, full_form_found=True -> DEFINED
+  EBV: abs_use=0, full_form_found=True -> DEFINED
+  SHAP: abs_use=1, full_form_found=False -> UNDEFINED?
+  IG: abs_use=0, full_form_found=True -> DEFINED
+  ISM: abs_use=0, full_form_found=False -> UNDEFINED?
+
+=== 4. CITATION SENTENCE POSITION ===
+  citep possibly not at sentence end: 13 (heuristic)
+
+=== 5. VERIFY ABSTRACT 0-CITATION ===
+  abstract citations: 0 (must be 0)
+
+=== 6. EMPTY-JOURNAL BIB ENTRIES ===
+  entries without journal field: []

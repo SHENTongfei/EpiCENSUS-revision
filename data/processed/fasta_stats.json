@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-09-10 02:08:06",
+  "source_features": "C:/EpiPrev/data/raw/Dolphyn-src/Dolphyn-main/dolphyn/trainingdata/peds_features_15mer.csv",
+  "source_labels": "C:/EpiPrev/data/raw/Dolphyn-src/Dolphyn-main/dolphyn/trainingdata/peds_labels_15mer.csv",
+  "source_features_sha256": "bc69d23cc5f9465bfc0085584197663370562a2cf5fd0f9c0ce9b79d8f812dbf",
+  "source_labels_sha256": "7042a2c0cc10cb9c2d30fe17f12a527c4aecd1313ea3393bb19dcdbc695520b3",
+  "rows": 3456,
+  "unique_peptides": 3433,
+  "max_rows_per_peptide": 5,
+  "non_standard_aa": [],
+  "asserts": {
+    "rows_3456": true,
+    "unique_3433": true,
+    "zero_nonstd_aa": true
+  },
+  "artifacts": {
+    "all_fasta": "C:/EpiPrev/data/processed\\peds_15mer_all.fasta",
+    "unique_fasta": "C:/EpiPrev/data/processed\\peds_15mer_unique.fasta",
+    "row2peptide": "C:/EpiPrev/data/processed\\row2peptide.tsv"
+  },
+  "all_fasta_sha256": "5cb7ef9609abfdf349b4c0b4f3e4eafe1c7accd0c3bfb73972ff40be4cb28988",
+  "unique_fasta_sha256": "ceca719d0ab4f90ac0d2407d008469a55a3004b6acc98eb829fe363113a421d8"
+}

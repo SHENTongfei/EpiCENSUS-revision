@@ -1,0 +1,51 @@
+=== NATURE POLISHING ===
+Input: C:\EpiPrev\manuscript\final_paper\body_fixed.tex
+Original size: 61603 chars, 6525 words
+
+--- Consistency Sweep ---
+  ✓ EpiCENSUS: 33
+  ✓ EpiPrev: 1
+  ✓ AUROC: 30
+  ✓ MCC: 7
+  ✓ PLM: 11
+  ✓ PhIP-seq: 3
+  ✓ shrink-perturb: 7
+  ✓ zero-shot: 5
+
+Em dashes: 0 (target: 0)
+
+--- Superficial -ing Analysis ---
+  Found 0 superficial -ing patterns
+
+--- AI Vocabulary Removal ---
+  Replaced "additional" (3x) -> "also"
+  Replaced "emphasiz" (1x) -> "highlight"
+  Replaced "highlight" (1x) -> "show"
+  Replaced "interplay" (1x) -> "interaction"
+
+--- Discussion Function Sequence ---
+  anchor: ✓
+  position: ✓
+  interpret: ✓
+  boundary: ✓
+  future: ✓
+
+--- Introduction Funnel Check ---
+  Problem stated: ✓
+  Solution stated: ✓
+
+--- Results Interpretation Check ---
+  Interpretive words in Results: 0 (target: minimal)
+  ✓ Appropriate interpretation level
+
+--- Duplicate Content Check ---
+  Remaining "duplicate" sentences: 2 (mostly false positives from similar structure)
+
+--- Post-Polish Validation ---
+  citep: 133
+  refs: 54
+  unique: 136
+  invalid: 0
+
+Saved: C:\EpiPrev\manuscript\final_paper\body_fixed_polished.tex
+Size: 61583 chars, 6525 words

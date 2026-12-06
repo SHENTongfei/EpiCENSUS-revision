@@ -1,0 +1,15 @@
+const {spawn}=require('child_process');const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const node=process.env.OL_NODE||'C:/Users/TS/.workbuddy/binaries/node/versions/22.22.2-3/node.exe';
+const cli='C:/Users/TS/.workbuddy/binaries/node/workspace/node_modules/overleaf-web-mcp/dist/cli.js';
+const project='6ab278d13d89e4549ffb68c6';
+const root='C:/tmp/ol_e2e_snapshot';
+fs.rmSync(root,{recursive:true,force:true});fs.mkdirSync(root,{recursive:true});
+const c=spawn(node,[cli,'serve'],{env:{...process.env,CODEBUDDY_SESSION_ID:'',CLAUDE_SESSION_ID:''},stdio:['pipe','pipe','pipe']});let buf='',id=0,pending=new Map();
+function send(method,params){return new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});c.stdin.write(JSON.stringify({jsonrpc:'2.0',id:n,method,params})+'\n');setTimeout(()=>{if(pending.has(n)){pending.delete(n);reject(new Error('timeout '+method))}},120000)})}
+c.stdout.on('data',d=>{buf+=d;let k;while((k=buf.indexOf('\n'))>=0){const l=buf.slice(0,k);buf=buf.slice(k+1);if(!l)continue;let o;try{o=JSON.parse(l)}catch(e){continue};const p=pending.get(o.id);if(!p)continue;pending.delete(o.id);if(o.error)p.reject(new Error(JSON.stringify(o.error)));else p.resolve(o.result)}});
+c.stderr.on('data',()=>{});
+function text(r){return JSON.parse(r.content[0].text)}
+function sha(p){const h=crypto.createHash('sha256');h.update(fs.readFileSync(p));return h.digest('hex')}
+(async()=>{try{await send('initialize',{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'ol-e2e-test',version:'1'}});const auth=text(await send('tools/call',{name:'auth_status',arguments:{}}));if(!auth.authenticated)throw Error('not authenticated');const tree=text(await send('tools/call',{name:'get_project_tree',arguments:{projectId:project}}));const entries=tree;const manifest={projectId:project,downloadMethod:'overleaf-mcp',files:[],auth:auth};
+for(const e of entries){if(e.type==='folder')continue;const out=path.join(root,e.path.replaceAll('/',path.sep));fs.mkdirSync(path.dirname(out),{recursive:true});if(e.type==='doc'){const r=text(await send('tools/call',{name:'read_file',arguments:{projectId:project,filePath:e.path}}));fs.writeFileSync(out,r.content,'utf8');manifest.files.push({path:e.path,type:'doc',bytes:Buffer.byteLength(r.content),sha256:sha(out),revision:r.revision})}else{await send('tools/call',{name:'download_file',arguments:{projectId:project,filePath:e.path,localPath:out}});manifest.files.push({path:e.path,type:e.type,bytes:fs.statSync(out).size,sha256:sha(out)})}}
+manifest.fileCount=manifest.files.length;fs.writeFileSync(path.join(root,'manifest.json'),JSON.stringify(manifest,null,2));console.log(JSON.stringify({ok:true,fileCount:manifest.fileCount,root,files:manifest.files.map(x=>x.path)}));c.kill();}catch(e){console.error('E2E_FAIL',e.stack);c.kill();process.exit(1)}})();

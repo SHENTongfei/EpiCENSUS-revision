@@ -1,0 +1,18 @@
+  [ ] Introduction
+  [ ] Results
+  [ ] Discussion
+  [ ] Materials and methods
+  [ ] Conclusion
+  [*] Conflict of interest
+  [*] Author contributions
+  [*] Funding
+Conclusion: section=43122 star=-1
+Materials and methods: section=33092 star=-1
+Results: section=9902 star=-1
+Discussion: section=26128 star=-1
+Introduction: section=2724 star=-1
+Word count: 5132
+Formulas: 5
+Refs: 59
+Cite calls: 72
+Unique keys: 141

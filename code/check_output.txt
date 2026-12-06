@@ -1,0 +1,26 @@
+TOTAL citep: 117
+TOTAL ref: 54
+UNIQUE keys: 132
+Equations: 5
+  Introduction: citep=26, ref=0
+  Results: citep=0, ref=0
+  A segment-grouped benchmark resolves the true difficulty of immunoprevalence prediction: citep=4, ref=2
+  Cross-platform transfer to an independent VirScan cohort: citep=2, ref=6
+  Independent replication in an infant cohort: citep=0, ref=5
+  Every component of the architecture earns its place: citep=1, ref=12
+  A universal attribution lens that calibration does not touch: citep=2, ref=12
+  The model internalizes experimentally defined antibody-epitope landscapes: citep=2, ref=15
+  Discussion: citep=56, ref=1
+  Materials and methods: citep=0, ref=0
+  Cohorts, labels, and splits: citep=2, ref=0
+  Segment-grouped cross-validation: citep=1, ref=0
+  Encoder stack and fused representation: citep=5, ref=0
+  Fused multi-task head and hybrid blend: citep=3, ref=0
+  Shrink-perturb transfer (P3 protocol): citep=1, ref=1
+  Baselines: citep=1, ref=0
+  Metrics: citep=0, ref=0
+  Interpretability: citep=1, ref=0
+  Landscape and residue-rule analyses: citep=1, ref=0
+  Implementation: citep=2, ref=0
+  Conclusion: citep=7, ref=0
+No unconverted citations

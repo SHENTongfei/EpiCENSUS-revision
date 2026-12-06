@@ -1,0 +1,12 @@
+\section{Conclusion}
+
+EpiCENSUS turns population antibody serology into a sequence-prediction problem and solves it with a calibrated, explainable protein language model ensemble. It beats every published baseline on three human cohorts across two serological platforms \citep{Larman2011130,J2015114,Vatti201755,Briney201951,Chen201853,Marsico2017134}, internalizes experimentally defined antibody-epitope landscapes \citep{Starr202005,Greaney202111,Robbiani202045,Gaebler202146,Wang202147,Pinto202044,Barnes202027}, exposes a universal attribution lens that calibration does not disturb \citep{Sundararajan201756,Lundberg201757,Samek202165,Gawlikowski202366,Abdar202190}, and concentrates reactive epitopes into a tenth of the screening budget at up to 5.5-fold enrichment \citep{Erbelding201852,Pardi201854,Vatti201755,Crotty2015tfh,Pollard2021vaccinology}. The framework provides the predictive foundation for epitope-prioritized serosurveillance \citep{Larman2011130,Walls202038,Lan202039,BushmanFrederic2021136,Cao2022143,Szklarczyk202297,DallaTorre2024110,Planas2021125,HeKaiming201602,Pollard2021vaccinology} and offers a template for extending surveillance to additional pathogens and populations \citep{Africa2021126,Consiglio2020124,Faria2021121,Fontanet2021127,Goel2021123,Brandes2022106,Senior202059,Crotty2015tfh}. Its residue-level rules and public-epitope bridge give immunologists concrete, testable hypotheses about how populations recognize peptide antigens \citep{Briney201951,Chen201853,Smatti2018132,Marsico2017134,Forte2020135,Lu202043,Shereen202041,Vatti201755,Africa2021126,Erbelding201852}.
+
+\section*{Conflict of interest}
+The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.
+
+\section*{Author contributions}
+[To be completed by the authors.]
+
+\section*{Funding}
+[To be completed by the authors.]

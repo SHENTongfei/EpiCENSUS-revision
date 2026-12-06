@@ -1,0 +1,6 @@
+traceidentity=function(aligned1,aligned2,smoothing=TRUE){
+mapped=mat.or.vec(nchar(aligned1),1);mapped[which(unlist(strsplit(aligned1,split=""))==unlist(strsplit(aligned2,split="")))]=1
+mapped[which(unlist(strsplit(aligned1,split=""))=="-")]=0
+mapped[which(unlist(strsplit(aligned2,split=""))=="-")]=0
+if(smoothing==TRUE){mapped=unlist(lapply(1:length(mapped),function(X) mean(mapped[max(1,(X-4)):min(length(mapped),(X+4))])))}
+return(mapped)}

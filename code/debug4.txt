@@ -1,0 +1,14 @@
+Discussion length: 14992 chars
+Discussion has neural tangent: False
+Discussion has lottery ticket: False
+Discussion has Avsec: True
+Discussion cite count: 41
+Avsec: in Intro at pos 36016
+Zhou: in Intro at pos 36029
+main.tex size: 52723
+body_fixed size: 53442
+main has neural tangent: False
+main has Wolynes: False
+main cites: 72
+Conclusion cites: 3
+Introduction cites: 27

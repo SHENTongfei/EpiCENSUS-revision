@@ -1,0 +1,14 @@
+{
+  "_comment": "VRC + MyImm additional towers for fusion (esm2_150M, ankh_base, esm2_35M). CPU parallel.",
+  "python": "C:/Users/TS/.conda/envs/EpiPrev/python.exe",
+  "output_root": "C:/EpiPrev/data/more_tower_embeddings",
+  "towers": {
+    "esm2_150M": {"kind": "esm", "dim": 640,  "heads": 20, "weight": "C:/Users/TS/.cache/huggingface/hub/models--facebook--esm2_t30_150M_UR50D/snapshots/main", "dtype": "float16"},
+    "esm2_35M":  {"kind": "esm", "dim": 480,  "heads": 20, "weight": "C:/Users/TS/.cache/huggingface/hub/models--facebook--esm2_t12_35M_UR50D/snapshots/main", "dtype": "float16"},
+    "ankh_base": {"kind": "ankh","dim": 768,  "heads": 12, "weight": "C:/PLM/models/ankh_base", "dtype": "bfloat16"}
+  },
+  "datasets": {
+    "vrc":  {"type": "fasta", "path": "C:/EpiPrev/data/vrc_immunoprev.fasta",   "expected_rows": 7226},
+    "myimm": {"type": "fasta", "path": "C:/EpiPrev/data/myimm_sub15k.fasta",     "expected_rows": 15000}
+  }
+}

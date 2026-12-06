@@ -1,0 +1,119 @@
+{
+  "created": "2024-01-01T12:37:37.892750+00:00",
+  "modified": "2024-01-01T12:37:38.161769+00:00",
+  "id": 10448728,
+  "conceptrecid": "7979556",
+  "doi": "10.5281/zenodo.10448728",
+  "conceptdoi": "10.5281/zenodo.7979556",
+  "doi_url": "https://doi.org/10.5281/zenodo.10448728",
+  "metadata": {
+    "title": "Efficient antibody profiling of the human gut phageome with Dolphyn",
+    "doi": "10.5281/zenodo.10448728",
+    "publication_date": "2024-01-01",
+    "description": "<p>This repository contains the affiliated data for the <strong><em>Dolphyn </em></strong>publication.</p>",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "A Liebhoff",
+        "affiliation": "Johns Hopkins University"
+      }
+    ],
+    "resource_type": {
+      "title": "Journal article",
+      "type": "publication",
+      "subtype": "article"
+    },
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "relations": {
+      "version": [
+        {
+          "index": 1,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "7979556"
+          }
+        }
+      ]
+    }
+  },
+  "title": "Efficient antibody profiling of the human gut phageome with Dolphyn",
+  "links": {
+    "self": "https://zenodo.org/api/records/10448728",
+    "self_html": "https://zenodo.org/records/10448728",
+    "preview_html": "https://zenodo.org/records/10448728?preview=1",
+    "doi": "https://doi.org/10.5281/zenodo.10448728",
+    "self_doi": "https://doi.org/10.5281/zenodo.10448728",
+    "self_doi_html": "https://zenodo.org/doi/10.5281/zenodo.10448728",
+    "reserve_doi": "https://zenodo.org/api/records/10448728/draft/pids/doi",
+    "parent": "https://zenodo.org/api/records/7979556",
+    "parent_html": "https://zenodo.org/records/7979556",
+    "parent_doi": "https://doi.org/10.5281/zenodo.7979556",
+    "parent_doi_html": "https://zenodo.org/doi/10.5281/zenodo.7979556",
+    "self_iiif_manifest": "https://zenodo.org/api/iiif/record:10448728/manifest",
+    "self_iiif_sequence": "https://zenodo.org/api/iiif/record:10448728/sequence/default",
+    "files": "https://zenodo.org/api/records/10448728/files",
+    "media_files": "https://zenodo.org/api/records/10448728/media-files",
+    "archive": "https://zenodo.org/api/records/10448728/files-archive",
+    "archive_media": "https://zenodo.org/api/records/10448728/media-files-archive",
+    "latest": "https://zenodo.org/api/records/10448728/versions/latest",
+    "latest_html": "https://zenodo.org/records/10448728/latest",
+    "versions": "https://zenodo.org/api/records/10448728/versions",
+    "draft": "https://zenodo.org/api/records/10448728/draft",
+    "access_links": "https://zenodo.org/api/records/10448728/access/links",
+    "access_grants": "https://zenodo.org/api/records/10448728/access/grants",
+    "access_users": "https://zenodo.org/api/records/10448728/access/users",
+    "access_request": "https://zenodo.org/api/records/10448728/access/request",
+    "access": "https://zenodo.org/api/records/10448728/access",
+    "communities": "https://zenodo.org/api/records/10448728/communities",
+    "communities-suggestions": "https://zenodo.org/api/records/10448728/communities-suggestions",
+    "request_deletion": "https://zenodo.org/api/records/10448728/request-deletion",
+    "file_modification": "https://zenodo.org/api/records/10448728/file-modification",
+    "quota_increase": "https://zenodo.org/api/records/10448728/quota-increase",
+    "requests": "https://zenodo.org/api/records/10448728/requests"
+  },
+  "updated": "2024-01-01T12:37:38.161769+00:00",
+  "recid": "10448728",
+  "revision": 4,
+  "files": [
+    {
+      "id": "c5f8b0aa-8277-4a6a-b40b-239cddd8eff2",
+      "key": "Dolphyn-1.0.zip",
+      "size": 17188726,
+      "checksum": "md5:65c24f1c65bccae2cb2a7fb7283d1437",
+      "links": {
+        "self": "https://zenodo.org/api/records/10448728/files/Dolphyn-1.0.zip/content"
+      }
+    },
+    {
+      "id": "62b54e76-f7e0-4a2e-a388-653d134d74bc",
+      "key": "hfc_pubEpitopes.csv",
+      "size": 87109608,
+      "checksum": "md5:439afa380a4c9154dc8e90a3b8514bc4",
+      "links": {
+        "self": "https://zenodo.org/api/records/10448728/files/hfc_pubEpitopes.csv/content"
+      }
+    }
+  ],
+  "swh": {},
+  "owners": [
+    {
+      "id": "557913"
+    }
+  ],
+  "status": "published",
+  "stats": {
+    "downloads": 307,
+    "unique_downloads": 292,
+    "views": 402,
+    "unique_views": 388,
+    "version_downloads": 189,
+    "version_unique_downloads": 186,
+    "version_unique_views": 269,
+    "version_views": 281
+  },
+  "state": "done",
+  "submitted": true
+}

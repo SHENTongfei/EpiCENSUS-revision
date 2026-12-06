@@ -1,0 +1,6 @@
+direct https://www.baidu.com -> 200
+direct https://zenodo.org/api/records/10448728 -> 000
+direct https://osf.io -> 200
+direct https://static-content.springernature.com -> 000
+direct https://github.com -> 200
+direct https://codeload.github.com/kepsi/Dolphyn/zip/refs/heads/main -> 200

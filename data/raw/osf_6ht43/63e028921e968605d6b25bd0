@@ -1,0 +1,17 @@
+normPV=function(pathtofile,superblocktag=c("Super","super","Sblk","sblk","SBlk","SB_"),depthnormrows="all",method="SBR"){
+
+#####read input and normalize by depth
+input=read.csv(file=pathtofile,head=T); input <<- input
+data1=1+input[,setdiff(1:ncol(input),which(colnames(input) %in% c("library_member","peptide","annotation","sharedkmers","category","tax1","species","genus","family","uniprotAC","uniprotID","start","Category","Gene","FullName","MutatedPosition","OriginalResidue","MutatedResidue","SpacerSize","start_position","protein")))]
+if(depthnormrows[1]=="all"){depthnormrows=(1:nrow(input))}
+depthnorm=sweep(data1,2,colSums(data1[depthnormrows,]),`/`)*nrow(data1[depthnormrows,])
+
+#####form SB vector
+SBnames=unique(grep(paste(superblocktag,collapse="|"),colnames(input),value=TRUE))
+print(SBnames)
+if(length(SBnames)==1){SBvector=depthnorm[,unique(grep(paste(superblocktag,collapse="|"),colnames(input),value=TRUE))]}
+if(length(SBnames)>1){SBvector=rowMeans(depthnorm[,unique(grep(paste(superblocktag,collapse="|"),colnames(input),value=TRUE))])}
+
+#####normalize against SB using specified method
+if (method=="SBR"){depthSBnorm=sweep(depthnorm,1,SBvector,`/`)}
+depthSBnorm <<- depthSBnorm}

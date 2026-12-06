@@ -1,0 +1,250 @@
+{
+ "n_wildtypes": 536,
+ "n_variants_unique": 29479,
+ "n_vrc": 7226,
+ "wildtype_exact_in_vrc": 40,
+ "vrc_rows_exact_in_peds": 56,
+ "vrc_rows_near_8mer": 601,
+ "wildtype_annotations": {
+  "20864": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P03203"
+  },
+  "21029": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P0CK52"
+  },
+  "33027": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P14348"
+  },
+  "33029": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P14348"
+  },
+  "47679": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P68343"
+  },
+  "52913": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "Q1HVF7"
+  },
+  "52925": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "Q1HVF7"
+  },
+  "52932": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "Q1HVF7"
+  },
+  "52949": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "Q1HVF8"
+  },
+  "60123": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "Q69115"
+  },
+  "53212": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "Q1HVI8"
+  },
+  "55869": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "Q3KST0"
+  },
+  "56027": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "Q3KSV2"
+  },
+  "59986": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "Q69018"
+  },
+  "843": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "A5GZD8"
+  },
+  "7840": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "C7DUC8"
+  },
+  "16586": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "G5D5D9"
+  },
+  "21716": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P03303"
+  },
+  "23621": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P04936"
+  },
+  "25073": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P07210"
+  },
+  "57885": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "Q5XLP5"
+  },
+  "57915": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "Q5XLP5"
+  },
+  "93698": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "Q7T641"
+  },
+  "68477": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "Q82081"
+  },
+  "9709": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "D2W9V9"
+  },
+  "11376": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "D6NSB8"
+  },
+  "25297": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P08318"
+  },
+  "25299": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P08318"
+  },
+  "25305": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P08318"
+  },
+  "25310": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P08318"
+  },
+  "25314": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P08318"
+  },
+  "25316": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P08318"
+  },
+  "25319": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P08318"
+  },
+  "32211": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P13200"
+  },
+  "32242": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P13201"
+  },
+  "32244": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P13201"
+  },
+  "33882": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P16733"
+  },
+  "34792": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "P16823"
+  },
+  "60278": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "Q69178"
+  },
+  "67524": {
+   "species": "",
+   "genus": "",
+   "gene": "",
+   "acc": "Q80GM7"
+  }
+ }
+}

@@ -1,0 +1,14 @@
+runPSEA=function(maxZ,deltaZ,threshold,ininput=input,species=S){
+S=read.csv(file=file.path(WD,"data", "PV2species.csv"),head=F)
+library(clusterProfiler)
+GL=sort(deltaZ[intersect(which(maxZ>threshold),which(deltaZ!=0))],decreasing=TRUE)
+
+T2G=ininput[,c("annotation","library_member")];colnames(T2G)=c("term","gene")
+
+out=GSEA(geneList=GL,TERM2GENE=T2G,pvalueCutoff=1,minGSSize=3,maxGSSize=5000,eps=1e-30,verbose=FALSE,nPermSimple=10000,exponent=1)
+outtable_pre=attributes(out)[[1]][,c("ID","enrichmentScore","NES","p.adjust","core_enrichment","pvalue","qvalue")]
+allpeptides=unlist(lapply(lapply(attributes(out)$geneSets,function(X) intersect(X,names(which(maxZ>threshold)))),function(X) paste(X,collapse="/")))
+alltestedpeptides=allpeptides[match(row.names(outtable_pre),names(allpeptides))]
+outtable=cbind(outtable_pre,alltestedpeptides)
+speciesName=S[match(outtable[,"ID"],S[,2]),1]
+return(cbind(outtable,speciesName))}

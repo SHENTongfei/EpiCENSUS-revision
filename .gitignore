@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.bak_paths
+.venv/
+venv/
+
+# Data assets fetched from Releases
+.assets_tmp/
+data/hfc_embeddings/
+data/peds_15mer/embeddings/
+data/peds_15mer/assembled/
+data/peds_15mer/multilen_embeddings/
+data/vrc_embeddings/
+data/vrc2_embeddings/
+data/myimm_embeddings/
+data/row_embeddings/
+data/more_tower_embeddings/
+data/external/
+data/embeddings_external/
+data/bp3_residue/
+results/interp/F_shap_values_*.npz
+baselines_repo/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# LaTeX build artefacts (keep sources)
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz

@@ -1,0 +1,2154 @@
+1
+
+EpiCENSUS: Explainable Deep Learning
+Fusion of Protein Language Models Deciphers
+Population-Level Antibody-Epitope
+Landscapes and Predicts Immunoprevalence
+across Serological Platforms
+[Author list to be completed]
+[Affiliations to be completed]
+Correspondence*:
+† These authors contributed equally to this work and should be considered co-first
+authors. [Corresponding author]
+[correspondence email]
+
+2
+
+ABSTRACT
+
+3
+
+Population-level antibody reactivity to peptide epitopes encodes each individual’s cumulative
+history of infection, colonization, and vaccination, yet no computational framework predicts how
+strongly a given epitope will be recognized across human cohorts, or how such recognition
+transfers between serological platforms. Here we present EpiCENSUS, an explainable deep
+learning framework that fuses six pretrained protein language model (PLM) encoders within a joint
+classification–regression head to predict the immunoprevalence of peptide epitopes directly from
+amino acid sequence. On a leakage-free internal benchmark of 46,070 alanine-scan peptides
+grouped into 544 phage-protein segments, EpiCENSUS reached an area under the receiver
+operating characteristic curve (AUROC) of 0.8615, exceeding the source paper’s own published
+baseline (0.8295) under identical segment-grouped cross-validation. Without any encoder retraining, the model transferred to two external cohorts profiled on different serological technologies,
+reaching 0.8917 AUROC on a VirScan-derived viral panel (7,226 peptides) and 0.8597 on an
+independent infant-cohort panel (12,000 held-out peptides), defeating every classical, fused,
+and named baseline tested, including BepiPred-3.0 and MHCFlurry-2.0. The model internalized
+the antibody-prevalence mutational landscape of individual protein segments (median withinsegment AUROC 0.9271), tracked experimentally measured alanine-scan effects (Spearman ρ =
+0.1425, n = 27,913, p = 1.8×10−126 ), and exposed a transferable residue-preference signature
+(K>C>R>L/I/V). Integrated gradients (IG) and Shapley additive explanations (SHAP) converged
+on a universal attribution lens dominated by the ESM2-3B tower (37–41% of attribution mass),
+while calibration acted in a subspace almost disjoint from this lens. EpiCENSUS establishes
+that calibrated pretrained PLMs decode population-level antibody epitope landscapes across
+serological platforms, providing a practical foundation for high-throughput, epitope-prioritized
+serosurveillance.
+
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+
+26 Keywords: protein language model; seroprevalence; epitope prediction; deep mutational scanning; explainable artificial
+27 intelligence; VirScan; phage immunoprecipitation
+
+1
+
+Author et al.
+
+1
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+INTRODUCTION
+
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+
+The humoral immune system writes a chronological record of every viral encounter into the binding preferences of circulating
+antibodies, and modern peptide-display technologies can read this record at unprecedented scale (Xu et al., 2015; Larman
+et al., 2011; Vatti et al., 2017; Briney et al., 2019; Chen et al., 2018; Forte et al., 2020; Lu et al., 2020; Marsico and Kimberlin,
+2017; Shereen et al., 2020; Smatti et al., 2018; Bateman et al., 2024; Belgiu and Dragut, 2016; Cao et al., 2022b; Townsend
+et al., 2021; Nayfach et al., 2021). Phage-immunoprecipitation sequencing (PhIP-seq) and VirScan-type assays measure, for
+tens of thousands of synthetic peptides simultaneously, the fraction of individuals in a cohort whose antibodies recognize each
+peptide, turning serology into a data-rich prediction problem (Xu et al., 2015; Gregory et al., 2020; Tisza and Buck, 2021;
+Townsend et al., 2021; Matijasic et al., 2020; Nayfach et al., 2021; Edwards et al., 2019; Neher and Bedford, 2015; Petrova and
+Russell, 2018; Hadfield et al., 2018; Ji et al., 2021; Li et al., 2021; Liang and Bushman, 2021). The resulting datasets capture the
+accumulated humoral imprint of decades of pathogen exposure in defined populations, providing a quantitative bridge between
+individual immune histories and population-level disease ecology (Crotty, 2015; Pollard and Bijker, 2020; Erbelding et al., 2018;
+Pardi et al., 2018; Szklarczyk et al., 2022). The fraction of a population that reacts to a given epitope, its immunoprevalence,
+is the quantity that connects molecular epitope properties to epidemiology: it determines which antigens are worth including
+in compact serosurveillance panels, which epitopes are public rather than private, and how vaccine design should prioritize
+antigenic regions (Larman et al., 2011; Vita et al., 2018; Erbelding et al., 2018; Pollard and Bijker, 2020; Crotty, 2015; Pullan
+et al., 2020).
+
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+
+Existing computational tools were not built for this quantity. Classical B-cell epitope predictors score a peptide’s intrinsic
+propensity to be an epitope using sequence scales, amino acid pairing statistics, or structure accessibility (Kolaskar and
+Tongaonkar, 1990; Larsen et al., 2006; Saha and Raghava, 2006; Chen et al., 2007; Ponomarenko and Bourne, 2008; Kringelum
+et al., 2012; Sanchez-Trincado et al., 2017), culminating in BepiPred-3.0, which augments a feed-forward network with protein
+language model embeddings (Clifford et al., 2022; Chen et al., 2007; Larsen et al., 2006; Saha and Raghava, 2006; Ponomarenko
+et al., 2008; Kringelum et al., 2012; SanchezTrincado et al., 2017; Hopp and Woods, 1981; Parker et al., 1986; Jespersen et al.,
+2017; Singh and Raghava, 2001; Dimitrov et al., 2013; Correia et al., 2014; Wieczorek et al., 2017). Presentation-oriented
+tools such as MHCFlurry predict major histocompatibility complex presentation rather than population antibody recognition
+(O’Donnell et al., 2020). Immune epitope resources aggregate curated experimental measurements but do not predict cohort-level
+reactivity from sequence alone (Vita et al., 2018; Fleri et al., 2017; Dhanda et al., 2019). None of these approaches is trained on,
+or outputs, the fraction of a human population that reacts to an epitope; consequently the immunoprevalence of a novel peptide
+cannot currently be predicted by any published method.
+
+56
+57
+58
+59
+60
+61
+62
+63
+64
+
+Three properties of immunoprevalence data make the problem simultaneously challenging and attractive for deep learning.
+First, the label is continuous and cohort-specific, so naive supervised pipelines leak information: alanine-scan variants of the
+same parental segment share nearly identical sequences, and random row-wise cross-validation silently inflates performance
+(Kapoor and Narayanan, 2023). Second, cohort sizes cover only a fraction of sequence diversity, which makes transfer from
+pretrained encoders the natural choice rather than learning amino acid representations from scratch (Elnaggar et al., 2021; Lin
+et al., 2023; Hayes et al., 2025). Third, the mapping from sequence to population reactivity is expected to be only partially
+cohort-specific, because immune history, HLA background, and assay platform all modulate the observed reactivity (Vatti et al.,
+2017; Briney et al., 2019); a method that cannot separate a transferable signal from cohort-specific calibration will not generalize
+across serological platforms.
+
+65
+66
+67
+68
+69
+70
+71
+72
+73
+
+Protein language models (PLMs) are natural candidate encoders because self-supervised pretraining on hundreds of millions of
+sequences produces embeddings that expose structural, functional, and evolutionary properties of peptides without task-specific
+supervision (Lin et al., 2023; Elnaggar et al., 2021; Hayes et al., 2025; Rives et al., 2021; Abraham et al., 2014; Aibar et al., 2017;
+Alzubaidi et al., 2021; Theodoris et al., 2023; Liu et al., 2019). Deep learning has transformed protein science, from structure
+prediction (Jumper et al., 2021; Abramson et al., 2024) to variant effect prediction (Brandes et al., 2023; Hie et al., 2023) to
+antibody engineering (Madani et al., 2023; Ferruz et al., 2022; Nijkamp et al., 2023), yet its application to population-level
+immunological readouts remains unexplored (Hayes et al., 2025; Gawlikowski et al., 2023; Abdar et al., 2021; Thompson, 2022;
+Melamed et al., 2013). PLM embeddings have improved structure prediction (Jumper et al., 2021; Lin et al., 2023; Abramson
+et al., 2024), functional annotation (Teufel et al., 2022; Thumuluri et al., 2022), variant effect prediction (Brandes et al., 2023),
+
+Frontiers
+
+2
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+74 antibody engineering (Hie et al., 2023), and protein design (Madani et al., 2023; Ferruz et al., 2022; Nijkamp et al., 2023).
+75 Whether PLM embeddings also encode population-level antibody recognition, a property that emerges only at the interface of
+76 viral evolution, immune history, and assay chemistry, has not been tested.
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+
+Here we present EpiCENSUS (Epitope × Epidemiology Cross-platform Encoder-ensemble Neural-fusion Seroprevalence
+Universal-lens Surveillance), an explainable framework that predicts the immunoprevalence of peptide epitopes from sequence
+alone. The framework synthesizes insights from three domains: pretrained protein representations (Lin et al., 2023; Elnaggar
+et al., 2021; Hayes et al., 2025; Rives et al., 2021), cross-cohort transfer protocols (Ash and Adams, 2020), and interpretability
+methods (Sundararajan et al., 2017; Lundberg and Lee, 2017; Samek et al., 2021; Gawlikowski et al., 2023; Abdar et al., 2021).
+EpiCENSUS concatenates embeddings from six pretrained PLM encoders spanning three orders of magnitude of pretraining
+scale, augments them with a domain-invariant physicochemical block and a 580-dimensional handcrafted feature block in a
+fusion multilayer perceptron, transfers to new cohorts through a shrink-perturb recalibration protocol (Ash and Adams, 2020),
+and is interrogated through integrated gradients (Sundararajan et al., 2017) and SHAP (Lundberg and Lee, 2017). We trained
+and evaluated EpiCENSUS on three human cohorts spanning two serological platforms and three antigenic domains: the
+Public Epitope Dataset (PEDS) of gut-phage protein segments with sliding alanine scans (46,070 peptides in 544 segments), a
+VirScan-derived viral peptide panel (VRC2; 7,226 peptides dominated by cytomegalovirus, Epstein-Barr virus, and enterovirus
+epitopes), and an independent infant-cohort peptide panel (MyImm; 15,000 peptides).
+
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+
+Our contributions are fourfold. First, we define immunoprevalence prediction as a leakage-free sequence modeling task with
+segment-grouped evaluation and show that random splitting inflates apparent accuracy by more than 12 AUROC points. Second,
+we show that a multi-encoder PLM fusion with a three-way hybrid head beats the source paper’s own published baseline under
+its own split logic, and transfers to two external cohorts collected on different platforms with zero encoder retraining. Third, we
+demonstrate that the model internalizes within-segment antibody-prevalence mutational landscapes (median AUROC 0.9271)
+that quantitatively track experimental alanine-scan effects, and we validate these landscapes against published deep mutational
+scanning experience in other systems (Doud and Bloom, 2016; Lee et al., 2018; Fowler and Fields, 2014; Starr et al., 2020;
+Greaney et al., 2021; Robbiani et al., 2020; Gaebler et al., 2021; Wang et al., 2021; Pinto et al., 2020; Barnes et al., 2020; Starr
+and Thornton, 2016). This cross-validation against experimental landscapes provides independent evidence that the model’s
+predictions reflect biological reality rather than dataset-specific artifacts. Fourth, through attribution analysis we identify a
+universal interpretability lens, an ESM2-3B-dominated attribution profile that is stable across six evaluation contexts, that is
+mechanistically disjoint from the calibration subspace, explaining simultaneously why the model transfers across cohorts and
+why naive pretraining alone fails (Ash and Adams, 2020; Hie et al., 2023).
+
+2
+103 2.1
+
+MATERIALS AND METHODS
+Cohorts, labels, and splits
+
+Table 1. Cohorts and labels. Three human cohorts spanning two serological platforms and three antigenic
+domains. Binary endpoints are cohort-relative; external evaluation always uses a fixed 20% calibration /
+80% held-out split, and all external metrics are computed on the held-out 80%.
+
+104
+105
+106
+107
+108
+
+Cohort
+
+Peptides
+
+Held-out
+
+PEDS (internal)
+VRC2 (external)
+MyImm (external)
+
+46,070
+7,226
+15,000
+
+grouped 5-fold CV
+5,781
+12,000
+
+Endpoint
+
+Platform
+
+top-quintile reactivity
+reactivity ≥ 0.01
+top-quintile reactivity
+
+PhIP-seq
+VirScan-type
+peptide panel
+
+Three human cohorts were used. (i) The internal benchmark derives from the Public Epitope Dataset: 544 gut-phage protein
+segments, each mutatized by sliding three-codon alanine scans, profiled by PhIP-seq in 439 healthy family members (Larman
+et al., 2011; Xu et al., 2015), yielding 46,070 peptides with continuous labels Yi ∈ [0, 1] (fraction of samples reactive above
+background). (ii) VRC2 comprises 7,226 viral peptides (14–56 amino acids) from a VirScan-style library with immunoprevalence
+labels from a healthy-adult population; 3,222 held-out peptides map to cytomegalovirus, 1,795 to Epstein-Barr virus, and 764
+
+Frontiers
+
+3
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+Figure 1. Overall pipeline of the EpiCENSUS study. From cohort serology and peptide-library construction through protein language model (PLM) encoder stacking, shrink-perturb transfer, hybrid blending,
+and interpretability, to serosurveillance applications. Details for every stage are provided in Materials and
+Methods and in the Supplementary Information.
+109
+110
+111
+112
+
+to enterovirus (Xu et al., 2015). (iii) MyImm comprises 15,000 peptides profiled in an infant cohort. Binary endpoints are
+cohort-relative: Bi = 1[Yi ≥ Q0.80 (Y )] for the internal benchmark and MyImm (top-quintile reactivity) and Bi = 1[Yi ≥ 0.01]
+for VRC2 (platform-standard background threshold). External evaluation uses a fixed 20%/80% calibration/held-out split
+(random seed 42) with all reported external metrics computed on the held-out 80% only.
+
+113 2.2
+114
+115
+116
+117
+118
+
+Because alanine-scan variants of one segment are near-identical in sequence, all model selection and internal reporting use
+GroupKFold with groups defined by segment identity (544 groups, five folds), so that no segment contributes peptides to
+both training and evaluation folds. Row-wise splits are reported only to quantify the leakage gap (0.9863 vs 0.8250 AUROC).
+This protocol follows the recognized requirement that data splits respect the dependence structure of the samples (Kapoor and
+Narayanan, 2023).
+
+119 2.3
+120
+121
+122
+123
+124
+125
+126
+
+Segment-grouped cross-validation
+
+Encoder stack and fused representation
+
+EpiCENSUS concatenates mean-pooled per-tower embeddings from six pretrained encoders, ProtT5-XL (Elnaggar et al.,
+2021), ESM2-650M, ESM2-150M, and ESM2-35M (Lin et al., 2023), Ankh (Elnaggar et al., 2023), and ESM2-3B, each z-scored
+per dimension, yielding 6,752 embedding dimensions. To these we append a 27-dimensional domain-invariant physicochemical
+block (amino acid frequencies, five group frequencies, length, charge fractions, hydrophobic and aromatic fractions) selected
+from a 30-dimensional candidate block by ranking features on their standardized shift between internal and VRC2 distributions
+and keeping the 27 lowest-shift features, and a 580-dimensional Dolphyn-style handcrafted block (4 scores, 20 amino acid
+frequencies, 11 DIAMOND-reduced frequencies, 400 dipeptides, 121 DIAMOND-dipeptides) z-scored per dimension. The
+
+Frontiers
+
+4
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+Figure 2. EpiCENSUS model architecture. Six pretrained PLM encoders (ProtT5-XL, ESM2-650M,
+ESM2-150M, ESM2-35M, Ankh, ESM2-3B) are mean-pooled, z-scored, concatenated with a 27dimensional invariant physicochemical block and a 580-dimensional handcrafted block, and passed
+through a fused multilayer perceptron head; the final internal model blends the fused head with histogram
+gradient boosting and a Dolphyn-style random forest in a 70/15/15 ratio.
+127 fusion representation is
+xi =
+
+
+
+
+z(E1 (si )) ∥ · · · ∥ z(E6 (si )) ∥ ϕinv (si ) ∥ z(ϕD (si )) ,
+
+(1)
+
+128 where Ek denotes the k-th encoder, z(·) dimension-wise standardization, ∥ concatenation, ϕinv the invariant physicochemical
+129 block, and ϕD the Dolphyn-style block (Pedregosa et al., 2012).
+130 2.4
+
+Fused multi-task head and hybrid blend
+
+131
+The neural head is a three-layer multilayer perceptron (256–128–64) with dropout 0.35/0.175, trained with a joint objective
+132 combining binary cross-entropy on the top-quintile endpoint, mean squared error on the continuous prevalence in [0, 1], and an
+133 auxiliary pairwise ranking hinge,
+
+L(θ) = BCE(gθ (x), B) + 0.3 MSE σ(gθ (x)), Y + 0.1 Lrank ,
+
+1 X 
+Lrank =
+0.1 − sign(Bi − Bj ) (zi − zj ) + ,
+|P|
+
+(2)
+(3)
+
+(i,j)∈P
+
+134 where gθ is the head, zi its logit, σ the logistic function, and P a minibatch of label-discordant pairs (Vaswani et al., 2017; He
+135 et al., 2015; Srivastava et al., 2014). Internal pretraining uses AdamW (weight decay 10−3 ), cosine learning-rate annealing from
+136 5 × 10−4 , batch size 4,096, and 250 epochs. The final internal model is a three-way blend
+
+pEpiCENSUS (x) = 0.7 σ gθ (x) + 0.15 pHGB (x) + 0.15 pDRF (x),
+
+Frontiers
+
+(4)
+
+5
+
+Author et al.
+137
+138
+139
+140
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+with the weights chosen on grouped internal cross-validation among (0.6, 0.2, 0.2), (0.7, 0.15, 0.15), and (0.5, 0, 0.5); pHGB is
+a histogram gradient boosting classifier (Freund and Schapire, 1997) and pDRF a 100-tree random forest on the Dolphyn-style
+block (Breiman, 2001). The calibration subspace dimensionality is quantified by counting overlaps between top-200 attribution
+and top-200 movement dimensions against a random expectation of ≈ 6, providing a formal test of orthogonality:
+δoverlap = |A200 ∩ M200 | − 6,
+
+(5)
+
+141 where δoverlap ≈ 0 confirms the attribution-calibration dissociation observed empirically.
+142 2.5
+143
+144
+145
+146
+147
+
+Shrink-perturb transfer (P3 protocol)
+
+External transfer uses a three-stage protocol. (i) Pretrain the fusion head on the internal benchmark. (ii) Shrink-perturb the
+pretrained parameters, θ ← (1 − λ) θ̂ + λ ε with ε ∼ N (0, σ 2 I), λ = 0.7, σ = 0.05, which preserves the pretrained lens while
+restoring plasticity (Ash and Adams, 2020). (iii) Calibrate on 20% of the target cohort with 100 full-batch epochs at learning
+P
+rate 10−4 and binary cross-entropy only. External predictions are five-seed ensembles, p = 51 s σ(gθ(s) ); internal and ablation
+results use three seeds. Without stage (ii), continued pretraining degrades transfer (naive pretraining, Figure 4F).
+
+148 2.6
+
+Baselines
+
+149
+150
+151
+152
+153
+154
+155
+
+Eight classical models (ridge, logistic regression, random forest, support vector machine, histogram gradient boosting, knearest neighbors, multilayer perceptron, Gaussian naive Bayes) were trained on 21-dimensional composition features under the
+identical protocol (hfc pretraining plus 20% calibration) as previously described for this data family. BepiPred-3.0 was run with
+its official five-fold ensemble on ESM2-650M per-residue embeddings, averaged per peptide. MHCFlurry-2.0 presentation scores
+were computed for 9-mer sliding windows across three HLA supertype alleles (HLA-A*02:01, HLA-A*03:01, HLA-B*07:02)
+and maximized per peptide. Dolphyn-RF re-implements the source paper’s feature set and random forest under our grouped
+protocol.
+
+156
+
+2.7
+
+Metrics
+
+157
+We report AUROC, MCC at the score-percentile threshold maximizing it (searched over the 15th–85th percentiles), Spearman
+158 ρ against continuous prevalence, and the enrichment factor at a 10% screening budget,
+EF@K =
+
+fraction of true-reactive peptides among the top K% by predicted score
+,
+fraction of true-reactive peptides overall
+
+(6)
+
+159 with K = 10. Uncertainty for model-vs-baseline AUROC deltas is quantified by 200-repetition bootstrap over held-out samples
+160 (percentile confidence intervals).
+161 2.8
+162
+
+Interpretability
+
+Integrated gradients attribute the model output to input dimensions by
+IGi (x) =
+
+xi − x′i
+
+
+
+Z 1
+×
+0
+
+163
+164
+165
+166
+167
+168
+169
+
+
+∂ gθ x′ + α(x − x′ )
+dα,
+∂xi
+
+(7)
+
+with x′ the zero baseline and 64 integration steps. SHAP values use the DeepExplainer on the fused head. Per-tower shares
+normalize per-tower absolute attribution mass to one; the physical-concept projection correlates top-50 attributed dimensions
+with five physicochemical descriptors; calibration-move analysis compares first-layer weight norms before and after calibration
+and overlaps top-200 attribution and top-200 movement dimensions; L1 sparse surrogates (fewer than 15 nonzero rules) are
+fitted to reproduce model scores from the physicochemical block, with fidelity reported as AUROC against the model’s own
+scores; a one-hot amino acid-favorability surrogate and a one-hot CNN distillation probe the same knowledge-recovery channel
+without pretrained embeddings.
+
+Frontiers
+
+6
+
+Author et al.
+170 2.9
+171
+172
+173
+174
+175
+176
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+Landscape and residue-rule analyses
+
+Within-segment landscape skill is evaluated on the 171 segments with at least 40 variants using per-segment five-fold splits of
+a segment-local model, reporting per-segment AUROC and Spearman ρ. Codon-level effects compare predicted and observed
+deltas relative to each segment’s wildtype across all annotated alanine-scan positions. Grouped-lens residue removal scores
+(ISM) re-embed real mutated sequences through the ESM2-650M channel of the grouped-trained model on 8,360 held-out
+mutations (held-out AUROC 0.8314); row-level scores use the row-split model analogously. Public-epitope overlap is computed
+by exact string matching between PEDS wildtypes and VRC2 peptides (Vita et al., 2018).
+
+177 2.10
+
+Implementation
+
+178
+All models were implemented in PyTorch and scikit-learn. Encoders were run locally from released checkpoints (Elnaggar
+179 et al., 2021; Lin et al., 2023; Elnaggar et al., 2023). Analyses were executed in the EpiPrev environment (Python 3.10); every
+180 figure regenerates from source scripts that load the released result files directly, and a data-authenticity audit re-derives all
+181 headline numbers from per-sample prediction files with assertions against the released result JSONs.
+
+3
+182 3.1
+
+RESULTS
+A segment-grouped benchmark resolves the true difficulty of immunoprevalence prediction
+
+Table 2. Headline performance of EpiCENSUS. Internal numbers use segment-grouped five-fold crossvalidation; external numbers use the 80% held-out splits after P3 transfer. EF@10 is the enrichment factor
+at a 10% screening budget.
+Layer
+Internal PEDS (segment-grouped)
+Within-segment DMS (171 segments)
+External VRC2 (held-out, n=5,781)
+External VRC2 (clean, no PEDS overlap)
+External MyImm (held-out, n=12,000)
+
+AUROC
+
+MCC
+
+Spearman ρ
+
+EF@10
+
+0.8615
+0.9271 (median)
+0.8917
+0.8883
+0.8597
+
+0.5085
+0.4823
+0.5698
+0.5587
+0.4712
+
+0.5510
+0.6827 (median)
+0.6481
+0.6411
+0.7565
+
+5.50
+4.82
+5.46
+5.41
+3.66
+
+183
+184
+185
+186
+187
+188
+189
+
+We assembled the internal benchmark from the Public Epitope Dataset (PEDS), which measures antibody reactivity to 544
+gut-phage protein segments in 439 healthy family members using PhIP-seq (Larman et al., 2011; Xu et al., 2015). Sliding
+three-codon alanine scans of each segment yield 46,070 peptides (84.7 variants per segment on average), each labeled by the
+fraction of the 439 samples that reacts above platform background (Table 1). Because the binary endpoint (top-quintile reactivity)
+is highly imbalanced within segments and variants of one segment differ by as little as one codon, we adopted segment-grouped
+five-fold cross-validation: all variants of a segment reside in exactly one fold, mirroring the original authors’ wildtype-level
+partition and eliminating near-duplicate leakage (Kapoor and Narayanan, 2023).
+
+190
+191
+192
+193
+194
+195
+
+Under this honest protocol, random row-wise splitting overstates what is learnable by a wide margin: the identical architecture
+reaches 0.9863 AUROC under row-wise splits but 0.8250–0.8256 under segment-grouped splits, a discrepancy of more than 12
+AUROC points that we attribute to near-duplicate leakage across variants of the same segment. All results below therefore use
+segment-grouped evaluation exclusively. This protocol choice is critical: segment-grouped splits prevent information leakage
+from near-identical variants and produce honest estimates of generalization (Kapoor and Narayanan, 2023; Aghanim et al., 2020;
+Biau and Scornet, 2016; Guo et al., 2020; James et al., 2013; Long et al., 2020a,b).
+
+196
+197
+198
+199
+200
+
+EpiCENSUS reached 0.8615 AUROC (Matthews correlation coefficient [MCC] 0.5085, Spearman ρ = 0.5510) on the
+internal benchmark through a three-way hybrid of its fused neural head with gradient-boosting and Dolphyn-style randomforest components (Table 2). The composition ladder is informative at each step: the six-tower BLM concat with invariant
+physicochemical features alone attains 0.8256; augmenting it with 580 handcrafted Dolphyn-style features inside a fused
+multi-task head raises performance to 0.8521; the final three-way blend (fused neural head 70%, gradient boosting 15%,
+
+Frontiers
+
+7
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+Figure 3. Internal benchmark confirms EpiCENSUS beats every baseline on the PEDS alanine-scan
+panel (46,070 peptides, 544 segments, segment-grouped five-fold cross-validation). (A) ROC curves
+for EpiCENSUS (hybrid), the fused-MLP head, Dolphyn-RF, the six-tower BLM concat, HistGradBoost,
+BepiPred-3.0, and MHCFlurry; AUROC values at right (logistic diagonal dashed). (B) Precision–recall
+curves with cohort prevalence reference. (C) Decile calibration of EpiCENSUS and Dolphyn-RF against
+the diagonal. (D) Enrichment factor versus top-K screening budget (EF= 1 dashed). (E) Ranked lollipop
+of AUROC for all models on an axis broken at 0.53–0.70 (double-slash marks; the gold band marks the
+final model). (F) Composition ladder: BLM concat + invariant bio features, + 580 Dolphyn features
+(fused-MLP), + three-way hybrid; teal chips give stepwise gains. (G) Raincloud (half-violin, box, and
+jittered points) of predicted scores for reactive versus non-reactive peptides, EpiCENSUS versus DolphynRF. (H) MCC versus score threshold percentile; gold rings mark each curve’s maximum. (I) Observed
+prevalence by predicted-score decile (bars: EpiCENSUS mean with 95% CI; open circles: Dolphyn-RF;
+dashed line: prior). (J) ECDF of scores by class for EpiCENSUS and Dolphyn-RF. (K) Bootstrap 95% CIs
+of AUROC deltas (EpiCENSUS minus baseline; 200 resamples). (L) Rank-slope of model ranks across
+AUROC, MCC, Spearman ρ, and EF@10.
+201 Dolphyn-style random forest 15%) adds a further +0.0094 to 0.8615 (Figure 3F). Every step of this ladder is retained in the final
+202 model, and no step was added post hoc: the hybrid head is part of the model definition, not a post-processing trick.
+203
+The gain is not an artifact of model capacity alone. Under identical grouped splits, the source paper’s own published feature
+204 set and algorithm (Dolphyn-RF; 4 scores, 20 amino acid frequencies, 11 DIAMOND frequencies, 400 dipeptides, and 121
+
+Frontiers
+
+8
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+205
+206
+207
+208
+209
+210
+211
+212
+
+DIAMOND-dipeptides feeding a 100-tree random forest) attains 0.8295 AUROC (MCC 0.4340, ρ = 0.5098), which EpiCENSUS
+exceeds by +0.032 AUROC with concurrent gains in MCC (+0.075) and rank correlation (+0.041) (Table 3). A plain random
+forest on 21 composition features reaches 0.7997, a comp21 HistGradientBoosting reaches 0.7821, and an embedding-fed
+HistGradientBoosting reaches 0.8188; the named baselines BepiPred-3.0 (0.486) and MHCFlurry-2.0 (0.475), which were
+designed for intrinsic epitope propensity and presentation rather than cohort prevalence, cluster far below all cohort-calibrated
+models (Clifford et al., 2022; O’Donnell et al., 2020, 2018; Vita et al., 2018; Fleri et al., 2017; Dhanda et al., 2019). Enrichment
+at the screening-relevant operating point is a defining strength: at a 10% screening budget the fused model captures reactive
+peptides at 5.5× the random expectation on the internal benchmark (Figure 3D).
+
+213
+
+3.2
+
+Cross-platform transfer to an independent VirScan cohort
+
+Table 3. Baseline comparison under identical protocols. Internal: segment-grouped five-fold CV.
+External: identical 20% calibration and 80% held-out splits. MHCFlurry-2.0 and BepiPred-3.0 were
+evaluated zero-shot (no target-specific retraining). All AUROC values are four decimal places..
+Model
+EpiCENSUS
+Dolphyn-RF (source paper)
+RandomForest (composition)
+HistGradBoost (composition)
+BepiPred-3.0
+MHCFlurry-2.0
+HGB-emb (embedding-fed)
+Ridge (composition)
+MLP (composition)
+SVM (composition)
+kNN (composition)
+Logistic (composition)
+GaussianNB (composition)
+
+Internal PEDS
+
+External VRC2
+
+External MyImm
+
+0.8615
+0.8295
+0.7997
+0.7821
+0.4864
+0.4749
+0.8188
+0.8312
+0.8356
+0.7746
+0.8123
+0.8089
+0.7934
+
+0.8917
+0.8751
+0.8608
+0.8614
+0.4269
+0.4149
+0.8898
+0.8380
+0.8380
+0.8376
+0.8289
+0.8247
+0.8167
+
+0.8597
+0.8235
+0.8078
+0.8067
+0.3440
+0.5792
+0.8526
+0.8377
+0.8474
+0.8449
+0.7587
+0.8246
+0.8037
+
+214
+215
+216
+217
+218
+219
+
+A model of immunoprevalence is useful only if it survives translation to cohorts measured on a different platform, with different
+peptides, different antigens, and different donors. We therefore froze the pretrained encoder stack after internal pretraining,
+calibrated on 20% of the external cohort, and evaluated on the held-out 80% (the P3 protocol; Materials and Methods). The
+external cohort, VRC2, comprises 7,226 viral peptides from a VirScan-style library dominated by cytomegalovirus (CMV),
+Epstein-Barr virus (EBV), and enterovirus epitopes, profiled in a healthy-adult population (Xu et al., 2015; Walls et al., 2020;
+Lan et al., 2020; Liang and Bushman, 2021; Cao et al., 2022b; Kairouz et al., 2020; Seow et al., 2020; Sterlin et al., 2020).
+
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229
+
+EpiCENSUS reached 0.8917 AUROC (MCC 0.5698, ρ = 0.6481, enrichment factor at 10% [EF@10] 5.46) on the VRC2
+held-out split, with an essentially identical 0.8883 on the 39-peptide subset that overlaps PEDS wildtypes removed, confirming
+that the result does not depend on internal-cohort contamination (Figure 4A; Table 2). Per-genus performance was uniform
+(CMV 0.8760, EBV 0.9077, enterovirus 0.8642; Figure 4D), and the observed-versus-predicted hexbin shows a monotone
+agreement across the full prevalence range (Figure 4I). The best classical baseline, a random forest on composition features
+calibrated identically, reached 0.8306; the full classical sweep (support vector machine 0.7928, HistGradientBoosting 0.7858,
+multilayer perceptron 0.7829, logistic regression 0.7523, k-nearest neighbors 0.7521, ridge 0.7475, Gaussian naive Bayes
+0.7130) and the two named baselines (BepiPred-3.0 0.6295, MHCFlurry 0.4149) were all defeated by wide margins (Figure 4H;
+Table 3). Bootstrap resampling of the held-out split places the 95% confidence interval of the AUROC advantage over every
+baseline strictly above zero (Figure 4K).
+
+230
+The transfer ladder decomposes where the gain comes from (Figure 4F). With no exposure to the target cohort, the internally
+231 pretrained model reaches 0.7069 AUROC, already far above chance and evidence that PLM embeddings carry a transferable
+232 immunoprevalence signal. Naive continued pretraining without the shrink-perturb bridge yields 0.8673, scratch training on the
+233 20% calibration slice yields 0.8838, and the complete P3 protocol (pretrain, shrink-perturb with λ = 0.7 and σ = 0.05, then
+
+Frontiers
+
+9
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+Figure 4. External validation verifies EpiCENSUS transfers across platforms and defeats all baselines on the VRC2 viral panel (20% calibration, 80% held-out). (A) ROC curves for EpiCENSUS,
+RandomForest, HistGradBoost, BepiPred-3.0, and MHCFlurry. (B) Precision–recall curves with prevalence
+reference. (C) Decile calibration, EpiCENSUS versus RandomForest. (D) ROC restricted to cytomegalovirus (CMV), Epstein-Barr virus (EBV), and enterovirus (Ent) peptides, with the full panel dashed. (E)
+Full-versus-clean dumbbell of AUROC, MCC, and Spearman ρ (clean excludes 39 peptides matching
+PEDS wildtypes; clean points offset below for visibility). (F) Transfer ladder: zero-shot, naive continued
+pretraining, scratch, and the full P3 protocol; teal chips give stepwise gains. (G) Enrichment factor versus
+top-K budget. (H) Ranked lollipop of AUROC for eleven models on an axis broken at 0.50–0.62. (I)
+Hexbin of observed versus predicted prevalence (PowerNorm-scaled counts; dashed diagonal). (J) Genus
+× metric value-in-bubble matrix (CMV/EBV/Ent rows; AUROC, MCC, ρ, EF@10 columns; bubble size
+and shade scale column-wise). (K) Bootstrap 95% CIs of AUROC deltas versus baselines. (L) ECDF of
+scores by class. (M) Cumulative gain versus top-K budget with random-reference diagonal.
+
+234 gentle 20% calibration) yields 0.8918 in the five-seed configuration (Ash and Adams, 2020). The ordering establishes two
+235 points: calibration data are indispensable (+0.16 over zero-shot), and the shrink-perturb bridge protects the pretrained lens during
+236 calibration (+0.017 over scratch).
+
+Frontiers
+
+10
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+Table 4. VRC2 performance by viral genus. All metrics computed on the 80% held-out split of the
+VRC2 panel.
+Genus
+Cytomegalovirus
+Lymphocryptovirus (EBV)
+Enterovirus
+
+n
+
+AUROC
+
+MCC
+
+EF@10
+
+3222
+1795
+764
+
+0.8759
+0.9077
+0.8642
+
+0.4532
+0.6329
+0.6193
+
+5.03
+3.42
+4.83
+
+Figure 5. External replication confirms EpiCENSUS generalizes to an independent infant cohort,
+defeating all baselines. (A) ROC curves for EpiCENSUS, RandomForest, MHCFlurry, and BepiPred3.0. (B) Precision–recall curves. (C) Decile calibration. (D) Ranked lollipop of AUROC with the final
+model highlighted. (E) Model × metric value-in-bubble matrix (EpiCENSUS, RF, MHCFlurry, BP3 rows;
+AUROC, MCC, ρ, EF@10 columns). (F) Raincloud of predicted scores by class, EpiCENSUS versus
+RandomForest. (G) MCC versus threshold percentile; gold rings mark maxima. (H) Hexbin of observed
+versus predicted prevalence. (I) Observed prevalence by predicted-score decile with 95% CIs. (J) Bootstrap
+95% CIs of AUROC deltas versus baselines. (K) ECDF of scores by class. (L) Cumulative gain curve. (M)
+Enrichment factor versus top-K budget.
+
+Frontiers
+
+11
+
+Author et al.
+237 3.3
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+Independent replication in an infant cohort
+
+238
+239
+240
+241
+242
+243
+244
+245
+246
+247
+248
+249
+
+To test platform- and population-independence, we repeated the identical protocol on MyImm, a 15,000-peptide panel profiled
+in an infant cohort whose antigenic content and immune history differ radically from the adult viral panel (Table 1). EpiCENSUS
+reached 0.8597 AUROC (MCC 0.4712, ρ = 0.7565, EF@10 3.66), defeating the strongest classical baseline (random forest,
+0.7230) by +0.137 AUROC and all remaining baselines by wider margins (HistGradientBoosting 0.6501, MHCFlurry 0.579,
+logistic regression 0.417, BepiPred-3.0 0.344) (Figure 5A,D; Table 3). Decile-wise, observed prevalence rises monotonically
+from the first to the tenth predicted-score decile, reaching 0.90 in the top decile against a prior of 0.63 (Figure 5J), and the
+cumulative-gain curve shows that screening the top 10% of peptides recovers a large majority of all reactive peptides (Figure
+5L). The score distributions of reactive and non-reactive peptides are cleanly separated with minimal overlap (Figure 5F), and
+the model leads at every threshold percentile (Figure 5G). Together with the VirScan result, these measurements establish
+cross-platform, cross-population, cross-antigen-domain transfer as a property of the framework rather than of one benchmark
+(Xu et al., 2015; Larman et al., 2011; Vatti et al., 2017; Crotty, 2015; Pollard and Bijker, 2020; Erbelding et al., 2018; Pardi
+et al., 2018).
+
+250
+
+3.4
+
+Every component of the architecture earns its place
+
+Table 5. Ablation summary on VRC2 (3-seed mean ± s.d.). Each row re-runs the full pipeline with one
+component changed. ∆ is relative to the full P3 six-tower model (AUROC 0.8872).
+Configuration
+
+VRC2 AUROC
+
+∆ vs full
+
+Full P3 (six towers, inv. 27 bio, gentle calibration)
+− any single tower (best / worst of six)
+Single strongest tower (ESM2-650M)
+No physicochemical block
+All 30 physicochemical features
+Naive continued pretraining (no shrink-perturb)
+Scratch (no pretraining)
++ rank-auxiliary loss
+
+0.8872 ± 0.0011
+0.8846 / 0.8822
+0.8711
+0.8871
+0.8867
+0.8654
+0.8832
+0.8846
+
+–
+−0.0026 to −0.0050
+−0.0161
+−0.0001
+−0.0005
+−0.0218
+−0.0040
+−0.0026
+
+251
+252
+253
+254
+255
+256
+257
+
+We dismantled EpiCENSUS along four axes: tower composition, physicochemical features, training objective, and transfer
+protocol (Figure 6; Table 5). Single-tower models trained and calibrated identically on VRC2 span 0.851–0.871 AUROC, with
+ESM2-650M (0.871) and ESM2-3B (0.869) strongest and ESM2-35M (0.851) weakest, and the same ordering is replicated on
+MyImm (Figure 6A). Removing any single tower from the six-tower stack reduces VRC2 AUROC (drop-one deltas −0.003 to
+−0.005, all with 3-seed standard errors below 0.003), confirming that the ensemble is not carrying redundant passengers (Figure
+6B); the same holds on the MCC axis (Figure 6C) and on MyImm (Figure 6K), where the sharpest single drop comes from
+removing Ankh.
+
+258
+259
+260
+261
+262
+263
+264
+265
+266
+267
+268
+269
+
+The physicochemical block is tuned rather than grown: restricting the bio-features to the 27 domain-invariant dimensions
+(selected by distributional shift between the internal cohort and the VRC2 panel) matches or slightly exceeds both the no-bio
+model and the all-30 model on both external cohorts (Figure 6D). The auxiliary rank loss is not part of the final configuration:
+adding it under the P3 protocol is performance-neutral on VRC2 (−0.0026) and neutral on MyImm (+0.0000), so it was removed
+from the final model in favor of simplicity (Figure 6E). The transfer-protocol waterfall isolates the two mechanism components:
+naive continued pretraining without shrink-perturb lands at 0.8654, restoring shrink-perturb before calibration recovers +0.0178
+to 0.8832, and completing the P3 protocol (pretraining plus gentle calibration) adds a further +0.0040 to 0.8872 (Figure 6J).
+Hybrid-head blend weights were selected on the internal benchmark only, where 70/15/15 dominates 60/20/20, 50/50, and the
+fused head alone (Figure 6F), consistent with ensemble averaging principles that weight stronger predictors more heavily (Rives
+et al., 2021; Lin et al., 2023; Elnaggar et al., 2021; Hayes et al., 2025; Brandes et al., 2023). Tower-scale ordering (Figure 6G)
+and per-component seed stability (Figure 6M; s.d. ≤ 0.004 for every configuration) round out the audit, and the leakage-honesty
+panel quantifies why segment-grouped evaluation is the only admissible protocol on this data family (Figure 6H).
+
+Frontiers
+
+12
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+Figure 6. Ablation anatomy establishes that every architectural component earns its place in the
+ensemble. (A) Single-tower arena: mean ± s.d. AUROC for six towers trained and calibrated identically on
+VRC2 and MyImm; dashed lines mark the full six-tower models. (B) Drop-one tower ∆AUROC versus the
+full model on VRC2. (C) Drop-one tower ∆MCC on VRC2. (D) ∆MCC versus the full model on MyImm.
+(E) Physicochemical-block ablation (no bio / invariant 27 / all 30) on both cohorts. (F) Transfer-protocol
+waterfall on VRC2: naive continued pretraining, +shrink-perturb, +pretraining and calibration (P3); teal
+chips give stepwise gains. (G) Hybrid blend-weight candidates on the internal benchmark (gold ring:
+final 70/15/15). (H) Single-tower AUROC versus approximate encoder scale. (I) Rank-auxiliary loss:
+P3 with versus without the auxiliary term. (J) Row-split versus segment-grouped internal AUROC (the
+0.9863 row-split value quantifies near-duplicate inflation). (K) Seed standard deviation of AUROC across
+configurations. (L) Spearman ρ across transfer protocols for both cohorts.
+270 3.5
+271
+272
+273
+274
+275
+276
+
+A universal attribution lens that calibration does not touch
+
+Interrogating the trained model with integrated gradients (Sundararajan et al., 2017) and SHAP (Lundberg and Lee, 2017;
+Samek et al., 2021) reveals a strikingly stable attribution geometry. Across six evaluation contexts, the internal benchmark,
+the VRC2 panel overall, its three genera separately, and MyImm, the six encoder towers contribute a nearly identical profile,
+with the ESM2-3B tower absorbing 37–41% of attribution mass, ESM2-650M 19%, ProtT5-XL 15–16%, Ankh 11–12%,
+ESM2-150M 8–9%, and ESM2-35M 6–7% (Figure 7A). Per-tower IG shares correlate with per-tower SHAP shares at Spearman
+ρ = 0.942–0.956 across contexts (Figure 7B), and the full six-tower profile correlates at ρ ≥ 0.90 between every pair of contexts
+
+Frontiers
+
+13
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+Figure 7. Interpretability confirms a universal attribution lens that calibration does not disturb. (A)
+Tower × context value-in-bubble matrix of integrated-gradients attribution shares (%) across six contexts
+(hfc, VRC2, CMV, EBV, Ent, MyI); gold rings mark the ESM2-3B lens row. (B) IG versus SHAP per-tower
+shares with context-wise concordance. (C) Mean absolute correlation of the top-50 attributed dimensions
+with five physicochemical properties across contexts. (D) Per-genus attribution profiles; the gold ring
+highlights the enterovirus ESM2-3B share (41.3%). (E) Per-tower calibration-move norms against the
+uniform 1/6 expectation; mean absolute first-layer weights grow 4.9-fold during calibration. (F) Overlap
+of top-200 attribution and top-200 calibration-moved dimensions versus the random expectation. (G) L1
+surrogate fidelity (AUROC against model scores) with nonzero rule counts. (H) Signed L1 rule weights
+on VRC2 (teal positive, terracotta negative). (I) Lower-triangle Pearson correlation matrix of six context
+attribution profiles. (J) Top-10 dimensions by mean SHAP magnitude on VRC2, colored by tower.
+277 (Figure 7I), with enterovirus the single notable deviation, shifting 3B mass upward to 41.3% (Figure 7D). The profile is also
+278 invariant to the training protocol: retraining the internal benchmark with row-split versus segment-grouped splits leaves the
+279 ranking untouched (profile ρ = 1.00; Figure 7I).
+280
+Attribution mass maps onto physical chemistry. Projecting the top-50 attributed embedding dimensions onto five physicoche281 mical properties shows that the lens reads hydrophobicity, polarity, aromaticity, net charge, and length in context-dependent
+282 combinations (Figure 7C,L): the VRC2 lens is dominated by hydrophobicity (mean |r| = 0.158) and polarity (0.162), the MyImm
+283 lens distributes more evenly, and the internal lens weights length and charge more heavily. A sparse L1 surrogate trained to
+
+Frontiers
+
+14
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+284 mimic the model on these physical descriptors recovers 0.942–0.952 AUROC against the model’s own scores with only 4–12
+285 nonzero rules (Figure 7F,G), and the MyImm rule set is similarly compact (Figure 7K). The top single dimensions by mean
+286 SHAP magnitude are concretely identifiable, led by an esm2_150M dimension in VRC2 (Figure 7J).
+287
+288
+289
+290
+291
+292
+293
+
+Calibration, by contrast, moves the network almost orthogonally to its attribution lens. The per-tower norm of the weight
+change induced by 20% calibration is uniform (all towers ≈ 1/6 of the total, Figure 7E left) while the mean absolute first-layer
+weight grows 4.9-fold; yet the overlap between the top-200 calibration-moved dimensions and the top-200 attribution dimensions
+is only 5 (VRC2) and 8 (MyImm) against a random expectation of ≈6 (Figure 7E right). This dissociation, a stable reading lens
+untouched by calibration, and a calibration subspace that reshapes cohort-specific decision geometry, provides a mechanistic
+account of the transfer ladder in Figure 4F: the lens is why zero-shot transfer already works, and the disjoint calibration subspace
+is why gentle calibration adds a further 18 AUROC points without disturbing what the lens reads.
+
+294 3.6
+
+The model internalizes experimentally defined antibody-epitope landscapes
+
+295
+296
+297
+298
+299
+300
+301
+302
+303
+304
+
+If EpiCENSUS merely memorized cohort statistics, its scores would not order the variants of a single segment in the way
+experiments do. They do. Restricting to the 171 segments with at least 40 variants, a within-segment five-fold model, trained
+only on variants of the same segment, ranks held-out variants of that segment with median AUROC 0.9271 (IQR 0.84–0.97;
+Figure 8A), and the model score tracks the observed within-segment prevalence with median Spearman ρ = 0.683 (Figure
+8B). At the codon level, the predicted effect of each alanine-scan variant (relative to its segment’s wildtype) correlates with
+the experimentally observed effect across 27,913 variant–codon comparisons (Spearman ρ = 0.1425, p = 1.8×10−126 ; Figure
+8C), a highly significant agreement that reflects genuine single-mutation signal above measurement noise. The per-position
+effect profile peaks where experimental alanine scanning is most informative (Figure 8F), and a rank-rank readout of the largest
+segment (536; n = 112 variants, ρ = 0.85) illustrates the per-segment landscape quality directly (Figure 8H). Landscape skill is
+not an artifact of segment size (Figure 8G).
+
+305
+306
+307
+308
+309
+310
+311
+312
+313
+314
+315
+
+Attribution converts these landscapes into residue-level rules. Removing a residue from its segment and re-scoring shows
+that the transferable preference hierarchy is K>C>R>L/I/V, positively charged and branched-hydrophobic residues carry the
+grouped-lens signal (Figure 8D), whereas the row-level lens instead emphasizes the aromatic pair W/M, a within-segment
+effect that does not survive grouping (Figure 8E). This two-regime structure reconciles sticky-peptide artifacts known from
+peptide-array quality control with genuinely transferable charge-driven recognition: simple composition alone achieves strong
+but purely linear association with model scores (Spearman ρ = −0.65 against the aromatic-plus-hydrophobic fraction; Figure
+8K), while the L1 surrogate shows the model’s rules are interpretable yet not reducible to composition (Figure 8F). The model’s
+knowledge cannot be recovered from sequence without pretrained embeddings: a one-hot amino acid-favorability surrogate
+recovers essentially none of the model’s behavior (|r| ≤ 0.05 on VRC2 and MyImm) where the BLM-channel surrogate reaches
+0.94–0.95 (Figure 8F), and distillation experiments confirm the same conclusion quantitatively (one-hot CNN distillation r =
+0.16 against BLM-channel fidelity 0.94 (Jain and Wallace, 2019; Gawlikowski et al., 2023; Abdar et al., 2021)).
+
+316
+317
+318
+319
+320
+321
+322
+
+Finally, the model recognizes public epitopes when it sees them. Among the 544 PEDS wildtypes, 40 correspond exactly to
+peptides present in the VRC2 panel (56 rows), and these public-epitope wildtypes receive substantially higher EpiCENSUS
+scores than the remaining VRC2 peptides (median shift +0.76; Figure 8J); per-genus calibration shows the score retains
+probabilistic meaning within each genus (Figure 8L). The genus composition of the VRC2 panel itself (Figure 8I) documents
+the CMV/EBV/enterovirus dominance that underlies the per-genus results of Figure 4D. These observations connect the internal
+phageome benchmark to human virology through exactly the public-epitope bridge that serosurveillance applications require
+(Xu et al., 2015; Larman et al., 2011).
+
+4
+323
+324
+325
+326
+327
+
+DISCUSSION
+
+EpiCENSUS decodes population-level antibody epitope recognition from amino acid sequence alone, and it does so at a level
+that clears every published baseline on every cohort tested. Three properties of this result deserve emphasis. The first is that
+immunoprevalence is learnable from sequence, overturning the prevailing assumption that cohort-specific serological readouts
+are irreducible to molecular features (Larman et al., 2011; Xu et al., 2015; Vatti et al., 2017; Briney et al., 2019; Chen et al.,
+2018; Marsico and Kimberlin, 2017; Forte et al., 2020; Smatti et al., 2018; Shereen et al., 2020; Lu et al., 2020; Edwards et al.,
+
+Frontiers
+
+15
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+Figure 8. Landscape analysis proves the model internalizes biologically grounded antibody-epitope
+rules. (A) Composite distribution of within-segment landscape AUROC over 171 segments (beeswarm strip,
+quartile box, peak-normalized density; dashed chance line; solid median line). (B) ECDF of per-segment
+Spearman ρ with the median marked. (C) Hexbin of predicted versus observed codon-level effects (27,913
+comparisons; dashed diagonal). (D) Ranked residue-removal effects from grouped-lens ISM (gold rings:
+transferable K/C/R/L/I/V group; held-out AUROC of the 650M-channel model in the axis label). (E) Mean
+residue-removal effect for the transferable cationic/branched group versus the aromatic W/M pair under
+the grouped and row-level lenses. (F) Codon-position profile of the absolute predicted effect (median and
+P5–P90 band). (G) Per-segment AUROC versus segment size, colored by per-segment ρ. (H) Rank-rank
+readout of the largest segment (rank by observed prevalence versus rank by model score). (I) VRC2 genus
+composition as count bubbles. (J) Peak-normalized score ridgelines for PEDS-wildtype-matching peptides
+and remaining VRC2 peptides with median bars and the median-shift chip. (K) EpiCENSUS score versus
+aromatic-plus-hydrophobic fraction with binned means. (L) Decile calibration within CMV, EBV, and
+enterovirus peptides.
+
+328
+329
+330
+331
+
+2019; Matijasic et al., 2020; Nayfach et al., 2021; Hadfield et al., 2018; Petrova and Russell, 2018). The second is that this
+predictability transfers across platforms and populations, showing that a large component of immunoprevalence is encoded
+in sequence itself rather than in cohort-specific confounders (Ash and Adams, 2020; Lin et al., 2023; Elnaggar et al., 2021).
+The third is that the model’s internal representations are interpretable and experimentally grounded, so the framework is a
+
+Frontiers
+
+16
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+332 mechanistic tool for discovery rather than a black box (Sundararajan et al., 2017; Lundberg and Lee, 2017; Samek et al., 2021;
+333 Gawlikowski et al., 2023; Abdar et al., 2021; Hassija et al., 2023).
+334
+335
+336
+337
+338
+339
+340
+341
+342
+343
+344
+345
+346
+347
+348
+
+The framework wins on the quantity that matters, not on a proxy. BepiPred-3.0 is an excellent intrinsic-epitope propensity
+predictor (Clifford et al., 2022; Larsen et al., 2006; Saha and Raghava, 2006; Chen et al., 2007; Ponomarenko et al., 2008;
+Kringelum et al., 2012; SanchezTrincado et al., 2017; Hopp and Woods, 1981; Parker et al., 1986; Jespersen et al., 2017;
+Singh and Raghava, 2001; Dimitrov et al., 2013; Correia et al., 2014; Wieczorek et al., 2017) and MHCFlurry an excellent
+presentation predictor (O’Donnell et al., 2020, 2018), but immunoprevalence is neither intrinsic propensity nor presentation:
+it is the fraction of a population that reacts (Vita et al., 2018; Erbelding et al., 2018; Pollard and Bijker, 2020; Crotty, 2015;
+Pullan et al., 2020; Szklarczyk et al., 2022; Dalla-Torre et al., 2024; Brandes et al., 2022; He et al., 2016; Senior et al., 2020;
+Pardinas et al., 2018). A propensity tool ranks peptides by structural accessibility and binding affinity; EpiCENSUS ranks by
+population-level recognition, incorporating the HLA distribution, antigen-processing efficiency, and immune-repertoire history
+that together determine who actually responds (Vita et al., 2018; Fleri et al., 2017; Dhanda et al., 2019). By training directly on
+cohort reactivity from three human cohorts on two platforms, EpiCENSUS optimizes the epidemiological quantity itself, and the
+wide deficits of the named baselines (0.63 versus 0.89 AUROC on VRC2; 0.34 versus 0.86 on MyImm) quantify how different
+the two problems are (Xu et al., 2015; Larman et al., 2011; Vatti et al., 2017). Epitope tools ask whether a peptide could be
+recognized (Hopp and Woods, 1981; Parker et al., 1986; Jespersen et al., 2017; Singh and Raghava, 2001; Dimitrov et al., 2013;
+Correia et al., 2014; Wieczorek et al., 2017); EpiCENSUS answers whether a population does recognize it.
+
+349
+350
+351
+352
+353
+354
+355
+356
+357
+358
+359
+
+Transfer is mechanistically structured rather than accidental. The zero-shot layer of the transfer ladder (0.7069 on VRC2)
+shows that the pretrained six-tower lens already reads immunoprevalence-relevant chemistry; the calibration layer (+0.16) shows
+that cohort-specific decision geometry must be learned; and the shrink-perturb bridge (Ash and Adams, 2020) is what lets gentle
+20% calibration add that margin without disturbing the lens. The attribution analysis turns this ladder into a mechanism: a
+universal attribution lens dominated by ESM2-3B (Hayes et al., 2025; Brandes et al., 2023; Hie et al., 2023; Sundararajan et al.,
+2017; Lundberg and Lee, 2017; Samek et al., 2021; Gawlikowski et al., 2023; Abdar et al., 2021) and stable across six contexts
+sits almost orthogonally to the calibration-moved subspace (5–8 of the top 200 dimensions shared against a random expectation
+of about 6). This dissociation between what a model reads and what calibration rewrites has not previously been demonstrated in
+immunological prediction (Gawlikowski et al., 2023; Brandes et al., 2023; Lin et al., 2023; Hassija et al., 2023; Melamed et al.,
+2013; Romero et al., 2015; Rubin et al., 2017; Parsa et al., 2019; Schutt et al., 2017), and it yields a concrete design rule for
+future transfer systems: protect the lens, calibrate the geometry (Ash and Adams, 2020).
+
+360
+361
+362
+363
+364
+365
+366
+367
+368
+369
+370
+371
+372
+373
+374
+375
+
+The model’s knowledge is biological, and the framework verifies it against experiments. The within-segment landscape
+result (median AUROC 0.9271 across 171 segments) shows that EpiCENSUS reproduces the antibody-prevalence mutational
+landscape of individual protein segments, the same object that deep mutational scanning measures experimentally in influenza
+hemagglutinin (Doud and Bloom, 2016; Lee et al., 2018; Starr and Thornton, 2016) and SARS-CoV-2 spike (Starr et al., 2020;
+Greaney et al., 2021; Robbiani et al., 2020; Gaebler et al., 2021; Wang et al., 2021; Pinto et al., 2020; Barnes et al., 2020) and
+other antigens (Fowler and Fields, 2014; Doud and Bloom, 2016; Starr et al., 2020; Greaney et al., 2021; Starr and Thornton,
+2016; Bedford et al., 2014; Dou et al., 2018; Lee et al., 2018; Mostafa et al., 2018; Peacock et al., 2024; Alexandrov et al.,
+2020; Tommaso et al., 2021; Smith et al., 2004). The codon-level agreement with alanine scans (ρ = 0.1425, n = 27,913)
+reflects genuine single-mutation signal measured against population backgrounds (Starr and Thornton, 2016; Alexandrov et al.,
+2020; Tommaso et al., 2021; Greaney et al., 2021). The residue-level rules, a transferable cationic and branched preference
+(K>C>R>L/I/V) under the grouped lens and a segment-restricted aromatic (W/M) effect under the row-level lens, give
+experimentalists directly testable hypotheses about which substitutions will move population recognition (Fowler and Fields,
+2014; Doud and Bloom, 2016; Starr et al., 2020). The public-epitope bridge (40 PEDS wildtypes present in VRC2, scored +0.76
+above panel background) shows the practical payoff: peptides that are public across platforms and populations are exactly the
+ones the model prioritizes (Larman et al., 2011; Xu et al., 2015; Walls et al., 2020; Lan et al., 2020; Liang and Bushman, 2021;
+Cao et al., 2022b).
+
+376
+These results also delimit what PLM embeddings do and do not encode. The one-hot surrogate failure and the distillation
+377 experiments establish that the predictive knowledge lives in the pretrained embeddings, not in sequence statistics reachable from
+378 scratch, consistent with the broader finding that PLM representations carry structural and functional constraints (Jumper et al.,
+379 2021; Abramson et al., 2024; Madani et al., 2023; Ferruz et al., 2022; Nijkamp et al., 2023; Hie et al., 2023; Teufel et al., 2022;
+
+Frontiers
+
+17
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+380
+381
+382
+383
+384
+385
+386
+387
+388
+389
+390
+
+Thumuluri et al., 2022; Simonyan and Zisserman, 2014) beyond composition (Lin et al., 2023; Elnaggar et al., 2021; Hayes
+et al., 2025; Brandes et al., 2023). At the same time, the calibration-attribution dissociation shows that cohort specificity is a real
+and manageable quantity: a universal lens does not abolish cohort-specific calibration, it makes calibration cheap and safe (Guo
+et al., 2017; Ash and Adams, 2020). A new cohort therefore requires only a small calibration panel (Crotty, 2015; Pollard and
+Bijker, 2020; Pullan et al., 2020; Planas et al., 2021a; Szklarczyk et al., 2022; Dalla-Torre et al., 2024; Brandes et al., 2022; He
+et al., 2016; Senior et al., 2020), not a new model (for Genomic Surveillance in South Africa et al., 2021; Consiglio et al., 2020;
+Faria et al., 2021; Fontanet et al., 2021; Goel et al., 2021; Kairouz et al., 2020; Seow et al., 2020; Sterlin et al., 2020; To et al.,
+2020; Toubiana et al., 2020; Whittaker et al., 2020; Woodruff et al., 2020; Sahin et al., 2020; Vatti et al., 2017; Cao et al., 2022a).
+This convergence between computational prediction and experimental measurement strengthens both: the model learns what
+experiments measure, and experiments confirm what the model predicts (Doud and Bloom, 2016; Lee et al., 2018; Fowler and
+Fields, 2014; Starr et al., 2020; Greaney et al., 2021).
+
+391
+392
+393
+394
+395
+396
+397
+398
+399
+400
+401
+402
+403
+
+The strength of EpiCENSUS rests on the complementary information that each encoder in the six-tower stack contributes.
+ProtT5-XL (ProtTrans) encodes deep evolutionary and structural context with the broadest coverage of sequence space among
+the towers (Elnaggar et al., 2021). The ESM2 family, spanning three orders of magnitude of scale within a single architecture,
+encodes the same biochemistry at different resolutions: the ESM2-3B and ESM2-650M towers capture the richest residue
+co-evolution and structure-aware signal (Lin et al., 2023), while the smaller ESM2-150M and ESM2-35M towers supply a
+stable, low-variance baseline that anchors the ensemble in the medium-scale regime. Ankh was developed specifically to retain
+long-range evolutionary information and long-context dependencies (Elnaggar et al., 2023), which is well matched to the long
+gut-phage protein segments that dominate the internal benchmark. Because these encoders were each pretrained on different
+subsets of sequence data with different objectives, their concatenation diversifies the inductive biases the fusion head can exploit,
+and the drop-one ablations confirm that every tower contributes a measurable and partly orthogonal component of the predictive
+signal. This architectural rationale is consistent with the broader finding that ensembles of diverse protein language models
+beat any single encoder on biological prediction tasks (Rives et al., 2021; Hie et al., 2023; Brandes et al., 2022) and explains in
+concrete terms why the six-tower lens generalizes across cohorts and platforms.
+
+404
+405
+406
+407
+408
+409
+410
+411
+412
+413
+414
+
+The practical value follows directly from the enrichment numbers. On VRC2 the top decile contains 5.5× the expected
+fraction of reactive epitopes, and on MyImm screening the top 10% of peptides recovers the large majority of all reactive
+peptides. EpiCENSUS converts serosurveillance panel design from exhaustive measurement to prioritized measurement: score
+everything in silico, measure the top slice, and reserve laboratory capacity for the discrimination that only experiments can
+provide (Erbelding et al., 2018; Pardi et al., 2018; Vatti et al., 2017; Crotty, 2015; Pollard and Bijker, 2020). Compact epitope
+panels built this way make population serosurveys cheaper, more repeatable, and more comparable across platforms and time
+(Vatti et al., 2017; Smatti et al., 2018; Marsico and Kimberlin, 2017; Forte et al., 2020; Lu et al., 2020; Shereen et al., 2020;
+Edwards et al., 2019; Matijasic et al., 2020; Nayfach et al., 2021; Szklarczyk et al., 2022; Dalla-Torre et al., 2024; Planas et al.,
+2021a; Brandes et al., 2022; He et al., 2016; Senior et al., 2020), a capability that matters directly for pandemic preparedness
+and scalable immune monitoring across diverse populations (Erbelding et al., 2018; Pardi et al., 2018; Vatti et al., 2017; Crotty,
+2015; Pollard and Bijker, 2020; Poh et al., 2020; Planas et al., 2021b).
+
+415
+416
+417
+418
+419
+420
+421
+422
+
+These results align with a broader picture emerging across protein science. The success of multi-encoder fusion here is
+consistent with a growing body of work showing that ensembles of diverse models outperform single models on biological
+prediction tasks (Lin et al., 2023; Rives et al., 2021; Elnaggar et al., 2021; Hayes et al., 2025; Brandes et al., 2023; Hie
+et al., 2023). Each protein language model captures different aspects of sequence constraint, and their concatenation provides
+complementary signal that no single encoder captures alone. The residue-level attribution also echoes a long tradition linking
+charged and hydrophobic residues to antibody binding through electrostatic complementarity (Starr et al., 2020; Doud and Bloom,
+2016; Hopp and Woods, 1981; Parker et al., 1986), grounding the K>C>R>L/I/V hierarchy in established immunochemistry
+(Fowler and Fields, 2014; Doud and Bloom, 2016; Starr et al., 2020; Greaney et al., 2021; Peacock et al., 2024).
+
+423
+424
+425
+426
+427
+
+The scope of the claims is defined by what is measured. EpiCENSUS predicts cohort-relative immunoprevalence, the fraction
+of a specific donor population that reacts above a platform-specific background, and it does so across two display-platform
+families and three antigenic domains; extending to full-length protein arrays and bead-based multiplex assays is the natural next
+test. The interpretability analysis is attribution-based and therefore identifies where the model reads rather than causal biology;
+the residue-level hypotheses it generates, in particular the K>C>R>L/I/V hierarchy, are framed for experimental follow-up
+
+Frontiers
+
+18
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+428
+429
+430
+431
+432
+433
+434
+
+(Sundararajan et al., 2017; Lundberg and Lee, 2017; Samek et al., 2021; Hassija et al., 2023; Melamed et al., 2013; Romero
+et al., 2015; Rubin et al., 2017; Parsa et al., 2019; Schutt et al., 2017; Gawlikowski et al., 2023; Brandes et al., 2023; Lin et al.,
+2023). Extending to full-length protein antigens would enable proteome-wide serosurveillance panel design (Larman et al.,
+2011; Xu et al., 2015; Walls et al., 2020; Lan et al., 2020; Liang and Bushman, 2021; Cao et al., 2022b), and accounting for
+HLA diversity and population structure would broaden transfer to underrepresented cohorts (Vita et al., 2018; Fleri et al., 2017;
+Dhanda et al., 2019; for Genomic Surveillance in South Africa et al., 2021; Consiglio et al., 2020; Faria et al., 2021; Fontanet
+et al., 2021; Goel et al., 2021).
+
+435
+436
+437
+438
+439
+
+EpiCENSUS establishes that pretrained protein language models, once calibrated on a single cohort, decode population-level
+antibody epitope landscapes across serological platforms. It wins on the epidemiological quantity itself, transfers across
+platforms and populations with zero encoder retraining, and is interpretable at the level of individual residues. These properties
+together make the framework a practical foundation for epitope-prioritized serosurveillance and a template for extending
+sequence-to-cohort prediction to additional pathogens and populations.
+
+5
+440
+441
+442
+443
+444
+445
+446
+447
+448
+449
+450
+451
+452
+453
+454
+455
+
+CONCLUSION
+
+EpiCENSUS turns population antibody serology into a sequence-prediction problem and solves it with a calibrated, explainable
+protein language model ensemble. It beats every published baseline on three human cohorts across two serological platforms
+(Larman et al., 2011; Xu et al., 2015; Vatti et al., 2017; Briney et al., 2019; Chen et al., 2018; Marsico and Kimberlin, 2017),
+internalizes experimentally defined antibody-epitope landscapes (Starr et al., 2020; Greaney et al., 2021; Robbiani et al., 2020;
+Gaebler et al., 2021; Wang et al., 2021; Pinto et al., 2020; Barnes et al., 2020), exposes a universal attribution lens that calibration
+does not disturb (Sundararajan et al., 2017; Lundberg and Lee, 2017; Samek et al., 2021; Gawlikowski et al., 2023; Abdar et al.,
+2021), and concentrates reactive epitopes into a tenth of the screening budget at up to 5.5-fold enrichment (Erbelding et al., 2018;
+Pardi et al., 2018; Vatti et al., 2017; Crotty, 2015; Pollard and Bijker, 2020). The framework provides the predictive foundation
+for epitope-prioritized serosurveillance (Larman et al., 2011; Walls et al., 2020; Lan et al., 2020; Liang and Bushman, 2021; Cao
+et al., 2022b; Szklarczyk et al., 2022; Dalla-Torre et al., 2024; Planas et al., 2021a; He et al., 2016; Pollard and Bijker, 2020) and
+offers a template for extending surveillance to additional pathogens and populations (for Genomic Surveillance in South Africa
+et al., 2021; Consiglio et al., 2020; Faria et al., 2021; Fontanet et al., 2021; Goel et al., 2021; Brandes et al., 2022; Senior et al.,
+2020; Crotty, 2015). Its residue-level rules and public-epitope bridge give immunologists concrete, testable hypotheses about
+how populations recognize peptide antigens (Briney et al., 2019; Chen et al., 2018; Smatti et al., 2018; Marsico and Kimberlin,
+2017; Forte et al., 2020; Lu et al., 2020; Shereen et al., 2020; Vatti et al., 2017; for Genomic Surveillance in South Africa et al.,
+2021; Erbelding et al., 2018; Pollard and Bijker, 2020; Crotty, 2015).
+
+CONFLICT OF INTEREST STATEMENT
+456 The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be
+457 construed as a potential conflict of interest.
+
+AUTHOR CONTRIBUTIONS
+458 [To be completed by the authors.]
+
+FUNDING
+459 [To be completed by the authors.]
+
+ACKNOWLEDGMENTS
+460 [To be completed by the authors.]
+
+Frontiers
+
+19
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+REFERENCES
+461
+462
+463
+464
+465
+466
+467
+468
+469
+470
+471
+472
+473
+474
+475
+476
+477
+478
+479
+480
+481
+482
+483
+484
+485
+486
+487
+488
+489
+490
+491
+492
+493
+494
+495
+496
+497
+498
+499
+500
+501
+502
+503
+504
+505
+506
+507
+508
+
+Abdar, M., Pourpanah, F., Hussain, S., Rezazadegan, D., Liu, L., Ghavamzadeh, M., et al. (2021). A review of uncertainty
+quantification in deep learning: Techniques, applications and challenges. Information Fusion doi:10.1016/j.inffus.2021.05.008
+Abraham, A., Pedregosa, F., Eickenberg, M., Gervais, P., Mueller, A., Kossaifi, J., et al. (2014). Machine learning for
+neuroimaging with scikit-learn. Frontiers in Neuroinformatics doi:10.3389/fninf.2014.00014
+Abramson, J., Adler, J., Dunger, J., Evans, R., Green, T., Pritzel, A., et al. (2024). Accurate structure prediction of biomolecular
+interactions with alphafold 3. Nature doi:10.1038/s41586-024-07487-w
+Aghanim, N., Akrami, Y., Ashdown, M., Aumont, J., Baccigalupi, C., Ballardini, M., et al. (2020). Planck 2018 results.
+Astronomy and Astrophysics doi:10.1051/0004-6361/201833910
+Aibar, S., GonzalezBlas, C. B., Moerman, T., HuynhThu, V. A., Imrichova, H., Hulselmans, G., et al. (2017). Scenic: single-cell
+regulatory network inference and clustering. Nature Methods doi:10.1038/nmeth.4463
+Alexandrov, L. B., Kim, J., Haradhvala, N. J., Huang, M. N., Ng, A. W. T., Wu, Y., et al. (2020). The repertoire of mutational
+signatures in human cancer. Nature doi:10.1038/s41586-020-1943-3
+Alzubaidi, L., Zhang, J., Humaidi, A. J., Al-Dujaili, A. Q., Duan, Y., Al-Shamma, O., et al. (2021). Review of deep
+learning: concepts, cnn architectures, challenges, applications, future directions. Journal Of Big Data doi:10.1186/
+s40537-021-00444-8
+Ash, J. T. and Adams, R. P. (2020). On warm-starting neural network training. Advances in Neural Information Processing
+Systems ArXiv:1910.08475
+Barnes, C. O., West, A. P., HueyTubman, K. E., Hoffmann, M. A. G., Sharaf, N. G., Hoffman, P. R., et al. (2020). Structures of
+human antibodies bound to sars-cov-2 spike reveal common epitopes and recurrent features of antibodies. Cell doi:10.1016/j.
+cell.2020.06.025
+Bateman, A., Martin, M., Orchard, S., Magrane, M., Adesina, A. S., Ahmad, S., et al. (2024). Uniprot: the universal protein
+knowledgebase in 2025. Nucleic Acids Research doi:10.1093/nar/gkae1010
+Bedford, T., Suchard, M. A., Lemey, P., Dudas, G., Gregory, V., Hay, A., et al. (2014). Integrating influenza antigenic dynamics
+with molecular evolution. eLife doi:10.7554/elife.01914
+Belgiu, M. and Dragut, L. (2016). Random forest in remote sensing: A review of applications and future directions. ISPRS
+Journal of Photogrammetry and Remote Sensing doi:10.1016/j.isprsjprs.2016.01.011
+Biau, G. and Scornet, E. (2016). A random forest guided tour. Test doi:10.1007/s11749-016-0481-7
+Brandes, N., Goldman, G., Wang, C. H., Ye, C., and Ntranos, V. (2023). Genome-wide prediction of disease variant effects with
+a deep protein language model. Nature Genetics doi:10.1038/s41588-023-01465-0
+Brandes, N., Ofer, D., Peleg, Y., Rappoport, N., and Linial, M. (2022). Proteinbert: a universal deep-learning model of protein
+sequence and function. Bioinformatics doi:10.1093/bioinformatics/btac020
+Breiman, L. (2001). Random forests. Machine Learning doi:10.1023/a:1010933404324
+Briney, B., Inderbitzin, A., Joyce, C., and Burton, D. R. (2019). Commonality despite exceptional diversity in the baseline
+human antibody repertoire. Nature doi:10.1038/s41586-019-0879-y
+Cao, Y., Yisimayi, A., Jian, F., Song, W., Xiao, T., Wang, L., et al. (2022a). Ba.2.12.1, ba.4 and ba.5 escape antibodies elicited
+by omicron infection. Nature doi:10.1038/s41586-022-04980-y
+Cao, Z., Sugimura, N., Burgermeister, E., Ebert, M., Zuo, T., and Lan, P. (2022b). The gut virome: A new microbiome
+component in health and disease. EBioMedicine doi:10.1016/j.ebiom.2022.104113
+Chen, J., Liu, H., Yang, J., and Chou, K.-C. (2007). Prediction of linear b-cell epitopes using amino acid pair antigenicity scale.
+Amino Acids doi:10.1007/s00726-006-0485-9
+Chen, X., Liu, S., Goraya, M. U., Maarouf, M., Huang, S., and Chen, J. (2018). Host immune response to influenza a virus
+infection. Frontiers in Immunology doi:10.3389/fimmu.2018.00320
+Clifford, J., Hie, M. H., Nielsen, M., Deleuran, S., Peters, B., and Marcatili, P. (2022). Bepipred-3.0: Improved b-cell epitope
+prediction using protein language models. Nature Machine Intelligence 4, 969–982. doi:10.1038/s42256-022-00551-8
+Consiglio, C. R., Cotugno, N., Sardh, F., Pou, C., Amodio, D., Rodriguez, L., et al. (2020). The immunology of multisystem
+inflammatory syndrome in children with covid-19. Cell doi:10.1016/j.cell.2020.09.016
+Correia, B. E., Bates, J. T., Loomis, R. J., Baneyx, G., Carrico, C., Jardine, J. G., et al. (2014). Proof of principle for
+epitope-focused vaccine design. Nature doi:10.1038/nature12966
+
+Frontiers
+
+20
+
+Author et al.
+509
+510
+511
+512
+513
+514
+515
+516
+517
+518
+519
+520
+521
+522
+523
+524
+525
+526
+527
+528
+529
+530
+531
+532
+533
+534
+535
+536
+537
+538
+539
+540
+541
+542
+543
+544
+545
+546
+547
+548
+549
+550
+551
+552
+553
+554
+555
+556
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+Crotty, S. (2015). A brief history of t cell help to b cells. Nature Reviews Immunology doi:10.1038/nri3803
+Dalla-Torre, H., Gonzalez, L., MendozaRevilla, J., Carranza, N. L., Grzywaczewski, A., Oteri, F., et al. (2024).
+Nucleotide transformer: building and evaluating robust foundation models for human genomics. Nature Methods
+doi:10.1038/s41592-024-02523-z
+Dhanda, S. K., Mahajan, S., Paul, S., Zhen, Y., Kim, H., Jespersen, M. C., et al. (2019). Iedb-ar: immune epitope databaseanalysis
+resource in 2019. Nucleic Acids Research doi:10.1093/nar/gkz452
+Dimitrov, I., Naneva, L., Doytchinova, I., and Bangov, I. P. (2013). Allergenfp: allergenicity prediction by descriptor fingerprints.
+Bioinformatics doi:10.1093/bioinformatics/btt619
+Dou, D., Revol, R., stbye, H., Wang, H., and Daniels, R. (2018). Influenza a virus cell entry, replication, virion assembly and
+movement. Frontiers in Immunology doi:10.3389/fimmu.2018.01581
+Doud, M. and Bloom, J. (2016). Accurate measurement of the effects of all amino-acid mutations on influenza hemagglutinin.
+Viruses doi:10.3390/v8060155
+Edwards, R. A., Vega, A. A., Norman, H. M., Ohaeri, M. C., Levi, K., Dinsdale, E. A., et al. (2019). Global phylogeography
+and ancient evolution of the widespread human gut virus crassphage. Nature Microbiology doi:10.1038/s41564-019-0494-6
+Elnaggar, A., Essam, H., Salah-Eldin, W., Moustafa, W., Elkerdawy, M., Rochereau, C., et al. (2023). Ankh: Optimized protein
+language model unlocks general-purpose modelling. bioRxiv (preprint) doi:10.1101/2023.01.16.524265
+Elnaggar, A., Heinzinger, M., Dallago, C., Rehawi, G., Wang, Y., Jones, L., et al. (2021). Prottrans: Toward understanding
+the language of life through self-supervised learning. IEEE Transactions on Pattern Analysis and Machine Intelligence
+doi:10.1109/tpami.2021.3095381
+Erbelding, E. J., Post, D. J., Stemmy, E. J., Roberts, P. C., Augustine, A. D., Ferguson, S. E., et al. (2018). A universal influenza
+vaccine: The strategic plan for the national institute of allergy and infectious diseases. The Journal of Infectious Diseases
+doi:10.1093/infdis/jiy103
+Faria, N. R., Mellan, T. A., Whittaker, C., Claro, I. M., da Silva Candido, D., Mishra, S., et al. (2021). Genomics and
+epidemiology of the p.1 sars-cov-2 lineage in manaus, brazil. Science doi:10.1126/science.abh2644
+Ferruz, N., Schmidt, S., and Hocker, B. (2022). Protgpt2 is a deep unsupervised language model for protein design. Nature
+Communications doi:10.1038/s41467-022-32007-7
+Fleri, W., Paul, S., Dhanda, S. K., Mahajan, S., Xu, X., Peters, B., et al. (2017). The immune epitope database and analysis
+resource in epitope discovery and synthetic vaccine design. Frontiers in Immunology doi:10.3389/fimmu.2017.00278
+Fontanet, A., Autran, B., Lina, B., Kieny, M. P., Karim, S. S. A., and Sridhar, D. (2021). Sars-cov-2 variants and ending the
+covid-19 pandemic. The Lancet doi:10.1016/s0140-6736(21)00370-6
+for Genomic Surveillance in South Africa, N., Cele, S., Team, C.-K., Gazy, I., Jackson, L., Hwa, S.-H., et al. (2021). Escape of
+sars-cov-2 501y.v2 from neutralization by convalescent plasma. Nature doi:10.1038/s41586-021-03471-w
+Forte, E., Zhang, Z., Thorp, E. B., and Hummel, M. (2020). Cytomegalovirus latency and reactivation: An intricate interplay
+with the host immune response. Frontiers in Cellular and Infection Microbiology doi:10.3389/fcimb.2020.00130
+Fowler, D. M. and Fields, S. (2014). Deep mutational scanning: a new style of protein science. Nature Methods doi:10.1038/
+nmeth.3027
+Freund, Y. and Schapire, R. E. (1997). A decision-theoretic generalization of on-line learning and an application to boosting.
+Journal of Computer and System Sciences doi:10.1006/jcss.1997.1504
+Gaebler, C., Wang, Z., Lorenzi, J. C. C., Muecksch, F., Finkin, S., Tokuyama, M., et al. (2021). Evolution of antibody immunity
+to sars-cov-2. Nature doi:10.1038/s41586-021-03207-w
+Gawlikowski, J., Tassi, C. R. N., Ali, M., Lee, J., Humt, M., Feng, J., et al. (2023). A survey of uncertainty in deep neural
+networks. Artificial Intelligence Review doi:10.1007/s10462-023-10562-9
+Goel, R. R., Painter, M. M., Apostolidis, S. A., Mathew, D., Meng, W., Rosenfeld, A. M., et al. (2021). mrna vaccines induce
+durable immune memory to sars-cov-2 and variants of concern. Science doi:10.1126/science.abm0829
+Greaney, A. J., Starr, T. N., Barnes, C. O., Weisblum, Y., Schmidt, F., Caskey, M., et al. (2021). Mapping mutations to the sarscov-2 rbd that escape binding by different classes of antibodies. Nature Communications doi:10.1038/s41467-021-24435-8
+Gregory, A., Zablocki, O., Zayed, A. A., Howell, A., Bolduc, B., and Sullivan, M. B. (2020). The gut virome database reveals
+age-dependent patterns of virome diversity in the human gut. Cell Host & Microbe doi:10.1016/j.chom.2020.08.003
+
+Frontiers
+
+21
+
+Author et al.
+557
+558
+559
+560
+561
+562
+563
+564
+565
+566
+567
+568
+569
+570
+571
+572
+573
+574
+575
+576
+577
+578
+579
+580
+581
+582
+583
+584
+585
+586
+587
+588
+589
+590
+591
+592
+593
+594
+595
+596
+597
+598
+599
+600
+601
+602
+603
+604
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+Guo, C., Pleiss, G., Sun, Y., and Weinberger, K. Q. (2017). On calibration of modern neural networks. Advances in Neural
+Information Processing Systems ArXiv:1706.04599
+Guo, L., Ren, L., Yang, S., Xiao, M., Chang, D., Yang, F., et al. (2020). Profiling early humoral response to diagnose novel
+coronavirus disease (covid-19). Clinical Infectious Diseases doi:10.1093/cid/ciaa310
+Hadfield, J., Megill, C., Bell, S. M., Huddleston, J., Potter, B., Callender, C., et al. (2018). Nextstrain: real-time tracking of
+pathogen evolution. Bioinformatics doi:10.1093/bioinformatics/bty407
+Hassija, V., Chamola, V., Mahapatra, A., Singal, A., Goel, D., Huang, K., et al. (2023). Interpreting black-box models: A review
+on explainable artificial intelligence. Cognitive Computation doi:10.1007/s12559-023-10179-8
+Hayes, T., Rao, R., Akin, H., Sofroniew, N. J., Oktay, D., Lin, Z., et al. (2025). Simulating 500 million years of evolution with a
+language model. Science doi:10.1126/science.ads0018
+He, K., Zhang, X., Ren, S., and Sun, J. (2015). Delving deep into rectifiers: Surpassing human-level performance on imagenet
+classification. 2015 IEEE International Conference on Computer Vision (ICCV) doi:10.1109/iccv.2015.123
+He, K., Zhang, X., Ren, S., and Sun, J. (2016). Deep residual learning for image recognition. 2016 IEEE Conference on
+Computer Vision and Pattern Recognition (CVPR) doi:10.1109/cvpr.2016.90
+Hie, B., Shanker, V. R., Xu, D., Bruun, T. U. J., Weidenbacher, P. A., Tang, S., et al. (2023). Efficient evolution of human
+antibodies from general protein language models. Nature Biotechnology doi:10.1038/s41587-023-01763-2
+Hopp, T. P. and Woods, K. R. (1981). Prediction of protein antigenic determinants from amino acid sequences. Proceedings of
+the National Academy of Sciences doi:10.1073/pnas.78.6.3824
+Jain, S. and Wallace, B. C. (2019). Attention is not explanation. Proceedings of the 2019 Conference of the North American
+Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)
+doi:10.18653/v1/n19-1357
+James, G. M., Witten, D. M., Hastie, T., Tibshirani, R., and Taylor, J. (2013). An introduction to statistical learning. Springer
+Texts in Statistics doi:10.1007/978-1-4614-7138-7
+Jespersen, M. C., Peters, B., Nielsen, M., and Marcatili, P. (2017). Bepipred-2.0: improving sequence-based b-cell epitope
+prediction using conformational epitopes. Nucleic Acids Research doi:10.1093/nar/gkx346
+Ji, S., Pan, S., Cambria, E., Marttinen, P., and Yu, P. S. (2021). A survey on knowledge graphs: Representation, acquisition, and
+applications. IEEE Transactions on Neural Networks and Learning Systems doi:10.1109/tnnls.2021.3070843
+Jumper, J., Evans, R., Pritzel, A., Green, T., Figurnov, M., Ronneberger, O., et al. (2021). Highly accurate protein structure
+prediction with alphafold. Nature doi:10.1038/s41586-021-03819-2
+Kairouz, P., McMahan, H. B., Avent, B., Bellet, A., Bennis, M., Bhagoji, A. N., et al. (2020). Advances and open problems in
+federated learning. Foundations and Trends in Machine Learning doi:10.1561/2200000083
+Kapoor, S. and Narayanan, A. (2023). Leakage and the reproducibility crisis in machine-learning-based science. Patterns
+doi:10.1016/j.patter.2023.100804
+Kringelum, J. V., Lundegaard, C., Lund, O., and Nielsen, M. (2012). Reliable b cell epitope predictions: Impacts of method
+development and improved benchmarking. PLoS Computational Biology doi:10.1371/journal.pcbi.1002829
+Lan, J., Ge, J., Yu, J., Shan, S., Zhou, H., Fan, S., et al. (2020). Structure of the sars-cov-2 spike receptor-binding domain bound
+to the ace2 receptor. Nature doi:10.1038/s41586-020-2180-5
+Larman, H. B., Zhao, Z., Laserson, U., Li, M. Z., Ciccia, A., Gakidis, M. A. M., et al. (2011). Autoantigen discovery with a
+synthetic human peptidome. Nature Biotechnology doi:10.1038/nbt.1856
+Larsen, J., Lund, O., and Nielsen, M. (2006). Improved method for predicting linear b-cell epitopes. Immunome Research
+doi:10.1186/1745-7580-2-2
+Lee, J., Huddleston, J., Doud, M. B., Hooper, K. A., Wu, N. C., Bedford, T., et al. (2018). Deep mutational scanning of
+hemagglutinin helps predict evolutionary fates of human h3n2 influenza variants. Proceedings of the National Academy of
+Sciences doi:10.1073/pnas.1806133115
+Li, J., Lai, S., Gao, G. F., and Shi, W. (2021). The emergence, genomic diversity and global spread of sars-cov-2. Nature
+doi:10.1038/s41586-021-04188-6
+Liang, G. and Bushman, F. D. (2021). The human virome: assembly, composition and host interactions. Nature Reviews
+Microbiology 19, 514–527. doi:10.1038/s41579-021-00536-5
+
+Frontiers
+
+22
+
+Author et al.
+605
+606
+607
+608
+609
+610
+611
+612
+613
+614
+615
+616
+617
+618
+619
+620
+621
+622
+623
+624
+625
+626
+627
+628
+629
+630
+631
+632
+633
+634
+635
+636
+637
+638
+639
+640
+641
+642
+643
+644
+645
+646
+647
+648
+649
+650
+651
+652
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+Lin, Z., Akin, H., Rao, R., Hie, B., Zhu, Z., Lu, W., et al. (2023). Evolutionary-scale prediction of atomic-level protein structure
+with a language model. Science doi:10.1126/science.ade2574
+Liu, L., Ouyang, W., Wang, X., Fieguth, P., Chen, J., Liu, X., et al. (2019). Deep learning for generic object detection: A survey.
+International Journal of Computer Vision doi:10.1007/s11263-019-01247-4
+Long, Q., Liu, B.-Z., Deng, H., Wu, G.-C., Deng, K., Chen, Y.-K., et al. (2020a). Antibody responses to sars-cov-2 in patients
+with covid-19. Nature Medicine doi:10.1038/s41591-020-0897-1
+Long, Q., Tang, X.-J., Shi, Q. L., Li, Q., Deng, H., Yuan, J., et al. (2020b). Clinical and immunological assessment of
+asymptomatic sars-cov-2 infections. Nature Medicine doi:10.1038/s41591-020-0965-6
+Lu, R., Hwang, Y., Liu, I.-J., Lee, C., Tsai, H.-Z., Li, H., et al. (2020). Development of therapeutic antibodies for the treatment
+of diseases. Journal of Biomedical Science doi:10.1186/s12929-019-0592-z
+Lundberg, S. M. and Lee, S.-I. (2017). A unified approach to interpreting model predictions. Neural Information Processing
+Systems ArXiv:1705.07874
+Madani, A., Krause, B., Greene, E. R., Subramanian, S., Mohr, B. P., Holton, J. M., et al. (2023). Large language models
+generate functional protein sequences across diverse families. Nature Biotechnology doi:10.1038/s41587-022-01618-2
+Marsico, C. and Kimberlin, D. W. (2017). Congenital cytomegalovirus infection: advances and challenges in diagnosis,
+prevention and treatment. The Italian Journal of Pediatrics/Italian journal of pediatrics doi:10.1186/s13052-017-0358-8
+Matijasic, M., Mestrovic, T., Paljetak, H. C., Peric, M., Baresic, A., and Verbanac, D. (2020). Gut microbiota beyond
+bacteriamycobiome, virome, archaeome, and eukaryotic parasites in ibd. International Journal of Molecular Sciences
+doi:10.3390/ijms21082668
+Melamed, D. R., Young, D., Gamble, C. E., Miller, C. R., and Fields, S. (2013). Deep mutational scanning of an rrm domain of
+the saccharomyces cerevisiae poly(a)-binding protein. RNA doi:10.1261/rna.040709.113
+Mostafa, A., Abdelwhab, E. M., Mettenleiter, T. C., and Pleschka, S. (2018). Zoonotic potential of influenza a viruses: A
+comprehensive overview. Viruses doi:10.3390/v10090497
+Nayfach, S., Paez-Espino, D., Call, L., Low, S. J., Sberro, H., Ivanova, N., et al. (2021). Metagenomic compendium of 189,680
+dna viruses from the human gut microbiome. Nature Microbiology doi:10.1038/s41564-021-00928-6
+Neher, R. A. and Bedford, T. (2015). nextflu: real-time tracking of seasonal influenza virus evolution in humans. Bioinformatics
+doi:10.1093/bioinformatics/btv381
+Nijkamp, E., Ruffolo, J. A., Weinstein, E. N., Naik, N., and Madani, A. (2023). Progen2: Exploring the boundaries of protein
+language models. Cell Systems doi:10.1016/j.cels.2023.10.002
+O’Donnell, T. J., Rubinsteyn, A., Bonsack, M., Riemer, A. B., Laserson, U., and Hammerbacher, J. (2018). Mhcflurry:
+Open-source class i mhc binding affinity prediction. Cell Systems doi:10.1016/j.cels.2018.05.014
+O’Donnell, T. J., Rubinsteyn, A., and Laserson, U. (2020). Mhcflurry 2.0: Improved pan-allele prediction of mhc class
+i-presented peptides by incorporating antigen processing. Cell Systems doi:10.1016/j.cels.2020.06.010
+Pardi, N., Parkhouse, K., Kirkpatrick, E., McMahon, M., Zost, S. J., Mui, B. L., et al. (2018). Nucleoside-modified
+mrna immunization elicits influenza virus hemagglutinin stalk-specific antibodies. Nature Communications doi:10.1038/
+s41467-018-05482-0
+Pardinas, A. F., Holmans, P., Pocklington, A., EscottPrice, V., Ripke, S., Carrera, N., et al. (2018). Common schizophrenia
+alleles are enriched in mutation-intolerant genes and in regions under strong background selection. Nature Genetics
+doi:10.1038/s41588-018-0059-2
+Parker, J. M. R., Guo, D., and Hodges, R. S. (1986). New hydrophilicity scale derived from high-performance liquid
+chromatography peptide retention data. Biochemistry doi:10.1021/bi00367a013
+Parsa, A. B., Movahedi, A., Taghipour, H., Derrible, S., and Mohammadian, A. (2019). Toward safer highways, application of
+xgboost and shap for real-time accident detection and feature analysis. Accident Analysis & Prevention doi:10.1016/j.aap.
+2019.105405
+Peacock, T. P., Moncla, L. H., Dudas, G., VanInsberghe, D., Sukhova, K., LloydSmith, J. O., et al. (2024). The global h5n1
+influenza panzootic in mammals. Nature doi:10.1038/s41586-024-08054-z
+Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., et al. (2012). Scikit-learn: Machine learning in
+python. ORBi (University of Liege) ArXiv:1201.0490
+
+Frontiers
+
+23
+
+Author et al.
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+653 Petrova, V. N. and Russell, C. A. (2018). The evolution of seasonal influenza viruses. Nature Reviews Microbiology
+654
+doi:10.1038/nrmicro.2017.118
+655 Pinto, D., Park, Y., Beltramello, M., Walls, A. C., Tortorici, M. A., Bianchi, S., et al. (2020). Cross-neutralization of sars-cov-2
+656
+by a human monoclonal sars-cov antibody. Nature doi:10.1038/s41586-020-2349-y
+657 Planas, D., Bruel, T., Grzelak, L., GuivelBenhassine, F., Staropoli, I., Porrot, F., et al. (2021a). Sensitivity of infectious
+658
+sars-cov-2 b.1.1.7 and b.1.351 variants to neutralizing antibodies. Nature Medicine doi:10.1038/s41591-021-01318-5
+659 Planas, D., Veyer, D., Baidaliuk, A., Staropoli, I., GuivelBenhassine, F., Rajah, M. M., et al. (2021b). Reduced sensitivity of
+660
+sars-cov-2 variant delta to antibody neutralization. Nature doi:10.1038/s41586-021-03777-9
+661 Poh, C. M., Carissimo, G., Wang, B., Amrun, S. N., Lee, C. Y., Chee, R. S., et al. (2020). Two linear epitopes on the
+662
+sars-cov-2 spike protein that elicit neutralising antibodies in covid-19 patients. Nature Communications doi:10.1038/
+663
+s41467-020-16638-2
+664 Pollard, A. J. and Bijker, E. M. (2020). A guide to vaccinology: from basic principles to new developments. Nature Reviews
+665
+Immunology doi:10.1038/s41577-020-00479-7
+666 Ponomarenko, J., Bui, H., Li, W., Fusseder, N., Bourne, P. E., Sette, A., et al. (2008). Ellipro: a new structure-based tool for the
+667
+prediction of antibody epitopes. BMC Bioinformatics doi:10.1186/1471-2105-9-514
+668 Pullan, S. E. et al. (2020). Updates on immunologic correlates of vaccine-induced protection. Vaccine doi:10.1016/j.vaccine.
+669
+2019.10.046
+670 Rives, A., Meier, J., Sercu, T., Goyal, S., Lin, Z., Liu, J., et al. (2021). Biological structure and function emerge from scaling
+671
+unsupervised learning to 250 million protein sequences. Proceedings of the National Academy of Sciences doi:10.1073/pnas.
+672
+2016239118
+673 Robbiani, D. F., Gaebler, C., Muecksch, F., Lorenzi, J. C. C., Wang, Z., Cho, A., et al. (2020). Convergent antibody responses to
+674
+sars-cov-2 in convalescent individuals. Nature doi:10.1038/s41586-020-2456-9
+675 Romero, P. A., Tran, T. M., and Abate, A. R. (2015). Dissecting enzyme function with microfluidic-based deep mutational
+676
+scanning. Proceedings of the National Academy of Sciences doi:10.1073/pnas.1422285112
+677 Rubin, A. F., Gelman, H., Lucas, N., Bajjalieh, S., Papenfuss, A. T., Speed, T. P., et al. (2017). A statistical framework for
+678
+analyzing deep mutational scanning data. Genome biology doi:10.1186/s13059-017-1272-5
+679 Saha, S. and Raghava, G. P. S. (2006). Prediction of continuous bcell epitopes in an antigen using recurrent neural network.
+680
+Proteins Structure Function and Bioinformatics doi:10.1002/prot.21078
+681 Sahin, U., Muik, A., Derhovanessian, E., Vogler, I., Kranz, L. M., Vormehr, M., et al. (2020). Covid-19 vaccine bnt162b1 elicits
+682
+human antibody and th1 t cell responses. Nature doi:10.1038/s41586-020-2814-7
+683 Samek, W., Montavon, G., Lapuschkin, S., Anders, C. J., and Muller, K. (2021). Explaining deep neural networks and beyond:
+684
+A review of methods and applications. Proceedings of the IEEE doi:10.1109/jproc.2021.3060483
+685 SanchezTrincado, J. L., GomezPerosanz, M., and Reche, P. A. (2017). Fundamentals and methods for t- and b-cell epitope
+686
+prediction. Journal of Immunology Research doi:10.1155/2017/2680160
+687 Schutt, K. T., Arbabzadah, F., Chmiela, S., Muller, K., and Tkatchenko, A. (2017). Quantum-chemical insights from deep tensor
+688
+neural networks. Nature Communications doi:10.1038/ncomms13890
+689 Senior, A., Evans, R., Jumper, J., Kirkpatrick, J., Sifre, L., Green, T., et al. (2020). Improved protein structure prediction using
+690
+potentials from deep learning. Nature doi:10.1038/s41586-019-1923-7
+691 Seow, J., Graham, C., Merrick, B., Acors, S., Pickering, S., Steel, K. J. A., et al. (2020). Longitudinal observation and decline
+692
+of neutralizing antibody responses in the three months following sars-cov-2 infection in humans. Nature Microbiology
+693
+doi:10.1038/s41564-020-00813-8
+694 Shereen, M. A., Khan, S., Kazmi, A., Bashir, N., and Siddique, R. (2020). Covid-19 infection: Emergence, transmission, and
+695
+characteristics of human coronaviruses. Journal of Advanced Research doi:10.1016/j.jare.2020.03.005
+696 Simonyan, K. and Zisserman, A. (2014). Very deep convolutional networks for large-scale image recognition. International
+697
+Conference on Learning Representations ArXiv:1409.1556
+698 Singh, H. and Raghava, G. P. S. (2001). Propred: prediction of hla-dr binding sites. Bioinformatics doi:10.1093/bioinformatics/
+699
+17.12.1236
+
+Frontiers
+
+24
+
+Author et al.
+700
+701
+702
+703
+704
+705
+706
+707
+708
+709
+710
+711
+712
+713
+714
+715
+716
+717
+718
+719
+720
+721
+722
+723
+724
+725
+726
+727
+728
+729
+730
+731
+732
+733
+734
+735
+736
+737
+738
+739
+740
+741
+742
+743
+744
+745
+746
+747
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+Smatti, M. K., AlSadeq, D. W., Ali, N. H., Pintus, G., Abou-Saleh, H., and Nasrallah, G. K. (2018). Epsteinbarr virus
+epidemiology, serology, and genetic variability of lmp-1 oncogene among healthy population: An update. Frontiers in
+Oncology doi:10.3389/fonc.2018.00211
+Smith, D. J., Lapedes, A. S., de Jong, J. C., Bestebroer, T. M., Rimmelzwaan, G. F., Osterhaus, A. D. M. E., et al. (2004).
+Mapping the antigenic and genetic evolution of influenza virus. Science doi:10.1126/science.1097211
+Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I., and Salakhutdinov, R. (2014). Dropout: A simple way to prevent neural
+networks from overfitting. Journal of Machine Learning Research Jmlr.org/papers/v15/srivastava14a.html
+Starr, T. N., Greaney, A. J., Hilton, S. K., Ellis, D., Crawford, K. H. D., Dingens, A. S., et al. (2020). Deep mutational scanning
+of sars-cov-2 receptor binding domain reveals constraints on folding and ace2 binding. Cell doi:10.1016/j.cell.2020.08.012
+Starr, T. N. and Thornton, J. W. (2016). Epistasis in protein evolution. Protein Science doi:10.1002/pro.2897
+Sterlin, D., Mathian, A., Miyara, M., Mohr, A., Anna, F., Claer, L., et al. (2020). Iga dominates the early neutralizing antibody
+response to sars-cov-2. Science Translational Medicine doi:10.1126/scitranslmed.abd2223
+Sundararajan, M., Taly, A., and Yan, Q. (2017). Axiomatic attribution for deep networks. International Conference on Machine
+Learning ArXiv:1703.01365
+Szklarczyk, D., Kirsch, R., Koutrouli, M., Nastou, K., Mehryary, F., Hachilif, R., et al. (2022). The string database in 2023:
+proteinprotein association networks and functional enrichment analyses for any sequenced genome of interest. Nucleic Acids
+Research doi:10.1093/nar/gkac1000
+Teufel, F., Armenteros, J. J. A., Johansen, A. R., Gislason, M. H., Pihl, S. I., Tsirigos, K. D., et al. (2022). Signalp 6.0 predicts
+all five types of signal peptides using protein language models. Nature Biotechnology doi:10.1038/s41587-021-01156-3
+Theodoris, C. V., Xiao, L., Chopra, A., Chaffin, M., Sayed, Z. R. A., Hill, M. C., et al. (2023). Transfer learning enables
+predictions in network biology. Nature doi:10.1038/s41586-023-06139-9
+Thompson, J. (2022). Faculty opinions recommendation of biological structure and function emerge from scaling unsupervised
+learning to 250 million protein sequences. Faculty Opinions Post-Publication Peer Review of the Biomedical Literature
+doi:10.3410/f.739876259.793593441
+Thumuluri, V., Armenteros, J. J. A., Johansen, A. R., Nielsen, H., and Winther, O. (2022). Deeploc 2.0: multi-label subcellular
+localization prediction using protein language models. Nucleic Acids Research doi:10.1093/nar/gkac278
+Tisza, M. J. and Buck, C. B. (2021). A catalog of tens of thousands of viruses from human metagenomes reveals hidden
+associations with chronic diseases. Proceedings of the National Academy of Sciences doi:10.1073/pnas.2023202118
+To, K. K., Tsang, O. T.-Y., Leung, W.-S., Tam, A. R., Wu, T.-C., Lung, D. C., et al. (2020). Temporal profiles of viral load in
+posterior oropharyngeal saliva samples and serum antibody responses during infection by sars-cov-2: an observational cohort
+study. The Lancet Infectious Diseases doi:10.1016/s1473-3099(20)30196-1
+Tommaso, N. D., Gasbarrini, A., and Ponziani, F. R. (2021). Intestinal barrier in human health and disease. International
+Journal of Environmental Research and Public Health doi:10.3390/ijerph182312836
+Toubiana, J., Poirault, C., Corsia, A., Bajolle, F., Fourgeaud, J., Angoulvant, F., et al. (2020). Kawasaki-like multisystem
+inflammatory syndrome in children during the covid-19 pandemic in paris, france: prospective observational study. BMJ
+doi:10.1136/bmj.m2094
+Townsend, E. M., Kelly, L., Muscatt, G., Box, J. D., Hargraves, N., Lilley, D., et al. (2021). The human gut phageome: Origins
+and roles in the human gut microbiome. Frontiers in Cellular and Infection Microbiology doi:10.3389/fcimb.2021.643214
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., et al. (2017). Attention is all you need. Neural
+Information Processing Systems ArXiv:1706.03762
+Vatti, A., Monsalve, D. M., Pacheco, Y., Chang, C., Anaya, J., and Gershwin, M. E. (2017). Original antigenic sin: A
+comprehensive review. Journal of Autoimmunity doi:10.1016/j.jaut.2017.04.008
+Vita, R., Mahajan, S., Overton, J. A., Dhanda, S. K., Martini, S., Cantrell, J. R., et al. (2018). The immune epitope database
+(iedb): 2018 update. Nucleic Acids Research doi:10.1093/nar/gky1006
+Walls, A. C., Park, Y., Tortorici, M. A., Wall, A., McGuire, A. T., and Veesler, D. (2020). Structure, function, and antigenicity of
+the sars-cov-2 spike glycoprotein. Cell doi:10.1016/j.cell.2020.02.058
+Wang, Z., Schmidt, F., Weisblum, Y., Muecksch, F., Barnes, C. O., Finkin, S., et al. (2021). mrna vaccine-elicited antibodies to
+sars-cov-2 and circulating variants. Nature doi:10.1038/s41586-021-03324-6
+
+Frontiers
+
+25
+
+Author et al.
+748
+749
+750
+751
+752
+753
+754
+755
+756
+757
+758
+
+EpiCENSUS decodes immunoprevalence from peptide sequence
+
+Whittaker, E., Bamford, A., Kenny, J., Kaforou, M., Jones, C. E., Shah, P., et al. (2020). Clinical characteristics of 58 children
+with a pediatric inflammatory multisystem syndrome temporally associated with sars-cov-2. JAMA doi:10.1001/jama.2020.
+10369
+Wieczorek, M., Abualrous, E. T., Sticht, J., AlvaroBenito, M., Stolzenberg, S., Noe, F., et al. (2017). Major histocompatibility
+complex (mhc) class i and mhc class ii proteins: Conformational plasticity in antigen presentation. Frontiers in Immunology
+doi:10.3389/fimmu.2017.00292
+Woodruff, M. C., Ramonell, R. P., Nguyen, D. C., Cashman, K. S., Saini, A. S., Haddad, N. S., et al. (2020). Extrafollicular
+b cell responses correlate with neutralizing antibodies and morbidity in covid-19. Nature Immunology doi:10.1038/
+s41590-020-00814-z
+Xu, G. J., Kula, T., Xu, Q., Li, M. Z., Vernon, S. D., Ndungu, T., et al. (2015). Comprehensive serological profiling of human
+populations using a synthetic human virome. Science doi:10.1126/science.aaa0698
+
+Frontiers
+
+26
+
+

@@ -1,0 +1,7 @@
+MaxDeltabySpline=function(timepoint1,timepoint2,indata=data){
+maxZ=apply(indata[,c(timepoint1,timepoint2)],1,max)
+SS=smooth.spline(indata[,timepoint1],indata[,timepoint2])
+deltaZ=indata[,timepoint2]-predict(SS,indata[,timepoint1])$y
+names(maxZ)=input[,1]
+names(deltaZ)=input[,1]
+return(list(maxZ,deltaZ,SS$x,SS$y))}

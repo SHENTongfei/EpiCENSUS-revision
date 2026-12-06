@@ -1,0 +1,32 @@
+{
+ "generated_at": "2026-09-15 21:42:08",
+ "source_env": "C:\\Users\\TS\\.conda\\envs\\plm_master",
+ "backup_dir": "C:\\EpiPrev\\results\\env_backup",
+ "artifacts": [
+  {
+   "file": "plm_master_pip_freeze.txt",
+   "bytes": 12480
+  },
+  {
+   "file": "plm_master_pip_list.json",
+   "bytes": 12841
+  },
+  {
+   "file": "plm_master_runtime_fingerprint.json",
+   "bytes": 625
+  },
+  {
+   "file": "sitecustomize.py",
+   "bytes": 1628,
+   "note": "本地 ESM 权重路由补丁，新环境必须放回 Lib/site-packages/"
+  }
+ ],
+ "pip_freeze_rc": 0,
+ "pip_freeze_lines": 287,
+ "conda": null,
+ "sitecustomize_src": "C:\\Users\\TS\\.conda\\envs\\plm_master\\Lib\\site-packages\\sitecustomize.py",
+ "alternate_env": {
+  "path": "C:\\Users\\TS\\.conda\\envs\\ribefusion_l1\\python.exe",
+  "exists": true
+ }
+}

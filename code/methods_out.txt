@@ -1,0 +1,72 @@
+\section{Materials and methods}
+
+\subsection{Cohorts, labels, and splits}
+
+Three human cohorts were used. (i) The internal benchmark derives from the Public Epitope Dataset: 544 gut-phage protein segments, each mutatized by sliding three-codon alanine scans, profiled by PhIP-seq in 439 healthy family members \citep{Larman2011130,J2015114}, yielding 46{,}070 peptides with continuous labels $Y_i \in [0,1]$ (fraction of samples reactive above background). (ii) VRC2 comprises 7{,}226 viral peptides (14--56 amino acids) from a VirScan-style library with immunoprevalence labels from a healthy-adult population; 3{,}222 held-out peptides map to cytomegalovirus, 1{,}795 to Epstein-Barr virus, and 764 to enterovirus \citep{J2015114}. (iii) MyImm comprises 15{,}000 peptides profiled in an infant cohort. Binary endpoints are cohort-relative: $B_i = \mathbf{1}[Y_i \geq Q_{0.80}(Y)]$ for the internal benchmark and MyImm (top-quintile reactivity) and $B_i = \mathbf{1}[Y_i \geq 0.01]$ for VRC2 (platform-standard background threshold). External evaluation uses a fixed 20\%/80\% calibration/held-out split (random seed 42) with all reported external metrics computed on the held-out 80\% only.
+
+\subsection{Segment-grouped cross-validation}
+
+Because alanine-scan variants of one segment are near-identical in sequence, all model selection and internal reporting use GroupKFold with groups defined by segment identity (544 groups, five folds), so that no segment contributes peptides to both training and evaluation folds. Row-wise splits are reported only to quantify the leakage gap (0.9863 vs 0.8250 AUROC). This protocol follows the recognized requirement that data splits respect the dependence structure of the samples \citep{Kapoor2023leakage}.
+
+\subsection{Encoder stack and fused representation}
+
+EpiCENSUS concatenates mean-pooled per-tower embeddings from six pretrained encoders---ProtT5-XL \citep{Elnaggar2021101}, ESM2-650M, ESM2-150M, and ESM2-35M \citep{LinZeming202396}, Ankh \citep{ElnaggarAhmed202395}, and ESM2-3B \citep{LinZeming202396}---each z-scored per dimension, yielding 6{,}752 embedding dimensions. To these we append a 27-dimensional domain-invariant physicochemical block (amino acid frequencies, five group frequencies, length, charge fractions, hydrophobic and aromatic fractions) selected from a 30-dimensional candidate block by ranking features on their standardized shift between internal and VRC2 distributions and keeping the 27 lowest-shift features, and a 580-dimensional Dolphyn-style handcrafted block (4 scores, 20 amino acid frequencies, 11 DIAMOND-reduced frequencies, 400 dipeptides, 121 DIAMOND-dipeptides) z-scored per dimension. The fusion representation is
+\begin{equation}
+\mathbf{x}_i \;=\; \big[\, z(E_1(\mathbf{s}_i)) \,\|\, \cdots \|\, z(E_6(\mathbf{s}_i)) \,\|\, \phi_{\mathrm{inv}}(\mathbf{s}_i) \,\|\, z(\phi_{\mathrm{D}}(\mathbf{s}_i)) \,\big],
+\label{eq:fusion}
+\end{equation}
+where $E_k$ denotes the $k$-th encoder, $z(\cdot)$ dimension-wise standardization, $\|$ concatenation, $\phi_{\mathrm{inv}}$ the invariant physicochemical block, and $\phi_{\mathrm{D}}$ the Dolphyn-style block \citep{Pedregosa201270}.
+
+\subsection{Fused multi-task head and hybrid blend}
+
+The neural head is a three-layer multilayer perceptron (256--128--64) with dropout 0.35/0.175, trained with a joint objective combining binary cross-entropy on the top-quintile endpoint, mean squared error on the continuous prevalence in $[0,1]$, and an auxiliary pairwise ranking hinge,
+\begin{align}
+\mathcal{L}(\theta) &= \mathrm{BCE}(g_\theta(\mathbf{x}), B) + 0.3\,\mathrm{MSE}\!\big(\sigma(g_\theta(\mathbf{x})), Y\big) + 0.1\,\mathcal{L}_{\mathrm{rank}}, \label{eq:loss}\\
+\mathcal{L}_{\mathrm{rank}} &= \frac{1}{|\mathcal{P}|}\sum_{(i,j)\in\mathcal{P}} \big[\,0.1 - \mathrm{sign}(B_i - B_j)\,(z_i - z_j)\,\big]_{+}, \label{eq:rank}
+\end{align}
+where $g_\theta$ is the head, $z_i$ its logit, $\sigma$ the logistic function, and $\mathcal{P}$ a minibatch of label-discordant pairs \citep{Vaswani201701,HeKaiming201503,Srivastava2014dropout}. Internal pretraining uses AdamW (weight decay $10^{-3}$), cosine learning-rate annealing from $5\times10^{-4}$, batch size 4{,}096, and 250 epochs. The final internal model is a three-way blend
+\begin{equation}
+p_{\mathrm{EpiCENSUS}}(\mathbf{x}) \;=\; 0.7\,\sigma\!\big(g_{\theta}(\mathbf{x})\big) \;+\; 0.15\,p_{\mathrm{HGB}}(\mathbf{x}) \;+\; 0.15\,p_{\mathrm{DRF}}(\mathbf{x}),
+\label{eq:blend}
+\end{equation}
+with the weights chosen on grouped internal cross-validation among $(0.6,0.2,0.2)$, $(0.7,0.15,0.15)$, and $(0.5,0,0.5)$; $p_{\mathrm{HGB}}$ is a histogram gradient boosting classifier \citep{FreundYoav199774} and $p_{\mathrm{DRF}}$ a 100-tree random forest on the Dolphyn-style block \citep{Breiman200168}. The calibration subspace dimensionality is quantified by counting overlaps between top-200 attribution and top-200 movement dimensions against a random expectation of $\approx 6$, providing a formal test of orthogonality:
+\begin{equation}
+\delta_{\mathrm{overlap}} \;=\; |\mathcal{A}_{200} \cap \mathcal{M}_{200}| \;-\; 6,
+\label{eq:overlap}
+\end{equation}
+where $\delta_{\mathrm{overlap}} \approx 0$ confirms the attribution-calibration dissociation observed empirically.
+
+\subsection{Shrink-perturb transfer (P3 protocol)}
+
+External transfer uses a three-stage protocol. (i) Pretrain the fusion head on the internal benchmark. (ii) Shrink-perturb the pretrained parameters, $\theta \leftarrow (1-\lambda)\,\hat{\theta} + \lambda\,\boldsymbol{\varepsilon}$ with $\boldsymbol{\varepsilon}\sim\mathcal{N}(\mathbf{0}, \sigma^2 I)$, $\lambda = 0.7$, $\sigma = 0.05$, which preserves the pretrained lens while restoring plasticity \citep{Ash2020warm}. (iii) Calibrate on 20\% of the target cohort with 100 full-batch epochs at learning rate $10^{-4}$ and binary cross-entropy only. External predictions are five-seed ensembles, $p = \frac{1}{5}\sum_{s}\sigma(g_{\theta^{(s)}})$; internal and ablation results use three seeds. Without stage (ii), continued pretraining degrades transfer (naive pretraining, \ref{fig:fig4}F).
+
+\subsection{Baselines}
+
+Eight classical models (ridge, logistic regression, random forest, support vector machine, histogram gradient boosting, $k$-nearest neighbors, multilayer perceptron, Gaussian naive Bayes) were trained on 21-dimensional composition features under the identical protocol (hfc pretraining plus 20\% calibration) as previously described for this data family \citep{Pedregosa201270}. BepiPred-3.0 was run with its official five-fold ensemble on ESM2-650M per-residue embeddings, averaged per peptide. MHCFlurry-2.0 presentation scores were computed for 9-mer sliding windows across three HLA supertype alleles (HLA-A*02:01, HLA-A*03:01, HLA-B*07:02) and maximized per peptide. Dolphyn-RF re-implements the source paper's feature set and random forest under our grouped protocol.
+
+\subsection{Metrics}
+
+We report AUROC, MCC at the score-percentile threshold maximizing it (searched over the 15th--85th percentiles), Spearman $\rho$ against continuous prevalence, and the enrichment factor at a 10\% screening budget,
+\begin{equation}
+\mathrm{EF@}K \;=\; \frac{\text{fraction of true-reactive peptides among the top $K\%$ by predicted score}}{\text{fraction of true-reactive peptides overall}},
+\label{eq:ef}
+\end{equation}
+with $K=10$. Uncertainty for model-vs-baseline AUROC deltas is quantified by 200-repetition bootstrap over held-out samples (percentile confidence intervals).
+
+\subsection{Interpretability}
+
+Integrated gradients attribute the model output to input dimensions by
+\begin{equation}
+\mathrm{IG}_i(\mathbf{x}) \;=\; \big(x_i - x_i'\big)\times\int_{0}^{1}\frac{\partial\, g_\theta\big(\mathbf{x}' + \alpha(\mathbf{x}-\mathbf{x}')\big)}{\partial x_i}\,\mathrm{d}\alpha,
+\label{eq:ig}
+\end{equation}
+with $\mathbf{x}'$ the zero baseline and 64 integration steps. SHAP values use the DeepExplainer on the fused head. Per-tower shares normalize per-tower absolute attribution mass to one; the physical-concept projection correlates top-50 attributed dimensions with five physicochemical descriptors; calibration-move analysis compares first-layer weight norms before and after calibration and overlaps top-200 attribution and top-200 movement dimensions; L1 sparse surrogates (fewer than 15 nonzero rules) are fitted to reproduce model scores from the physicochemical block, with fidelity reported as AUROC against the model's own scores; a one-hot amino acid-favorability surrogate and a one-hot CNN distillation probe the same knowledge-recovery channel without pretrained embeddings.
+
+\subsection{Landscape and residue-rule analyses}
+
+Within-segment landscape skill is evaluated on the 171 segments with at least 40 variants using per-segment five-fold splits of a segment-local model, reporting per-segment AUROC and Spearman $\rho$. Codon-level effects compare predicted and observed deltas relative to each segment's wildtype across all annotated alanine-scan positions. Grouped-lens residue removal scores (ISM) re-embed real mutated sequences through the ESM2-650M channel of the grouped-trained model on 8{,}360 held-out mutations (held-out AUROC 0.8314); row-level scores use the row-split model analogously. Public-epitope overlap is computed by exact string matching between PEDS wildtypes and VRC2 peptides \citep{Kringelum201230,Vita201821}.
+
+\subsection{Implementation}
+
+All models were implemented in PyTorch and scikit-learn. Encoders were run locally from released checkpoints \citep{Elnaggar2021101,LinZeming202396,ElnaggarAhmed202395}. Analyses were executed in the EpiPrev environment (Python 3.10); every figure regenerates from source scripts that load the released result files directly, and a data-authenticity audit re-derives all headline numbers from per-sample prediction files with assertions against the released result JSONs.
+

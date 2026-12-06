@@ -1,0 +1,5 @@
+final_main_results MyImm AUROC: 0.8478005691885447
+final_externals MyImm ensemble AUROC: 0.8604436014199617
+baselines_full MyImm AUROC: 0.8597220838513593
+BODY:  and ESM2-3B (0.869) strongest and ESM2-35M (0.851) weakest, and the same ordering is replicated on MyImm (\ref{fig:fig6}). Removing any single tower 
+BODY: uantity itself, and the named baselines' wide deficits (0.63 vs 0.89 AUROC on VRC2; 0.34 vs 0.86 on MyImm) quantify how different the two problems are

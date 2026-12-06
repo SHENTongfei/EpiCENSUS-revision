@@ -1,0 +1,28 @@
+{
+ "VRC": {
+  "calibration_move_towers_norm": {
+   "prot_t5_xl": 0.1665049407763668,
+   "esm2_650M": 0.1669107525331394,
+   "esm2_150M": 0.16626597429059423,
+   "esm2_35M": 0.16651500889174375,
+   "ankh_base": 0.16728528952781657,
+   "esm2_3B": 0.1665180339803393
+  },
+  "top200_attr_vs_top200_move_overlap": 10,
+  "pretrained_absW_mean": 0.008283734321594238,
+  "calibrated_absW_mean": 0.04034309834241867
+ },
+ "MyImm": {
+  "calibration_move_towers_norm": {
+   "prot_t5_xl": 0.16648278706388384,
+   "esm2_650M": 0.16689471707821515,
+   "esm2_150M": 0.16629096664154763,
+   "esm2_35M": 0.16654215709757586,
+   "ankh_base": 0.16727998641127254,
+   "esm2_3B": 0.166509385707505
+  },
+  "top200_attr_vs_top200_move_overlap": 8,
+  "pretrained_absW_mean": 0.008283734321594238,
+  "calibrated_absW_mean": 0.04034604877233505
+ }
+}

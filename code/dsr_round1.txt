@@ -1,0 +1,41 @@
+=== DSR AUDIT ROUND 1: Logic Vulnerability Check ===
+
+✓ CLAIM: "beats every published baseline" - verify all baselines listed in Table 3
+Baselines mentioned: {'support vector', 'random forest', 'k-nearest', 'Gaussian naive', 'MHCFlurry', 'ridge', 'HistGradientBoosting', 'BepiPred', 'logistic regression', 'Dolphyn', 'mhcflurry'}
+  ✓ internal AUROC 0.8615: 3 occurrence(s)
+  ✓ VRC2 AUROC 0.8917: 2 occurrence(s)
+  ✓ MyImm AUROC 0.8597: 2 occurrence(s)
+  ✓ within-segment AUROC 0.9271: 4 occurrence(s)
+  ✓ zero-shot 0.7069: 4 occurrence(s)
+  ✓ codon rho 0.1425: 3 occurrence(s)
+  ⚠ n=46,070 peptides: 0 occurrence(s)
+  ⚠ n=7,226 VRC2: 0 occurrence(s)
+  ⚠ n=15,000 MyImm: 0 occurrence(s)
+  ✓ 544 segments: 6 occurrence(s)
+  ✓ 439 samples: 3 occurrence(s)
+  ⚠ "first" claim: 1 found
+    "first to "
+  ⚠ "novel" claim: 2 found
+    "unprecedented"
+    "novel"
+  ⚠ causal: 1 found
+    "causal"
+  ⚠ establishes (strong): 4 found
+    "that "
+    ""
+    "that "
+  ⚠ beyond serosurveillance: 1 found
+  ⚠ universal: 10 found
+  ✓ "leakage-free": 2 use(s)
+  ✓ "segment-grouped": 10 use(s)
+  ✓ "zero encoder retraining": 1 use(s)
+  ✓ "identical protocol": 2 use(s)
+
+=== Comparison Validity ===
+  ✓ Internal: EpiCENSUS 0.8615 > Dolphyn-RF 0.8295
+  ✓ VRC2: EpiCENSUS 0.8917 > BepiPred 0.6295
+  ✓ MyImm: EpiCENSUS 0.8597 > BepiPred 0.344
+  ✓ p-value: 0 mention(s)
+  ✓ confidence interval: 2 mention(s)
+  ✓ bootstrap: 2 mention(s)
+  ✓ 5-fold CV: 6 mention(s)

@@ -1,0 +1,20 @@
+=== sentinel 2026-09-10 04:17:17 ===
+GPU torch: free=14.71GiB total=15.92GiB
+chain.lock: none (slot free)
+smoke_11508: hb_age=27min hb_nonws=18 prog_nonws=52 prog_changed=True
+smoke_12872: hb_age=12min hb_nonws=17 prog_nonws=52 prog_changed=True
+smoke_17148: hb_age=15min hb_nonws=18 prog_nonws=51 prog_changed=True
+smoke_2652: hb_age=20min hb_nonws=18 prog_nonws=52 prog_changed=True
+smoke_37304: hb_age=31min hb_nonws=17 prog_nonws=56 prog_changed=True
+smoke_38016: hb_age=13min hb_nonws=18 prog_nonws=52 prog_changed=True
+smoke_5572: hb_age=26min hb_nonws=18 prog_nonws=52 prog_changed=True
+smoke_ext_11052: hb_age=14min hb_nonws=17 prog_nonws=51 prog_changed=True
+smoke_ext_27956: hb_age=11min hb_nonws=18 prog_nonws=51 prog_changed=True
+plm_t_esm2: hb_age=25min hb_nonws=17 prog_nonws=-1 prog_changed=True
+plm_t_esmc: hb_age=25min hb_nonws=18 prog_nonws=-1 prog_changed=True
+plm_t_protbert: hb_age=25min hb_nonws=18 prog_nonws=-1 prog_changed=True
+rq1_train_v2_g1d: hb_age=15min hb_nonws=17 prog_nonws=-1 prog_changed=True
+rq2_train_v2_g1d: hb_age=1min hb_nonws=18 prog_nonws=-1 prog_changed=True
+train_v2_g1d: hb_age=24min hb_nonws=16 prog_nonws=-1 prog_changed=True
+embdir C:\EpiPrev\data\peds_15mer\embeddings: products=0 manifest=False
+VERDICT: clean

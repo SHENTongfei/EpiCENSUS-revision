@@ -1,0 +1,739 @@
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/tsvtoannotatedcounts.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/normPV.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotatePV.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/plotPV.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/runPSEA.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/splinenorm.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/runMSA.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/MHCPepSeq/scripts/countkmers.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/MaxDeltabySpline.R")#
+library(stringr)#
+library(plyr)#
+library(gplots)#
+#
+normPV(paste0(WD,"/data/counts_annotated.csv")#
+annotatePV()#
+#
+toexclude=c("X070208_D540.Pro_PV2T","X041058_D180.Pro_PV2T","X041073_D180.Pro_PV2T","X041119_D180.Pro_PV2T")#
+#
+base=2;offset=3#
+datain=read.table(file=paste0(WD,"/data/IM0031_PV2T_25nt_raw_2mm_i1mm_Z-HDI75.tsv"),head=T,sep="\t",row.names=1)#
+data1=base^offset+datain[order(row.names(datain)),]#
+data1[data1<1]=1#
+data2=data1[,-match(toexclude,colnames(data1))]#
+data=log(data2,base)-offset#
+#
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]#
+S=read.csv(file=paste0(WD,"/data/PV2species.csv"),head=F)#
+CD=read.csv(file=paste0(WD,"/data/collectionDates.csv"),head=T)#
+#
+spacerTestIndeces=intersect(which(input$Category=="VariableSpacer"),which(input$annotation=="694009"))#
+SARS2Nreplicated=grep("QLPQGTTLPK",input[,"peptide"])#
+#
+data=data[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]#
+input=input[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/tsvtoannotatedcounts.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/normPV.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotatePV.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/plotPV.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/runPSEA.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/splinenorm.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/runMSA.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/MHCPepSeq/scripts/countkmers.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/MaxDeltabySpline.R")#
+library(stringr)#
+library(plyr)#
+library(gplots)#
+#
+normPV(paste0(WD,"/data/counts_annotated.csv"))#
+annotatePV()#
+#
+toexclude=c("X070208_D540.Pro_PV2T","X041058_D180.Pro_PV2T","X041073_D180.Pro_PV2T","X041119_D180.Pro_PV2T")#
+#
+base=2;offset=3#
+datain=read.table(file=paste0(WD,"/data/IM0031_PV2T_25nt_raw_2mm_i1mm_Z-HDI75.tsv"),head=T,sep="\t",row.names=1)#
+data1=base^offset+datain[order(row.names(datain)),]#
+data1[data1<1]=1#
+data2=data1[,-match(toexclude,colnames(data1))]#
+data=log(data2,base)-offset#
+#
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]#
+S=read.csv(file=paste0(WD,"/data/PV2species.csv"),head=F)#
+CD=read.csv(file=paste0(WD,"/data/collectionDates.csv"),head=T)#
+#
+spacerTestIndeces=intersect(which(input$Category=="VariableSpacer"),which(input$annotation=="694009"))#
+SARS2Nreplicated=grep("QLPQGTTLPK",input[,"peptide"])#
+#
+data=data[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]#
+input=input[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]
+WD="/Users/jaltin/Dropbox/Work-TGen/Projects/dataAndCode/"
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/tsvtoannotatedcounts.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/normPV.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotatePV.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/plotPV.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/runPSEA.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/splinenorm.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/runMSA.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/MHCPepSeq/scripts/countkmers.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/MaxDeltabySpline.R")#
+library(stringr)#
+library(plyr)#
+library(gplots)#
+#
+normPV(paste0(WD,"/data/counts_annotated.csv"))#
+annotatePV()#
+#
+toexclude=c("X070208_D540.Pro_PV2T","X041058_D180.Pro_PV2T","X041073_D180.Pro_PV2T","X041119_D180.Pro_PV2T")#
+#
+base=2;offset=3#
+datain=read.table(file=paste0(WD,"/data/IM0031_PV2T_25nt_raw_2mm_i1mm_Z-HDI75.tsv"),head=T,sep="\t",row.names=1)#
+data1=base^offset+datain[order(row.names(datain)),]#
+data1[data1<1]=1#
+data2=data1[,-match(toexclude,colnames(data1))]#
+data=log(data2,base)-offset#
+#
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]#
+S=read.csv(file=paste0(WD,"/data/PV2species.csv"),head=F)#
+CD=read.csv(file=paste0(WD,"/data/collectionDates.csv"),head=T)#
+#
+spacerTestIndeces=intersect(which(input$Category=="VariableSpacer"),which(input$annotation=="694009"))#
+SARS2Nreplicated=grep("QLPQGTTLPK",input[,"peptide"])#
+#
+data=data[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]#
+input=input[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]
+#source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/tsvtoannotatedcounts.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/normPV.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotatePV.R")#
+#source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/runPSEA.R")#
+#source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/splinenorm.R")#
+#source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/runMSA.R")#
+#source("/Users/jaltin/Dropbox/Work-TGen/Projects/MHCPepSeq/scripts/countkmers.R")#
+#source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/MaxDeltabySpline.R")#
+library(stringr)#
+library(plyr)#
+library(gplots)#
+#
+normPV(paste0(WD,"/data/counts_annotated.csv"))#
+annotatePV()#
+#
+toexclude=c("X070208_D540.Pro_PV2T","X041058_D180.Pro_PV2T","X041073_D180.Pro_PV2T","X041119_D180.Pro_PV2T")#
+#
+base=2;offset=3#
+datain=read.table(file=paste0(WD,"/data/IM0031_PV2T_25nt_raw_2mm_i1mm_Z-HDI75.tsv"),head=T,sep="\t",row.names=1)#
+data1=base^offset+datain[order(row.names(datain)),]#
+data1[data1<1]=1#
+data2=data1[,-match(toexclude,colnames(data1))]#
+data=log(data2,base)-offset#
+#
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]#
+S=read.csv(file=paste0(WD,"/data/PV2species.csv"),head=F)#
+CD=read.csv(file=paste0(WD,"/data/collectionDates.csv"),head=T)#
+#
+spacerTestIndeces=intersect(which(input$Category=="VariableSpacer"),which(input$annotation=="694009"))#
+SARS2Nreplicated=grep("QLPQGTTLPK",input[,"peptide"])#
+#
+data=data[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]#
+input=input[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]
+WD="/Users/jaltin/Dropbox/Work-TGen/Projects/dataAndCode/"
+#source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/tsvtoannotatedcounts.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/normPV.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotatePV.R")#
+#source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/runPSEA.R")#
+#source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/splinenorm.R")#
+#source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/runMSA.R")#
+#source("/Users/jaltin/Dropbox/Work-TGen/Projects/MHCPepSeq/scripts/countkmers.R")#
+#source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/MaxDeltabySpline.R")#
+library(stringr)#
+library(plyr)#
+library(gplots)#
+#
+normPV(paste0(WD,"/data/counts_annotated.csv"))#
+annotatePV()#
+#
+toexclude=c("X070208_D540.Pro_PV2T","X041058_D180.Pro_PV2T","X041073_D180.Pro_PV2T","X041119_D180.Pro_PV2T")#
+#
+base=2;offset=3#
+datain=read.table(file=paste0(WD,"/data/IM0031_PV2T_25nt_raw_2mm_i1mm_Z-HDI75.tsv"),head=T,sep="\t",row.names=1)#
+data1=base^offset+datain[order(row.names(datain)),]#
+data1[data1<1]=1#
+data2=data1[,-match(toexclude,colnames(data1))]#
+data=log(data2,base)-offset#
+#
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]#
+S=read.csv(file=paste0(WD,"/data/PV2species.csv"),head=F)#
+CD=read.csv(file=paste0(WD,"/data/collectionDates.csv"),head=T)#
+#
+spacerTestIndeces=intersect(which(input$Category=="VariableSpacer"),which(input$annotation=="694009"))#
+SARS2Nreplicated=grep("QLPQGTTLPK",input[,"peptide"])#
+#
+data=data[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]#
+input=input[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]
+WD="/Users/jaltin/Dropbox/Work-TGen/Projects/dataAndCode/"
+source(paste0(WD,"/functions/normPV.R"))#
+source(paste0(WD,"/functions/annotatePV.R"))#
+#library(stringr)#
+#library(plyr)#
+#library(gplots)#
+#
+normPV(paste0(WD,"/data/counts_annotated.csv"))#
+annotatePV()#
+#
+toexclude=c("X070208_D540.Pro_PV2T","X041058_D180.Pro_PV2T","X041073_D180.Pro_PV2T","X041119_D180.Pro_PV2T")#
+#
+base=2;offset=3#
+datain=read.table(file=paste0(WD,"/data/IM0031_PV2T_25nt_raw_2mm_i1mm_Z-HDI75.tsv"),head=T,sep="\t",row.names=1)#
+data1=base^offset+datain[order(row.names(datain)),]#
+data1[data1<1]=1#
+data2=data1[,-match(toexclude,colnames(data1))]#
+data=log(data2,base)-offset#
+#
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]#
+S=read.csv(file=paste0(WD,"/data/PV2species.csv"),head=F)#
+CD=read.csv(file=paste0(WD,"/data/collectionDates.csv"),head=T)#
+#
+spacerTestIndeces=intersect(which(input$Category=="VariableSpacer"),which(input$annotation=="694009"))#
+SARS2Nreplicated=grep("QLPQGTTLPK",input[,"peptide"])#
+#
+data=data[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]#
+input=input[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]
+WD="/Users/jaltin/Dropbox/Work-TGen/Projects/dataAndCode/"
+source(paste0(WD,"/functions/normPV.R"))#
+source(paste0(WD,"/functions/annotatePV.R"))#
+#library(stringr)#
+#library(plyr)#
+#library(gplots)#
+#
+normPV(paste0(WD,"data/counts_annotated.csv"))#
+annotatePV()#
+#
+toexclude=c("X070208_D540.Pro_PV2T","X041058_D180.Pro_PV2T","X041073_D180.Pro_PV2T","X041119_D180.Pro_PV2T")#
+#
+base=2;offset=3#
+datain=read.table(file=paste0(WD,"/data/IM0031_PV2T_25nt_raw_2mm_i1mm_Z-HDI75.tsv"),head=T,sep="\t",row.names=1)#
+data1=base^offset+datain[order(row.names(datain)),]#
+data1[data1<1]=1#
+data2=data1[,-match(toexclude,colnames(data1))]#
+data=log(data2,base)-offset#
+#
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]#
+S=read.csv(file=paste0(WD,"/data/PV2species.csv"),head=F)#
+CD=read.csv(file=paste0(WD,"/data/collectionDates.csv"),head=T)#
+#
+spacerTestIndeces=intersect(which(input$Category=="VariableSpacer"),which(input$annotation=="694009"))#
+SARS2Nreplicated=grep("QLPQGTTLPK",input[,"peptide"])#
+#
+data=data[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]#
+input=input[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]
+WD="/Users/jaltin/Dropbox/Work-TGen/Projects/dataAndCode/"
+source(paste0(WD,"functions/normPV.R"))#
+source(paste0(WD,"functions/annotatePV.R"))#
+#library(stringr)#
+#library(plyr)#
+#library(gplots)#
+#
+normPV(paste0(WD,"data/counts_annotated.csv"))#
+annotatePV()#
+#
+toexclude=c("X070208_D540.Pro_PV2T","X041058_D180.Pro_PV2T","X041073_D180.Pro_PV2T","X041119_D180.Pro_PV2T")#
+#
+base=2;offset=3#
+datain=read.table(file=paste0(WD,"/data/IM0031_PV2T_25nt_raw_2mm_i1mm_Z-HDI75.tsv"),head=T,sep="\t",row.names=1)#
+data1=base^offset+datain[order(row.names(datain)),]#
+data1[data1<1]=1#
+data2=data1[,-match(toexclude,colnames(data1))]#
+data=log(data2,base)-offset#
+#
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]#
+S=read.csv(file=paste0(WD,"/data/PV2species.csv"),head=F)#
+CD=read.csv(file=paste0(WD,"/data/collectionDates.csv"),head=T)#
+#
+spacerTestIndeces=intersect(which(input$Category=="VariableSpacer"),which(input$annotation=="694009"))#
+SARS2Nreplicated=grep("QLPQGTTLPK",input[,"peptide"])#
+#
+data=data[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]#
+input=input[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]
+WD="/Users/jaltin/Dropbox/Work-TGen/Projects/dataAndCode/"
+source(paste0(WD,"functions/normPV.R"))#
+source(paste0(WD,"functions/annotatePV.R"))#
+#library(stringr)#
+#library(plyr)#
+#library(gplots)#
+#
+normPV(paste0(WD,"data/counts_annotated.csv"))#
+annotatePV()#
+#
+toexclude=c("X070208_D540.Pro_PV2T","X041058_D180.Pro_PV2T","X041073_D180.Pro_PV2T","X041119_D180.Pro_PV2T")#
+#
+base=2;offset=3#
+datain=read.table(file=paste0(WD,"/data/IM0031_PV2T_25nt_raw_2mm_i1mm_Z-HDI75.tsv"),head=T,sep="\t",row.names=1)#
+data1=base^offset+datain[order(row.names(datain)),]#
+data1[data1<1]=1#
+data2=data1[,-match(toexclude,colnames(data1))]#
+data=log(data2,base)-offset#
+#
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]#
+S=read.csv(file=paste0(WD,"/data/PV2species.csv"),head=F)#
+CD=read.csv(file=paste0(WD,"/data/collectionDates.csv"),head=T)#
+#
+spacerTestIndeces=intersect(which(input$Category=="VariableSpacer"),which(input$annotation=="694009"))#
+SARS2Nreplicated=grep("QLPQGTTLPK",input[,"peptide"])#
+#
+data=data[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]#
+input=input[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]
+data
+input
+WD="/Users/jaltin/Dropbox/Work-TGen/Projects/dataAndCode/"
+##########################GLOBAL ANALYSIS###########################
+library(plyr)#
+#
+	###############load tables and make ESbyPtable############
+S=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotations/PV2species.csv",head=F)#
+EStable=read.csv(file=paste0(WD,"/data/EStable.csv"),head=T,row.names=1)#
+Ptable=read.csv(file=paste0(WD,"/data/Ptable.csv"),head=T,row.names=1)#
+CEtable=read.csv(file=paste0(WD,"/data/CEtable.csv"),head=T,row.names=1)#
+maxDtable=read.csv(file=paste0(WD,"/data/maxDtable.csv"),head=T,row.names=1)#
+minDtable=read.csv(file=paste0(WD,"/data/minDtable.csv"),head=T,row.names=1)#
+maxMaxtable=read.csv(file=paste0(WD,"/data/maxMaxtable.csv"),head=T,row.names=1)
+# apply P threshold and make ESbyPtable for 65 donors with full time-series#
+log10Pthresh=-log(Pthreshold,10)#
+fulltimesets=grep(paste(count(substring(colnames(Ptable),2,7))[which(count(substring(colnames(Ptable),2,7))[,2]==3),1],collapse="|"),colnames(Ptable))#
+#
+EStable=EStable[,fulltimesets]#
+Ptable=Ptable[,fulltimesets]#
+CEtable=CEtable[,fulltimesets]#
+maxDtable=maxDtable[,fulltimesets]#
+minDtable=minDtable[,fulltimesets]#
+maxMaxtable=maxMaxtable[,fulltimesets]#
+#
+selected=union(Reduce(intersect,list(which(EStable>0),which(maxDtable>Dthreshold),which(maxMaxtable>Mthreshold),which(Ptable>log10Pthresh))),Reduce(intersect,list(which(EStable<0),which(-minDtable>Dthreshold),which(maxMaxtable>Mthreshold),which(Ptable>log10Pthresh))))#
+L=unlist(EStable);L[setdiff(1:length(L),selected)]=0#
+ESbyPtable=matrix(L,nrow=nrow(EStable));colnames(ESbyPtable)=colnames(EStable);row.names(ESbyPtable)=row.names(EStable)#
+L=unlist(CEtable);L[setdiff(1:length(L),selected)]=0#
+CEbyPtable=matrix(L,nrow=nrow(CEtable));colnames(CEbyPtable)=colnames(CEtable);row.names(CEbyPtable)=row.names(CEtable)#
+	###############event calling / quantification############
+I1cols=which(substring(colnames(ESbyPtable),9,12)=="D000");I1events=ifelse(ESbyPtable[,I1cols]<0,1,0)#
+I2cols=which(substring(colnames(ESbyPtable),9,12)=="D000");I2events=ifelse(ESbyPtable[,I2cols]>0,1,0)#
+I3cols=which(substring(colnames(ESbyPtable),9,12)=="D180");I3events=ifelse(ESbyPtable[,I3cols]>0,1,0)#
+I4cols=which(substring(colnames(ESbyPtable),9,12)=="D360");I4events=ifelse(ESbyPtable[,I4cols]>0,1,0)#
+#
+eventsPerVirus=sort(apply(I1events,1,sum)+apply(I2events,1,sum)+apply(I3events,1,sum)+apply(I4events,1,sum),decreasing=T)#
+names(eventsPerVirus)=S[match(names(eventsPerVirus),S[,2]),1]#
+eventSums=apply(I1events,2,sum)+apply(I2events,2,sum)+apply(I3events,2,sum)+apply(I4events,2,sum)#
+eventsPerSubject=sort(eventSums,decreasing=T)#
+#
+totalEventCount=sum(eventsPerVirus)#
+#
+#CEpeptides in Events#
+I1CEpeptideCounts=unlist(lapply(unlist(CEbyPtable[,I1cols])[which(I1events==1)], function(X) lengths(regmatches(X,gregexpr("PV2T",X)))))#
+I2CEpeptideCounts=unlist(lapply(unlist(CEbyPtable[,I2cols])[which(I2events==1)], function(X) lengths(regmatches(X,gregexpr("PV2T",X)))))#
+I3CEpeptideCounts=unlist(lapply(unlist(CEbyPtable[,I3cols])[which(I3events==1)], function(X) lengths(regmatches(X,gregexpr("PV2T",X)))))#
+I4CEpeptideCounts=unlist(lapply(unlist(CEbyPtable[,I4cols])[which(I4events==1)], function(X) lengths(regmatches(X,gregexpr("PV2T",X)))))#
+allCEpeptideCounts=sort(c(I1CEpeptideCounts, I2CEpeptideCounts, I3CEpeptideCounts, I4CEpeptideCounts),decreasing=T)
+WD="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/dataAndCode/"
+#######Figure 2a########
+#
+library(gplots)#
+source(paste0(WD,"/functions/loadTBprogData.R"))#
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5#
+source(paste0(WD,"/functions/loadTBprogGlobalData.R"))#
+S=read.csv(file="/data/PV2species.csv",head=F)#
+#
+plottype="1interval"#
+#
+pdf(paste0(WD,"/outputs/Fig2a.pdf"),10,7)#
+#
+if(plottype=="3interval"){#
+toplot=ESbyPtable[union(which(apply(ESbyPtable,1,max)>0),which(apply(ESbyPtable,1,min)<0)),]#
+decreasingDonorlist=substring(names(eventSums)[order(eventSums,decreasing=TRUE)],1,7)#
+colOrder=unlist(lapply(decreasingDonorlist,function(X) grep(X,colnames(toplot))))#
+toplotordered=as.matrix(toplot[order(-apply(toplot,1,function(X) length(which(X>0)))),colOrder])#
+colsep=c(0,cumsum(count(substring(colnames(EStable),2,7))[order(match(count(substring(colnames(EStable),2,7))[,1],substring(colnames(EStable),2,7))),2]))#
+colnames(toplotordered)=gsub("X","S",substring(colnames(toplotordered),1,7))#
+row.names(toplotordered)=S[match(row.names(toplotordered),S[,2]),1]#
+heatmap.2(toplotordered,scale="none",Rowv=FALSE,Colv=FALSE,cexCol=0.7,cexRow=0.55,tracecol=NA,key=F,dendrogram="none",col=bluered(75),colsep=colsep,sepcolor="black")}#
+#
+if(plottype=="1interval"){#
+I1indeces=which(as.vector(I1events)==1)#
+I2indeces=which(as.vector(I2events)==1)#
+I3indeces=which(as.vector(I3events)==1)#
+I4indeces=which(as.vector(I4events)==1)#
+#
+multipleEvents=unique(c(I1indeces,I2indeces,I3indeces,I4indeces)[duplicated(c(I1indeces,I2indeces,I3indeces,I4indeces))])#
+#
+colorVector=rep(0,length(as.vector(ESbyPtable))/3)#
+colorVector[I1indeces]=1#
+colorVector[I2indeces]=2#
+colorVector[I3indeces]=3#
+colorVector[I4indeces]=4#
+colorVector[multipleEvents]=5#
+colorMatrix=matrix(colorVector,ncol=65,byrow=FALSE)#
+colnames(colorMatrix)=substring(colnames(I1events),1,7)#
+row.names(colorMatrix)=row.names(I1events)#
+#
+summed=apply(I1events+I2events+I3events+I4events,1,sum)#
+virusOrder=names(sort(summed[which(summed>0)],decreasing=TRUE))#
+decreasingDonorlist=substring(names(eventSums)[order(eventSums,decreasing=TRUE)],1,7)#
+toplotordered=as.matrix(colorMatrix[virusOrder,decreasingDonorlist])#
+#
+heatmap.2(toplotordered,scale="none",Rowv=FALSE,Colv=FALSE,cexCol=0.7,colsep=0:ncol(toplotordered),rowsep=0:nrow(toplotordered),sepcolor="black",cexRow=0.0001,tracecol=NA,key=F,dendrogram="none",col=c("white","#009E73","#F0E442","#D55E00","#56B4E9","black"))#
+}#
+#
+dev.off()#
+#
+#y-legend of Figure 2a#
+pdf(paste0(WD,"/outputs/Fig2aSpeciesLegend.pdf"),3,5.5)#
+par(mar=c(0,0,0,0))#
+plot(1:nrow(toplotordered),col="white",axes=F);text(10,(nrow(toplotordered)-1):0,S[match(row.names(toplotordered),S[,2]),1],cex=0.6,0)#
+dev.off()#
+#
+#side barplots#
+barplot(eventsPerVirus[which(eventsPerVirus>0)])#
+barplot(eventsPerSubject)													#
+#######Figure 2bc########
+#
+#cases to highlight#
+species1="11234"; pair1=c("X070177_D180.Pro_PV2T","X070177_D360.Pro_PV2T")#
+species2="10335"; pair2=c("X070200_D180.Pro_PV2T","X070200_D360.Pro_PV2T")#
+species3="694003"; pair3=c("X040695_D000.Pro_PV2T","X040695_D180.Pro_PV2T")#
+species4="95342"; pair4=c("X070167_D000.Pro_PV2T","X070167_D180.Pro_PV2T")#
+species5="11216"; pair5=c("X070663_D180.Pro_PV2T","X070663_D360.Pro_PV2T")#
+species6="11983"; pair6=c("X070157_D000.Pro_PV2T","X070157_D180.Pro_PV2T")#
+#
+pdf(paste0(WD,"/outputs/Fig2bc.pdf"),12,4.5)#
+#
+par(mfrow=c(2,6),mar=c(2,0.5,0.5,0.5))#
+#
+makeplot=function(A,B,species){#
+#
+order=c(which(input$annot!=species),which(input$annot==species))#
+#
+col=rep("black",nrow(data))#
+col[which(input[order,"annotation"]==species)]="red"#
+cex=rep(0.2,nrow(data))#
+cex[which(input[order,"annotation"]==species)]=1#
+#
+plot(data[order,A],data[order,B],xlim=c(-1,5),ylim=c(-1,5),pch=16,cex=cex,col=col,yaxt="n",xlab="",ylab="",cex.axis=2)#
+Axis(side=2,labels=FALSE)#
+text(-1,4.8,S[match(species,S[,2]),1],col="red",adj=0,cex=1.32)}#
+#
+makeplot(pair1[1],pair1[2],species=species1)#
+makeplot(pair2[1],pair2[2],species=species2)#
+makeplot(pair3[1],pair3[2],species=species3)#
+makeplot(pair4[1],pair4[2],species=species4)#
+makeplot(pair5[1],pair5[2],species=species5)#
+makeplot(pair6[1],pair6[2],species=species6)#
+#
+par(mar=c(2,0.5,4,0.5))#
+#
+source(paste0(WD,"/functions/spagplot.R"))#
+counts=c(9,22,11,5,14,14)#
+for (focal in 1:6){#
+if(focal==1){subject=substring(pair1[1],1,7);species=species1}#
+if(focal==2){subject=substring(pair2[1],1,7);species=species2}#
+if(focal==3){subject=substring(pair3[1],1,7);species=species3}#
+if(focal==4){subject=substring(pair4[1],1,7);species=species4}#
+if(focal==5){subject=substring(pair5[1],1,7);species=species5}#
+if(focal==6){subject=substring(pair6[1],1,7);species=species6}#
+spagplot(species,subject,title=FALSE,ymax=2.5)#
+text(500,2.4,counts[focal],col="black",cex=1.75)}#
+dev.off()
+WD="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/dataAndCode/"
+source(paste0(WD,"/functions/loadTBprogData.R"))#
+source(paste0(WD,"/functions/runPSEA.R"))#
+#
+###identify all consecutive pairs#
+allpairs=mat.or.vec(0,2)#
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]#
+for (donor in donors){#
+T1=paste0(donor,"_D000.Pro_PV2T")#
+T2=paste0(donor,"_D180.Pro_PV2T")#
+T3=paste0(donor,"_D360.Pro_PV2T")#
+T4=paste0(donor,"_D540.Pro_PV2T")#
+existing=c(T1,T2,T3,T4)[which(c(T1,T2,T3,T4) %in% colnames(data))]#
+if (length(existing)>1){allpairs=rbind(allpairs,matrix(unlist(lapply(1:(length(existing)-1),function(X) c(existing[X],existing[X+1]))),ncol=2,byrow=TRUE))}}#
+#
+##run PSEA#
+thresh=0.75; minES=0; Pthresh=0.05; enrichmentMetric="NES"; pMetric="p.adjust"#
+Ptable=mat.or.vec(nrow(S),nrow(allpairs));colnames(Ptable)=apply(allpairs,1,paste,collapse="_");row.names(Ptable)=S[,2]#
+EStable=CEtable=APtable=maxDtable=minDtable=maxMaxtable=Ptable#
+#
+for (paircounter in 1:5){#
+#
+###fit spline#
+maxDelta=MaxDeltabySpline(allpairs[paircounter,1],allpairs[paircounter,2])#
+maxZ=maxDelta[[1]];deltaZ=maxDelta[[2]];SSx=maxDelta[[3]];SSy=maxDelta[[4]]#
+maxDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(deltaZ[which(input$annot==X)])))#
+minDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) min(deltaZ[which(input$annot==X)])))#
+maxMaxtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(maxZ[which(input$annot==X)])))#
+#
+###runPSEA#
+outtable=runPSEA(maxZ,deltaZ,threshold=thresh)#
+if (nrow(outtable)>0){#
+	EStable[match(outtable[,"ID"],row.names(EStable)),paircounter]=outtable[,enrichmentMetric]#
+	Ptable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=-log(outtable[,pMetric],10)#
+	CEtable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=outtable[,"core_enrichment"]#
+	APtable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=outtable[,"alltestedpeptides"]}#
+#
+cat(paste0("..",paircounter))}#
+#
+###write outputs#
+write.csv(EStable,paste0(WD,"data/TBprog/PSEAtables/EStable.csv"),quote=F)#
+write.csv(Ptable,paste0(WD,"data/TBprog/PSEAtables/Ptable.csv"),quote=F)#
+write.csv(CEtable,paste0(WD,"data/TBprog/PSEAtables/CEtable.csv"),quote=F)#
+write.csv(maxDtable,paste0(WD,"data/TBprog/PSEAtables/maxDtable.csv"),quote=F)#
+write.csv(minDtable,paste0(WD,"data/TBprog/PSEAtables/minDtable.csv"),quote=F)#
+write.csv(maxMaxtable,paste0(WD,"data/TBprog/PSEAtables/maxMaxtable.csv"),quote=F)
+WD="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/dataAndCode/"
+source(paste0(WD,"/functions/loadTBprogData.R"))#
+source(paste0(WD,"/functions/runPSEA.R"))#
+source(paste0(WD,"/functions/MaxDeltabySpline.R"))#
+#
+###identify all consecutive pairs#
+allpairs=mat.or.vec(0,2)#
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]#
+for (donor in donors){#
+T1=paste0(donor,"_D000.Pro_PV2T")#
+T2=paste0(donor,"_D180.Pro_PV2T")#
+T3=paste0(donor,"_D360.Pro_PV2T")#
+T4=paste0(donor,"_D540.Pro_PV2T")#
+existing=c(T1,T2,T3,T4)[which(c(T1,T2,T3,T4) %in% colnames(data))]#
+if (length(existing)>1){allpairs=rbind(allpairs,matrix(unlist(lapply(1:(length(existing)-1),function(X) c(existing[X],existing[X+1]))),ncol=2,byrow=TRUE))}}#
+#
+##run PSEA#
+thresh=0.75; minES=0; Pthresh=0.05; enrichmentMetric="NES"; pMetric="p.adjust"#
+Ptable=mat.or.vec(nrow(S),nrow(allpairs));colnames(Ptable)=apply(allpairs,1,paste,collapse="_");row.names(Ptable)=S[,2]#
+EStable=CEtable=APtable=maxDtable=minDtable=maxMaxtable=Ptable#
+#
+for (paircounter in 1:nrow(allpairs)){#
+#
+###fit spline#
+maxDelta=MaxDeltabySpline(allpairs[paircounter,1],allpairs[paircounter,2])#
+maxZ=maxDelta[[1]];deltaZ=maxDelta[[2]];SSx=maxDelta[[3]];SSy=maxDelta[[4]]#
+maxDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(deltaZ[which(input$annot==X)])))#
+minDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) min(deltaZ[which(input$annot==X)])))#
+maxMaxtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(maxZ[which(input$annot==X)])))#
+#
+###runPSEA#
+outtable=runPSEA(maxZ,deltaZ,threshold=thresh)#
+if (nrow(outtable)>0){#
+	EStable[match(outtable[,"ID"],row.names(EStable)),paircounter]=outtable[,enrichmentMetric]#
+	Ptable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=-log(outtable[,pMetric],10)#
+	CEtable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=outtable[,"core_enrichment"]#
+	APtable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=outtable[,"alltestedpeptides"]}#
+#
+cat(paste0("..",paircounter))}#
+#
+###write outputs#
+write.csv(EStable,paste0(WD,"data/TBprog/PSEAtables/EStable.csv"),quote=F)#
+write.csv(Ptable,paste0(WD,"data/TBprog/PSEAtables/Ptable.csv"),quote=F)#
+write.csv(CEtable,paste0(WD,"data/TBprog/PSEAtables/CEtable.csv"),quote=F)#
+write.csv(maxDtable,paste0(WD,"data/TBprog/PSEAtables/maxDtable.csv"),quote=F)#
+write.csv(minDtable,paste0(WD,"data/TBprog/PSEAtables/minDtable.csv"),quote=F)#
+write.csv(maxMaxtable,paste0(WD,"data/TBprog/PSEAtables/maxMaxtable.csv"),quote=F)
+WD="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/dataAndCode/"
+write("X")
+cat("X")
+source(paste0(WD,"/functions/loadTBprogData.R"))#
+source(paste0(WD,"/functions/runPSEA.R"))#
+source(paste0(WD,"/functions/MaxDeltabySpline.R"))#
+#
+###identify all consecutive pairs#
+allpairs=mat.or.vec(0,2)#
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]#
+for (donor in donors){#
+T1=paste0(donor,"_D000.Pro_PV2T")#
+T2=paste0(donor,"_D180.Pro_PV2T")#
+T3=paste0(donor,"_D360.Pro_PV2T")#
+T4=paste0(donor,"_D540.Pro_PV2T")#
+existing=c(T1,T2,T3,T4)[which(c(T1,T2,T3,T4) %in% colnames(data))]#
+if (length(existing)>1){allpairs=rbind(allpairs,matrix(unlist(lapply(1:(length(existing)-1),function(X) c(existing[X],existing[X+1]))),ncol=2,byrow=TRUE))}}#
+#
+##run PSEA#
+thresh=0.75; minES=0; Pthresh=0.05; enrichmentMetric="NES"; pMetric="p.adjust"#
+Ptable=mat.or.vec(nrow(S),nrow(allpairs));colnames(Ptable)=apply(allpairs,1,paste,collapse="_");row.names(Ptable)=S[,2]#
+EStable=CEtable=maxDtable=minDtable=maxMaxtable=Ptable#
+#
+cat("Pairs analyzed:")#
+for (paircounter in 1:nrow(allpairs)){#
+#
+###fit spline#
+maxDelta=MaxDeltabySpline(allpairs[paircounter,1],allpairs[paircounter,2])#
+maxZ=maxDelta[[1]];deltaZ=maxDelta[[2]];SSx=maxDelta[[3]];SSy=maxDelta[[4]]#
+maxDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(deltaZ[which(input$annot==X)])))#
+minDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) min(deltaZ[which(input$annot==X)])))#
+maxMaxtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(maxZ[which(input$annot==X)])))#
+#
+###runPSEA#
+outtable=runPSEA(maxZ,deltaZ,threshold=thresh)#
+if (nrow(outtable)>0){#
+	EStable[match(outtable[,"ID"],row.names(EStable)),paircounter]=outtable[,enrichmentMetric]#
+	Ptable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=-log(outtable[,pMetric],10)#
+	CEtable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=outtable[,"core_enrichment"]}#
+#
+cat(paste0("..",paircounter))}#
+#
+###write outputs#
+write.csv(EStable,paste0(WD,"data/TBprog/PSEAtables/EStable.csv"),quote=F)#
+write.csv(Ptable,paste0(WD,"data/TBprog/PSEAtables/Ptable.csv"),quote=F)#
+write.csv(CEtable,paste0(WD,"data/TBprog/PSEAtables/CEtable.csv"),quote=F)#
+write.csv(maxDtable,paste0(WD,"data/TBprog/PSEAtables/maxDtable.csv"),quote=F)#
+write.csv(minDtable,paste0(WD,"data/TBprog/PSEAtables/minDtable.csv"),quote=F)#
+write.csv(maxMaxtable,paste0(WD,"data/TBprog/PSEAtables/maxMaxtable.csv"),quote=F)
+print(paste0("Pairs analyzed (of ",nrow(allpairs),"):"))#
+for (paircounter in 1:nrow(allpairs)){#
+#
+###fit spline#
+maxDelta=MaxDeltabySpline(allpairs[paircounter,1],allpairs[paircounter,2])#
+maxZ=maxDelta[[1]];deltaZ=maxDelta[[2]];SSx=maxDelta[[3]];SSy=maxDelta[[4]]#
+maxDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(deltaZ[which(input$annot==X)])))#
+minDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) min(deltaZ[which(input$annot==X)])))#
+maxMaxtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(maxZ[which(input$annot==X)])))#
+#
+###runPSEA#
+outtable=runPSEA(maxZ,deltaZ,threshold=thresh)#
+if (nrow(outtable)>0){#
+	EStable[match(outtable[,"ID"],row.names(EStable)),paircounter]=outtable[,enrichmentMetric]#
+	Ptable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=-log(outtable[,pMetric],10)#
+	CEtable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=outtable[,"core_enrichment"]}#
+#
+cat(paste0("..",paircounter))}
+source(paste0(WD,"/functions/loadTBprogData.R"))#
+source(paste0(WD,"/functions/runPSEA.R"))#
+source(paste0(WD,"/functions/MaxDeltabySpline.R"))#
+#
+###identify all consecutive pairs#
+allpairs=mat.or.vec(0,2)#
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]#
+for (donor in donors){#
+T1=paste0(donor,"_D000.Pro_PV2T")#
+T2=paste0(donor,"_D180.Pro_PV2T")#
+T3=paste0(donor,"_D360.Pro_PV2T")#
+T4=paste0(donor,"_D540.Pro_PV2T")#
+existing=c(T1,T2,T3,T4)[which(c(T1,T2,T3,T4) %in% colnames(data))]#
+if (length(existing)>1){allpairs=rbind(allpairs,matrix(unlist(lapply(1:(length(existing)-1),function(X) c(existing[X],existing[X+1]))),ncol=2,byrow=TRUE))}}#
+#
+##run PSEA#
+thresh=0.75; minES=0; Pthresh=0.01; enrichmentMetric="NES"; pMetric="p.adjust"#
+Ptable=mat.or.vec(nrow(S),nrow(allpairs));colnames(Ptable)=apply(allpairs,1,paste,collapse="_");row.names(Ptable)=S[,2]#
+EStable=CEtable=maxDtable=minDtable=maxMaxtable=Ptable#
+#
+print(paste0("Pairs analyzed (of ",nrow(allpairs),"):"))#
+for (paircounter in 1:5){#
+#
+###fit spline#
+maxDelta=MaxDeltabySpline(allpairs[paircounter,1],allpairs[paircounter,2])#
+maxZ=maxDelta[[1]];deltaZ=maxDelta[[2]];SSx=maxDelta[[3]];SSy=maxDelta[[4]]#
+maxDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(deltaZ[which(input$annot==X)])))#
+minDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) min(deltaZ[which(input$annot==X)])))#
+maxMaxtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(maxZ[which(input$annot==X)])))#
+#
+###runPSEA#
+outtable=runPSEA(maxZ,deltaZ,threshold=thresh)#
+if (nrow(outtable)>0){#
+	EStable[match(outtable[,"ID"],row.names(EStable)),paircounter]=outtable[,enrichmentMetric]#
+	Ptable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=-log(outtable[,pMetric],10)#
+	CEtable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=outtable[,"core_enrichment"]}#
+#
+cat(paste0("..",paircounter))}#
+#
+###write outputs#
+write.csv(EStable,paste0(WD,"data/TBprog/PSEAtables/EStable.csv"),quote=F)#
+write.csv(Ptable,paste0(WD,"data/TBprog/PSEAtables/Ptable.csv"),quote=F)#
+write.csv(CEtable,paste0(WD,"data/TBprog/PSEAtables/CEtable.csv"),quote=F)#
+write.csv(maxDtable,paste0(WD,"data/TBprog/PSEAtables/maxDtable.csv"),quote=F)#
+write.csv(minDtable,paste0(WD,"data/TBprog/PSEAtables/minDtable.csv"),quote=F)#
+write.csv(maxMaxtable,paste0(WD,"data/TBprog/PSEAtables/maxMaxtable.csv"),quote=F)
+WD="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/dataAndCode/"
+source(paste0(WD,"/functions/loadTBprogData.R"))#
+source(paste0(WD,"/functions/runPSEA.R"))#
+source(paste0(WD,"/functions/MaxDeltabySpline.R"))#
+#
+###identify all consecutive pairs#
+allpairs=mat.or.vec(0,2)#
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]#
+for (donor in donors){#
+T1=paste0(donor,"_D000.Pro_PV2T")#
+T2=paste0(donor,"_D180.Pro_PV2T")#
+T3=paste0(donor,"_D360.Pro_PV2T")#
+T4=paste0(donor,"_D540.Pro_PV2T")#
+existing=c(T1,T2,T3,T4)[which(c(T1,T2,T3,T4) %in% colnames(data))]#
+if (length(existing)>1){allpairs=rbind(allpairs,matrix(unlist(lapply(1:(length(existing)-1),function(X) c(existing[X],existing[X+1]))),ncol=2,byrow=TRUE))}}#
+#
+##run PSEA#
+thresh=0.75; minES=0; Pthresh=0.01; enrichmentMetric="NES"; pMetric="p.adjust"#
+Ptable=mat.or.vec(nrow(S),nrow(allpairs));colnames(Ptable)=apply(allpairs,1,paste,collapse="_");row.names(Ptable)=S[,2]#
+EStable=CEtable=maxDtable=minDtable=maxMaxtable=Ptable#
+#
+print(paste0("Pairs analyzed (of ",nrow(allpairs),"):"))#
+for (paircounter in 1:5){#
+#
+###fit spline#
+maxDelta=MaxDeltabySpline(allpairs[paircounter,1],allpairs[paircounter,2])#
+maxZ=maxDelta[[1]];deltaZ=maxDelta[[2]];SSx=maxDelta[[3]];SSy=maxDelta[[4]]#
+maxDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(deltaZ[which(input$annot==X)])))#
+minDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) min(deltaZ[which(input$annot==X)])))#
+maxMaxtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(maxZ[which(input$annot==X)])))#
+#
+###runPSEA#
+outtable=runPSEA(maxZ,deltaZ,threshold=thresh)#
+if (nrow(outtable)>0){#
+	EStable[match(outtable[,"ID"],row.names(EStable)),paircounter]=outtable[,enrichmentMetric]#
+	Ptable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=-log(outtable[,pMetric],10)#
+	CEtable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=outtable[,"core_enrichment"]}#
+#
+cat(paste0("..",paircounter))}#
+#
+###write outputs#
+write.csv(EStable,paste0(WD,"data/TBprog/PSEAtables/EStable.csv"),quote=F)#
+write.csv(Ptable,paste0(WD,"data/TBprog/PSEAtables/Ptable.csv"),quote=F)#
+write.csv(CEtable,paste0(WD,"data/TBprog/PSEAtables/CEtable.csv"),quote=F)#
+write.csv(maxDtable,paste0(WD,"data/TBprog/PSEAtables/maxDtable.csv"),quote=F)#
+write.csv(minDtable,paste0(WD,"data/TBprog/PSEAtables/minDtable.csv"),quote=F)#
+write.csv(maxMaxtable,paste0(WD,"data/TBprog/PSEAtables/maxMaxtable.csv"),quote=F)
+WD="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/dataAndCode/"
+source(paste0(WD,"/functions/loadTBprogData.R"))#
+source(paste0(WD,"/functions/runPSEA.R"))#
+source(paste0(WD,"/functions/MaxDeltabySpline.R"))#
+#
+###identify all consecutive pairs#
+allpairs=mat.or.vec(0,2)#
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]#
+for (donor in donors){#
+T1=paste0(donor,"_D000.Pro_PV2T")#
+T2=paste0(donor,"_D180.Pro_PV2T")#
+T3=paste0(donor,"_D360.Pro_PV2T")#
+T4=paste0(donor,"_D540.Pro_PV2T")#
+existing=c(T1,T2,T3,T4)[which(c(T1,T2,T3,T4) %in% colnames(data))]#
+if (length(existing)>1){allpairs=rbind(allpairs,matrix(unlist(lapply(1:(length(existing)-1),function(X) c(existing[X],existing[X+1]))),ncol=2,byrow=TRUE))}}#
+#
+##run PSEA#
+thresh=0.75; minES=0; Pthresh=0.05; enrichmentMetric="NES"; pMetric="p.adjust"#
+Ptable=mat.or.vec(nrow(S),nrow(allpairs));colnames(Ptable)=apply(allpairs,1,paste,collapse="_");row.names(Ptable)=S[,2]#
+EStable=CEtable=maxDtable=minDtable=maxMaxtable=Ptable#
+#
+print(paste0("Pairs analyzed (of ",nrow(allpairs),"):"))#
+for (paircounter in 1:5){#
+#
+###fit spline#
+maxDelta=MaxDeltabySpline(allpairs[paircounter,1],allpairs[paircounter,2])#
+maxZ=maxDelta[[1]];deltaZ=maxDelta[[2]];SSx=maxDelta[[3]];SSy=maxDelta[[4]]#
+maxDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(deltaZ[which(input$annot==X)])))#
+minDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) min(deltaZ[which(input$annot==X)])))#
+maxMaxtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(maxZ[which(input$annot==X)])))#
+#
+###runPSEA#
+outtable=runPSEA(maxZ,deltaZ,threshold=thresh)#
+if (nrow(outtable)>0){#
+	EStable[match(outtable[,"ID"],row.names(EStable)),paircounter]=outtable[,enrichmentMetric]#
+	Ptable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=-log(outtable[,pMetric],10)#
+	CEtable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=outtable[,"core_enrichment"]}#
+#
+cat(paste0("..",paircounter))}#
+#
+###write outputs#
+write.csv(EStable,paste0(WD,"data/TBprog/PSEAtables/EStable.csv"),quote=F)#
+write.csv(Ptable,paste0(WD,"data/TBprog/PSEAtables/Ptable.csv"),quote=F)#
+write.csv(CEtable,paste0(WD,"data/TBprog/PSEAtables/CEtable.csv"),quote=F)#
+write.csv(maxDtable,paste0(WD,"data/TBprog/PSEAtables/maxDtable.csv"),quote=F)#
+write.csv(minDtable,paste0(WD,"data/TBprog/PSEAtables/minDtable.csv"),quote=F)#
+write.csv(maxMaxtable,paste0(WD,"data/TBprog/PSEAtables/maxMaxtable.csv"),quote=F)

@@ -1,0 +1,76 @@
+project: EpiPrev (epitope immunoprevalence via BLM)
+palette: coolors muted-five derivative (INK #264653 ours | TEAL #2A9D8F positive | GOLD #E9C46A highlight/BP3 | ORANGE #F4A261 DolphynRF/MHF | TERRA #E76F51 RF-rivals/negative | SLATE #7D8B91 other classical)
+semantics_locked: true
+figures:
+  - {figure_id: Fig3, purpose: internal benchmark on PEDS (GroupKFold honest), is_main: true,
+     grid: {rows: 3, cols: 4},
+     panels:
+       - {id: A, span: [2,2], r: [1,2], c: [1,2], plot: ROC curves 7 models (per-sample OOF)}
+       - {id: B, span: [1,1], r: 1, c: 3, plot: PR curves + prevalence ref}
+       - {id: C, span: [1,1], r: 1, c: 4, plot: decile calibration ours vs DolphynRF}
+       - {id: D, span: [1,1], r: 2, c: 3, plot: EF@K enrichment curves}
+       - {id: E, span: [1,1], r: 2, c: 4, plot: ranked lollipop AUROC 8 models, broken_axis: [0.55,0.72]}
+       - {id: F, span: [1,1], r: 3, c: 1, plot: composition ladder blm->fusedMLP->hybrid (gain chips)}
+       - {id: G, span: [1,1], r: 3, c: 2, plot: raincloud score distributions by true class}
+       - {id: H, span: [1,1], r: 3, c: 3, plot: MCC threshold scan}
+       - {id: I, span: [1,1], r: 3, c: 4, plot: decile capture with 95% CI (ours vs DolphynRF)}}
+  - {figure_id: Fig4, purpose: external VRC2 validation (corrected protein data), is_main: true,
+     grid: {rows: 3, cols: 4},
+     panels:
+       - {id: A, span: [2,2], r: [1,2], c: [1,2], plot: ROC ours vs RF/HGB/BP3/MHF}
+       - {id: B, span: [1,1], r: 1, c: 3, plot: PR curves + prevalence}
+       - {id: C, span: [1,1], r: 1, c: 4, plot: calibration ours vs RF}
+       - {id: D, span: [1,1], r: 2, c: 3, plot: per-genus ROC CMV/EBV/Entero}
+       - {id: E, span: [1,1], r: 2, c: 4, plot: full-vs-clean dumbbell (overlap robustness)}
+       - {id: F, span: [1,1], r: 3, c: 1, plot: protocol ladder zeroshot->naive->scratch->P3}
+       - {id: G, span: [1,1], r: 3, c: 2, plot: EF@K curves}
+       - {id: H, span: [1,1], r: 3, c: 3, plot: ranked lollipop 12 models, broken_axis: [0.5,0.66]}
+       - {id: I, span: [1,1], r: 3, c: 4, plot: hexbin observed vs predicted prevalence + rho}}
+  - {figure_id: Fig5, purpose: external MyImm validation (separate figure, rule 026), is_main: false,
+     grid: {rows: 3, cols: 3},
+     panels:
+       - {id: A, span: [2,2], r: [1,2], c: [1,2], plot: ROC ours vs RF/BP3/MHF}
+       - {id: B, span: [1,1], r: 1, c: 3, plot: PR curves}
+       - {id: C, span: [1,1], r: 2, c: 3, plot: calibration}
+       - {id: D, span: [1,1], r: 3, c: 1, plot: ranked lollipop (hero band)}
+       - {id: E, span: [1,1], r: 3, c: 2, plot: raincloud scores by class}
+       - {id: F, span: [1,1], r: 3, c: 3, plot: MCC threshold scan}}
+  - {figure_id: Fig6, purpose: ablations only (baseline/ablation separated from Figs 3-5), is_main: false,
+     grid: {rows: 3, cols: 4},
+     panels:
+       - {id: A, span: [2,2], r: [1,2], c: [1,2], plot: single-tower arena dot, 6 towers x 2 datasets (mean+-std 3 seeds), full-model ref lines}
+       - {id: B, span: [1,1], r: 1, c: 3, plot: drop-one delta forest VRC2 (diverging, zero ref)}
+       - {id: C, span: [1,1], r: 1, c: 4, plot: drop-one delta forest MyImm}
+       - {id: D, span: [1,1], r: 2, c: 3, plot: bio-feature ablation dumbbell (nobio/inv27/allbio)}
+       - {id: E, span: [1,1], r: 2, c: 4, plot: rank-loss dumbbell}
+       - {id: F, span: [1,1], r: 3, c: 1, plot: hybrid blend weights lollipop (internal candidates)}
+       - {id: G, span: [1,1], r: 3, c: 2, plot: tower scale vs single-tower AUROC bubble}
+       - {id: H, span: [1,1], r: 3, c: 3, plot: row-split vs segment-grouped inflation dumbbell (honesty)}
+       - {id: I, span: [1,1], r: 3, c: 4, plot: rho-side protocol dumbbell (VRC2/MyImm)}}
+  - {figure_id: Fig7, purpose: interpretability - stable tower lens + mechanism (M1/M2/M3/M4), is_main: false,
+     grid: {rows: 3, cols: 4},
+     panels:
+       - {id: A, span: [2,2], r: [1,2], c: [1,2], plot: tower x context value-in-bubble matrix (IG shares, 6x6)}
+       - {id: B, span: [1,1], r: 1, c: 3, plot: IG vs SHAP share scatter + concordance}
+       - {id: C, span: [1,1], r: 1, c: 4, plot: concept mapping - top50 dims vs physics props grouped dots}
+       - {id: D, span: [1,1], r: 2, c: 3, plot: calibration-move uniformity (move norms + absW dumbbell)}
+       - {id: E, span: [1,1], r: 2, c: 4, plot: attribution-vs-move top200 overlap vs random}
+       - {id: F, span: [1,1], r: 3, c: 1, plot: L1 surrogate fidelity lollipop + rule counts}
+       - {id: G, span: [1,1], r: 3, c: 2, plot: top L1 rules signed bars VRC2}
+       - {id: H, span: [1,1], r: 3, c: 3, plot: per-genus tower stability dots (Entero 3B shift highlighted)}
+       - {id: I, span: [1,1], r: 3, c: 4, plot: hfc grouped-vs-row attribution profile paired dots}}
+  - {figure_id: Fig8, purpose: biological discovery (M5/M6/M7 + public epitopes), is_main: false,
+     grid: {rows: 3, cols: 4},
+     panels:
+       - {id: A, span: [2,2], r: [1,2], c: [1,2], plot: per-segment DMS AUROC raincloud (n=171) + chance}
+       - {id: B, span: [1,1], r: 1, c: 3, plot: per-segment rho ECDF + median}
+       - {id: C, span: [1,1], r: 1, c: 4, plot: codon-level observed-vs-predicted hexbin (n=27913)}
+       - {id: D, span: [1,1], r: 2, c: 3, plot: ISM residue-removal ranked dot (K/C/R/L/I/V gold rings)}
+       - {id: E, span: [1,1], r: 2, c: 4, plot: within-segment W/M vs transferable cationic contrast}
+       - {id: F, span: [1,1], r: 3, c: 1, plot: one-hot surrogate r=0.16 vs BLM-channel fidelity 0.94}
+       - {id: G, span: [1,1], r: 3, c: 2, plot: VRC2 genus composition dots + PEDS-wildtype overlap note}
+       - {id: H, span: [1,1], r: 3, c: 3, plot: top-3 segment landscape readout strips (per-segment rho)}
+       - {id: I, span: [1,1], r: 3, c: 4, plot: sticky-peptide detector - score vs arom+hydro fraction}}
+qa:
+  visual_model: zcode presentations:visual-judge agent (rendered PNG)
+  rework_max_rounds: 5

@@ -1,0 +1,66 @@
+{
+ "results": [
+  {
+   "dataset": "peds",
+   "tower": "esm2_150M",
+   "exists": true,
+   "status": "PASS",
+   "shape": [
+    3433,
+    640
+   ],
+   "dim_ok": true,
+   "nan_rows": 0,
+   "const_rows": 0,
+   "id": {
+    "meta_ids": 3433,
+    "rows_vs_meta": true,
+    "miss": 0,
+    "extra": 0,
+    "dup": 0,
+    "set_equal": true
+   }
+  },
+  {
+   "dataset": "peds",
+   "tower": "esm2_35M",
+   "exists": false,
+   "status": "MISSING"
+  },
+  {
+   "dataset": "peds",
+   "tower": "esm2_8M",
+   "exists": false,
+   "status": "MISSING"
+  },
+  {
+   "dataset": "peds",
+   "tower": "esm2_650M",
+   "exists": false,
+   "status": "MISSING"
+  },
+  {
+   "dataset": "peds",
+   "tower": "prot_bert",
+   "exists": false,
+   "status": "MISSING"
+  },
+  {
+   "dataset": "peds",
+   "tower": "ankh_base",
+   "exists": false,
+   "status": "MISSING"
+  },
+  {
+   "dataset": "peds",
+   "tower": "prot_t5_xl",
+   "exists": false,
+   "status": "MISSING"
+  }
+ ],
+ "summary": {
+  "total": 7,
+  "pass": 1,
+  "fail": 6
+ }
+}

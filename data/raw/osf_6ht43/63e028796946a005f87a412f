@@ -1,0 +1,29 @@
+spaghetti=function(timepoints,peptides=LE,norm="spline",ymin=0,ymax=10,dayoffset=0,colors="black",medianline=FALSE,timepointline=FALSE){
+source(file.path(WD,"functions", "splinenorm.R"))
+source(file.path(WD,"functions", "getdates.R"))
+
+dates=getdates(timepoints)
+uniquedates=match(unique(dates),dates)
+timepoints_ordered=timepoints[uniquedates][order(dates[uniquedates])]
+dates_ordered=getdates(timepoints_ordered)
+dayspost=as.numeric(dates_ordered-min(dates_ordered))+dayoffset
+
+focaldata=data[,timepoints_ordered]
+
+if (norm=="spline"){norm2=splinenorm(colnames(focaldata),indata=focaldata)}
+if (norm=="splinetofirst"){norm2=splinenorm(colnames(focaldata),indata=focaldata)+focaldata[,1]}
+if (norm=="min") {Y=matrix(rep(apply(focaldata,1,min),length(focaldata)),nrow=nrow(focaldata),byrow=FALSE);norm2=focaldata-Y}
+if (norm=="first") {Y=matrix(rep(focaldata[,1],length(focaldata)),nrow=nrow(focaldata),byrow=FALSE);norm2=focaldata-Y}
+if (norm=="none"){norm2=focaldata}
+
+toplot=norm2[peptides,];row.names(toplot)=as.character(peptides)
+print(length(peptides))
+
+colors=rep(colors,length(peptides))
+plot(rep(dayspost,length(1:(ymax+1))),rep(1:(ymax+1),length(dayspost)),col="white",xlab="",ylab="",ylim=c(ymin,ymax))
+axis(3,at=dayspost,labels=FALSE)
+for (peptide in 1:nrow(toplot)){par(new=T);plot(dayspost,toplot[peptide,],type="l",axes=F,xlab="",ylab="",ylim=c(ymin,ymax),col=colors[peptide])}
+if(medianline!=FALSE){par(new=T);plot(dayspost,apply(toplot,2,median),type="l",lwd=3,axes=F,xlab="",ylab="",ylim=c(ymin,ymax),col=medianline)}
+if(timepointline==TRUE){abline(v=dayspost,lty="dashed")}
+return(toplot)}
+

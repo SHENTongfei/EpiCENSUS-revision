@@ -1,0 +1,25 @@
+[
+  {
+    "tag": "internal_binary",
+    "AUROC": 0.9863578894640215,
+    "std": 0.0009528584204601767
+  },
+  {
+    "tag": "VRC_binary_20%FT",
+    "AUROC": 0.6727167453525328,
+    "MCC": 1331956.0
+  },
+  {
+    "tag": "MyImm_binary_20%FT",
+    "AUROC": 0.8285451825838129,
+    "MCC": 11791200.0
+  },
+  {
+    "tag": "ridge_binary_VRC",
+    "AUROC": 0.5357799192248142
+  },
+  {
+    "tag": "ridge_binary_MyImm",
+    "AUROC": 0.41695992641437507
+  }
+]

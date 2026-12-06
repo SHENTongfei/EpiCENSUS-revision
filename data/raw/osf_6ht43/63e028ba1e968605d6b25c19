@@ -1,0 +1,1 @@
+getkmers=function(instringset,k=7){return(substring(rep(instringset,each=nchar(instringset[1])+1-k),1:(nchar(instringset[1])+1-k),k:nchar(instringset[1])))}

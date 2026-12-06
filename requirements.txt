@@ -1,0 +1,16 @@
+# Core dependencies for reproducing the revision analysis.
+# The original project ran Python 3.11 with torch 2.11+cu128; GPU is NOT required
+# for the revision tasks because all embeddings are shipped as assets.
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+scikit-learn>=1.3
+statsmodels>=0.14
+matplotlib>=3.7
+seaborn>=0.12
+tqdm>=4.65
+
+# Optional: only needed if you regenerate embeddings or the BepiPred cache
+# torch>=2.0
+# transformers>=4.30
+# esm>=3.0

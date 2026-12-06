@@ -1,0 +1,18 @@
+{
+ "final_grouped_internal": {
+  "AUROC": 0.8504166756571941,
+  "MCC": 0.5016344497648497,
+  "rho": 0.5252827053370561,
+  "features": "BLM6concat+invariant_bio27+Dolphyn580, 3-seed ens, BCE+rank0.1"
+ },
+ "dolphyn_rf_reference": {
+  "AUROC": 0.8295,
+  "MCC": 0.434,
+  "rho": 0.5098
+ },
+ "codon_validation_within_segment": {
+  "spearman": 0.1424612929129554,
+  "n": 27913,
+  "p": 1.794915789350569e-126
+ }
+}

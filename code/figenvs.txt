@@ -1,0 +1,64 @@
+% ===== FIGURE 1 =====
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{placeholder_fig1.png}
+\caption{\textbf{Overall pipeline of the EpiCENSUS study.} From cohort serology and peptide-library construction through protein language model (PLM) encoder stacking, shrink-perturb transfer, hybrid blending, and interpretability, to serosurveillance applications. Details for every stage are provided in Materials and Methods and in the Supplementary Information.}
+\label{fig:fig1}
+\end{figure}
+
+% ===== FIGURE 2 =====
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{placeholder_fig2.png}
+\caption{\textbf{EpiCENSUS model architecture.} Six pretrained PLM encoders (ProtT5-XL, ESM2-650M, ESM2-150M, ESM2-35M, Ankh, ESM2-3B) are mean-pooled, z-scored, concatenated with a 27-dimensional invariant physicochemical block and a 580-dimensional handcrafted block, and passed through a fused multilayer perceptron head; the final internal model blends the fused head with histogram gradient boosting and a Dolphyn-style random forest in a 70/15/15 ratio.}
+\label{fig:fig2}
+\end{figure}
+
+% ===== FIGURE 3 =====
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{Fig3_internal_benchmark.png}
+\caption{\textbf{Internal benchmark on the PEDS alanine-scan panel (46{,}070 peptides, 544 segments, segment-grouped five-fold cross-validation).} (\textbf{A}) ROC curves for EpiCENSUS (hybrid), the fused-MLP head, Dolphyn-RF, the six-tower BLM concat, HistGradBoost, BepiPred-3.0, and MHCFlurry; AUROC values at right (logistic diagonal dashed). (\textbf{B}) Precision--recall curves with cohort prevalence reference. (\textbf{C}) Decile calibration of EpiCENSUS and Dolphyn-RF against the diagonal. (\textbf{D}) Enrichment factor versus top-$K$ screening budget (EF$=1$ dashed). (\textbf{E}) Ranked lollipop of AUROC for all models on an axis broken at 0.53--0.70 (double-slash marks; the gold band marks the final model). (\textbf{F}) Composition ladder: BLM concat $+$ invariant bio features, $+$ 580 Dolphyn features (fused-MLP), $+$ three-way hybrid; teal chips give stepwise gains. (\textbf{G}) Raincloud (half-violin, box, and jittered points) of predicted scores for reactive versus non-reactive peptides, EpiCENSUS versus Dolphyn-RF. (\textbf{H}) MCC versus score threshold percentile; gold rings mark each curve's maximum. (\textbf{I}) Observed prevalence by predicted-score decile (bars: EpiCENSUS mean with 95\% CI; open circles: Dolphyn-RF; dashed line: prior). (\textbf{J}) ECDF of scores by class for EpiCENSUS and Dolphyn-RF. (\textbf{K}) Bootstrap 95\% CIs of AUROC deltas (EpiCENSUS minus baseline; 200 resamples). (\textbf{L}) Rank-slope of model ranks across AUROC, MCC, Spearman $\rho$, and EF@10.}
+\label{fig:fig3}
+\end{figure}
+
+% ===== FIGURE 4 =====
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{Fig4_external_vrc2.png}
+\caption{\textbf{External validation on the corrected VRC2 viral peptide panel (20\% calibration, 80\% held-out).} (\textbf{A}) ROC curves for EpiCENSUS, RandomForest, HistGradBoost, BepiPred-3.0, and MHCFlurry. (\textbf{B}) Precision--recall curves with prevalence reference. (\textbf{C}) Decile calibration, EpiCENSUS versus RandomForest. (\textbf{D}) ROC restricted to cytomegalovirus (CMV), Epstein-Barr virus (EBV), and enterovirus (Ent) peptides, with the full panel dashed. (\textbf{E}) Full-versus-clean dumbbell of AUROC, MCC, and Spearman $\rho$ (clean excludes 39 peptides matching PEDS wildtypes; clean points offset below for visibility). (\textbf{F}) Transfer ladder: zero-shot, naive continued pretraining, scratch, and the full P3 protocol; teal chips give stepwise gains. (\textbf{G}) Enrichment factor versus top-$K$ budget. (\textbf{H}) Ranked lollipop of AUROC for eleven models on an axis broken at 0.50--0.62. (\textbf{I}) Hexbin of observed versus predicted prevalence (PowerNorm-scaled counts; dashed diagonal). (\textbf{J}) Genus $\times$ metric value-in-bubble matrix (CMV/EBV/Ent rows; AUROC, MCC, $\rho$, EF@10 columns; bubble size and shade scale column-wise). (\textbf{K}) Bootstrap 95\% CIs of AUROC deltas versus baselines. (\textbf{L}) ECDF of scores by class. (\textbf{M}) Cumulative gain versus top-$K$ budget with random-reference diagonal.}
+\label{fig:fig4}
+\end{figure}
+
+% ===== FIGURE 5 =====
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{Fig5_external_myimm.png}
+\caption{\textbf{External validation on the independent MyImm infant-cohort panel.} (\textbf{A}) ROC curves for EpiCENSUS, RandomForest, MHCFlurry, and BepiPred-3.0. (\textbf{B}) Precision--recall curves. (\textbf{C}) Decile calibration. (\textbf{D}) Ranked lollipop of AUROC with the final model highlighted. (\textbf{E}) Model $\times$ metric value-in-bubble matrix (EpiCENSUS, RF, MHCFlurry, BP3 rows; AUROC, MCC, $\rho$, EF@10 columns). (\textbf{F}) Raincloud of predicted scores by class, EpiCENSUS versus RandomForest. (\textbf{G}) MCC versus threshold percentile; gold rings mark maxima. (\textbf{H}) Hexbin of observed versus predicted prevalence. (\textbf{I}) Observed prevalence by predicted-score decile with 95\% CIs. (\textbf{J}) Bootstrap 95\% CIs of AUROC deltas versus baselines. (\textbf{K}) ECDF of scores by class. (\textbf{L}) Cumulative gain curve. (\textbf{M}) Enrichment factor versus top-$K$ budget.}
+\label{fig:fig5}
+\end{figure}
+
+% ===== FIGURE 6 =====
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{Fig6_ablations.png}
+\caption{\textbf{Ablation anatomy.} (\textbf{A}) Single-tower arena: mean $\pm$ s.d. AUROC for six towers trained and calibrated identically on VRC2 and MyImm; dashed lines mark the full six-tower models. (\textbf{B}) Drop-one tower $\Delta$AUROC versus the full model on VRC2. (\textbf{C}) Drop-one tower $\Delta$MCC on VRC2. (\textbf{D}) $\Delta$MCC versus the full model on MyImm. (\textbf{E}) Physicochemical-block ablation (no bio / invariant 27 / all 30) on both cohorts. (\textbf{F}) Transfer-protocol waterfall on VRC2: naive continued pretraining, $+$shrink-perturb, $+$pretraining and calibration (P3); teal chips give stepwise gains. (\textbf{G}) Hybrid blend-weight candidates on the internal benchmark (gold ring: final 70/15/15). (\textbf{H}) Single-tower AUROC versus approximate encoder scale. (\textbf{I}) Rank-auxiliary loss: P3 with versus without the auxiliary term. (\textbf{J}) Row-split versus segment-grouped internal AUROC (the 0.9863 row-split value quantifies near-duplicate inflation). (\textbf{K}) Seed standard deviation of AUROC across configurations. (\textbf{L}) Spearman $\rho$ across transfer protocols for both cohorts.}
+\label{fig:fig6}
+\end{figure}
+
+% ===== FIGURE 7 =====
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{Fig7_interpretability.png}
+\caption{\textbf{A universal attribution lens and its dissociation from calibration.} (\textbf{A}) Tower $\times$ context value-in-bubble matrix of integrated-gradients attribution shares (\%) across six contexts (hfc, VRC2, CMV, EBV, Ent, MyI); gold rings mark the ESM2-3B lens row. (\textbf{B}) IG versus SHAP per-tower shares with context-wise concordance. (\textbf{C}) Mean absolute correlation of the top-50 attributed dimensions with five physicochemical properties across contexts. (\textbf{D}) Per-genus attribution profiles; the gold ring highlights the enterovirus ESM2-3B share (41.3\%). (\textbf{E}) Per-tower calibration-move norms against the uniform $1/6$ expectation; mean absolute first-layer weights grow 4.9-fold during calibration. (\textbf{F}) Overlap of top-200 attribution and top-200 calibration-moved dimensions versus the random expectation. (\textbf{G}) L1 surrogate fidelity (AUROC against model scores) with nonzero rule counts. (\textbf{H}) Signed L1 rule weights on VRC2 (teal positive, terracotta negative). (\textbf{I}) Lower-triangle Pearson correlation matrix of six context attribution profiles. (\textbf{J}) Top-10 dimensions by mean SHAP magnitude on VRC2, colored by tower.}
+\label{fig:fig7}
+\end{figure}
+
+% ===== FIGURE 8 =====
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{Fig8_discovery.png}
+\caption{\textbf{Antibody-epitope landscape biology.} (\textbf{A}) Composite distribution of within-segment landscape AUROC over 171 segments (beeswarm strip, quartile box, peak-normalized density; dashed chance line; solid median line). (\textbf{B}) ECDF of per-segment Spearman $\rho$ with the median marked. (\textbf{C}) Hexbin of predicted versus observed codon-level effects (27{,}913 comparisons; dashed diagonal). (\textbf{D}) Ranked residue-removal effects from grouped-lens ISM (gold rings: transferable K/C/R/L/I/V group; held-out AUROC of the 650M-channel model in the axis label). (\textbf{E}) Mean residue-removal effect for the transferable cationic/branched group versus the aromatic W/M pair under the grouped and row-level lenses. (\textbf{F}) Codon-position profile of the absolute predicted effect (median and P5--P90 band). (\textbf{G}) Per-segment AUROC versus segment size, colored by per-segment $\rho$. (\textbf{H}) Rank-rank readout of the largest segment (rank by observed prevalence versus rank by model score). (\textbf{I}) VRC2 genus composition as count bubbles. (\textbf{J}) Peak-normalized score ridgelines for PEDS-wildtype-matching peptides and remaining VRC2 peptides with median bars and the median-shift chip. (\textbf{K}) EpiCENSUS score versus aromatic-plus-hydrophobic fraction with binned means. (\textbf{L}) Decile calibration within CMV, EBV, and enterovirus peptides.}
+\label{fig:fig8}
+\end{figure}
+

@@ -1,0 +1,15 @@
+neural tangent: YES
+Wolynes: YES
+Avsec: YES
+lottery ticket: YES
+Kaiser: YES
+Finzi: YES
+Thorsen: YES
+Discussion: 17651 chars, 41 cites
+Disc last 300: rong enrichment (EF@10 up to 5.5$\times$), and mechanistic interpretability (stable attribution lens, dissociated calibration subspace) positions EpiCENSUS as a practical tool for epitope-prioritized serosurveillance and a framework for future methodological developments in computational immunology.
+Methods: 10030 chars, 22 cites
+Conclusion: 2241 chars, 3 cites
+Conclusion last 300: ; Marsico et al., 2017; Forte et al., 2020; Lu et al., 2020; CDC, 2020; Bhatt et al., 2020). Compact epitope panels built from EpiCENSUS predictions could make serosurveys cheaper and more comparable across platforms and time points (Erbelding et al., 2018; Pardi et al., 2018; Vatti et al., 2017).
+
+
+Intro: 7637 chars, 27 cites

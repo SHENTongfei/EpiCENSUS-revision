@@ -1,0 +1,69 @@
+phage mentions: 6
+  Context: ...can peptides grouped into 544 phage-protein segments, EpiCENSUS reached an area under the receiver operating characteristic curve ...
+
+SHAP mentions: 6
+  First shap at: 24033
+  Context: ...by calibration, and a calibration subspace that reshapes cohort-specific decision geometry---provides a mechanistic account of the transfer ladder in \ref{fig:fig4}F: the lens is why zero-shot transfe...
+
+enrichment mentions: 8
+  First enrichment at: 15670
+  Context: ...eached 0.8917 AUROC (MCC 0.5698, $\rho$ = 0.6481, enrichment factor at 10\% [EF@10] 5.46) on the VRC2 held-out split, with an essentially identical 0.8883 on the 39-peptide subset that overlaps PEDS wildtypes removed, confirming that the result does ...
+
+=== Detailed duplicate analysis (19 pairs) ===
+
+Pair 111 ≈ 112:
+  A: Extending to full-length protein antigens would enable proteome-wide serosurveillance panel design \citep{Larman2011130,J2015114,Walls202038,Lan202039
+  B: Extending to full-length protein antigens would enable proteome-wide serosurveillance panel design \citep{Larman2011130,J2015114,Walls202038,Lan202039
+
+Pair 116 ≈ 134:
+  A: Classical epitope mapping using peptide arrays has identified key sequence motifs associated with antibody binding \citep{Larman2011130,J2015114,Vita2
+  B: Classical epitope mapping using peptide arrays has identified key sequence motifs associated with antibody binding \citep{Larman2011130,J2015114,Vita2
+
+Pair 117 ≈ 135:
+  A: However, these approaches typically measure intrinsic binding affinity rather than the cohort-level prevalence that determines epidemiological impact
+  B: However, these approaches typically measure intrinsic binding affinity rather than the cohort-level prevalence that determines epidemiological impact
+
+Pair 118 ≈ 136:
+  A: EpiCENSUS bridges this gap by learning to predict the fraction of a population that recognizes a given epitope directly from sequence, integrating evo
+  B: EpiCENSUS bridges this gap by learning to predict the fraction of a population that recognizes a given epitope directly from sequence, integrating evo
+
+Pair 119 ≈ 137:
+  A: Single-tower ablations reveal that each encoder contributes uniquely \citep{HayesThomas202594,Brandes2023112,Hie2023111}, with ESM2-650M and ESM2-3B p
+  B: Single-tower ablations reveal that each encoder contributes uniquely \citep{HayesThomas202594,Brandes2023112,Hie2023111}, with ESM2-650M and ESM2-3B p
+
+Pair 120 ≈ 138:
+  A: This finding is consistent with recent work showing that ensembles of protein language models outperform individual models on downstream tasks \citep{
+  B: This finding is consistent with recent work showing that ensembles of protein language models outperform individual models on downstream tasks \citep{
+
+Pair 121 ≈ 139:
+  A: The empirical result that zero-shot transfer already achieves 0.7069 AUROC on VRC2 demonstrates that PLM embeddings encode transferable immunoprevalen
+  B: The empirical result that zero-shot transfer already achieves 0.7069 AUROC on VRC2 demonstrates that PLM embeddings encode transferable immunoprevalen
+
+Pair 122 ≈ 140:
+  A: This dissociation has implications beyond serosurveillance: it suggests that pretrained protein models develop a core representational capacity that i
+  B: This dissociation has implications beyond serosurveillance: it suggests that pretrained protein models develop a core representational capacity that i
+
+Pair 123 ≈ 141:
+  A: The practical implication is that a single pretrained model can serve as a foundation for diverse prediction tasks, with only minimal task-specific ad
+  B: The practical implication is that a single pretrained model can serve as a foundation for diverse prediction tasks, with only minimal task-specific ad
+
+Pair 124 ≈ 142:
+  A: These rules are consistent with known biophysical principles: positively charged residues are often involved in antibody-antigen interactions through 
+  B: These rules are consistent with known biophysical principles: positively charged residues are often involved in antibody-antigen interactions through 
+
+=== Duplicate paragraphs (7 pairs) ===
+
+Para 46 ≈ 55:
+  "The relationship between sequence determinants and population-level antibody recognition has been a central question in immunology. Classical epitope ..."
+
+Para 47 ≈ 56:
+  "The multi-encoder fusion architecture of EpiCENSUS draws on insights from ensemble learning theory and the observation that diverse model architecture..."
+
+Para 49 ≈ 58:
+  "Our attribution analysis reveals a universal interpretability lens that sits almost orthogonally to the calibration subspace. This dissociation has im..."
+
+Para 50 ≈ 59:
+  "The residue-level rules extracted from EpiCENSUS provide experimentally testable hypotheses about population-level antibody recognition. These rules a..."
+
+Para 51 ≈ 60:
+  "The public-epitope bridge demonstrates that EpiCENSUS can identify epitopes that are recognized across different antigenic contexts and populations. T..."

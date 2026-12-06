@@ -1,0 +1,226 @@
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogData.R")#
+#
+X="Ja.S._1X_PV2T_B";Y="Ja.S._1X_PV2T_C"#
+#X="Sblk_PV2T_5X_A";Y="Sblk_PV2T_5X_E"#
+#
+plot(data[,X],data[,Y],cex=0.1,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="")#
+par(new=T)#
+plot(data[which(input$annot==10376),X],data[which(input$annot==10376),Y],cex=0.5,col="green",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")#
+par(new=T)#
+plot(data[which(input$annot==64320),X],data[which(input$annot==64320),Y],cex=0.5,col="red",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")#
+par(new=T)#
+plot(data[which(input$annot==11089),X],data[which(input$annot==11089),Y],cex=0.5,col="gold",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")#
+par(new=T)#
+plot(data[which(input$annot==37124),X],data[which(input$annot==37124),Y],cex=0.5,col="cyan",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")#
+par(new=T)#
+plot(data[which(input$annot==11072),X],data[which(input$annot==11072),Y],cex=0.5,col="blue",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")#
+par(new=T)#
+plot(data[which(input$annot==11082),X],data[which(input$annot==11082),Y],cex=0.5,col="purple",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")#
+par(new=T)#
+plot(data[which(input$annot==11292),X],data[which(input$annot==11292),Y],cex=0.5,col="pink",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),xlab="control(plate1)",ylab="control(plate2)");abline(v=0.75,h=0.75,lty="dashed")#
+#
+cor.test(data[,X],data[,Y])#
+#
+#EN=which(input$annot %in% c(64320,11089,37124,11072,11082,11292)) #,11676
+#source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogData.R")#
+#
+X="Ja.S._1X_PV2T_B";Y="Ja.S._1X_PV2T_C"#
+#X="Sblk_PV2T_5X_A";Y="Sblk_PV2T_5X_E"#
+#
+plot(data[,X],data[,Y],cex=0.1,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="")#
+par(new=T)#
+plot(data[which(input$annot==10376),X],data[which(input$annot==10376),Y],cex=0.5,col="darkgreen",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")#
+par(new=T)#
+plot(data[which(input$annot==64320),X],data[which(input$annot==64320),Y],cex=0.5,col="red",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")#
+par(new=T)#
+plot(data[which(input$annot==11089),X],data[which(input$annot==11089),Y],cex=0.5,col="gold",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")#
+par(new=T)#
+plot(data[which(input$annot==37124),X],data[which(input$annot==37124),Y],cex=0.5,col="cyan",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")#
+par(new=T)#
+plot(data[which(input$annot==11072),X],data[which(input$annot==11072),Y],cex=0.5,col="blue",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")#
+par(new=T)#
+plot(data[which(input$annot==11082),X],data[which(input$annot==11082),Y],cex=0.5,col="purple",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")#
+par(new=T)#
+plot(data[which(input$annot==11292),X],data[which(input$annot==11292),Y],cex=0.5,col="pink",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),xlab="control(plate1)",ylab="control(plate2)");abline(v=0.75,h=0.75,lty="dashed")#
+#
+cor.test(data[,X],data[,Y])#
+#
+#EN=which(input$annot %in% c(64320,11089,37124,11072,11082,11292)) #,11676
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogData.R")#
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogGlobalData.R")#
+S=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotations/PV2species.csv",head=F)
+k=10000#
+#
+#select species#
+summed=apply(I1events+I2events+I3events+I4events,1,sum)#
+speciesAboveThreshold=names(which(summed>=20))#
+#
+Ptable=mat.or.vec(length(speciesAboveThreshold),2)#
+colnames(Ptable)=c("E>O","O>E")#
+row.names(Ptable)=speciesAboveThreshold#
+#
+for(speciesID in speciesAboveThreshold){#
+#
+out=mat.or.vec(k,1)#
+for (n in 1:k){#
+sampled=c(sample(1:65,sum(I1events[speciesID,])),sample(1:65,sum(I2events[speciesID,])),sample(1:65,sum(I3events[speciesID,])),sample(1:65,sum(I4events[speciesID,])))#
+out[n]=length(which(count(sampled)[,2]>1))}#
+#
+observedRepeats=length(which(I1events[speciesID,]+I2events[speciesID,]+I3events[speciesID,]+I4events[speciesID,]>1))#
+#
+Ptable[speciesID,1]=length(which(out>=observedRepeats))/k#
+Ptable[speciesID,2]=length(which(out<=observedRepeats))/k}
+Ptable
+out
+observedRepeats
+mean(out)
+observedRepeats-mean(out)
+observedRepeats-mean(out)
+k=10000#
+#
+#select species#
+summed=apply(I1events+I2events+I3events+I4events,1,sum)#
+speciesAboveThreshold=names(which(summed>=20))#
+#
+Ptable=mat.or.vec(length(speciesAboveThreshold),3)#
+colnames(Ptable)=c("p(E>O)","p(O>E)","O-E")#
+row.names(Ptable)=speciesAboveThreshold#
+#
+for(speciesID in speciesAboveThreshold){#
+#
+out=mat.or.vec(k,1)#
+for (n in 1:k){#
+sampled=c(sample(1:65,sum(I1events[speciesID,])),sample(1:65,sum(I2events[speciesID,])),sample(1:65,sum(I3events[speciesID,])),sample(1:65,sum(I4events[speciesID,])))#
+out[n]=length(which(count(sampled)[,2]>1))}#
+#
+observedRepeats=length(which(I1events[speciesID,]+I2events[speciesID,]+I3events[speciesID,]+I4events[speciesID,]>1))#
+#
+Ptable[speciesID,1]=length(which(out>=observedRepeats))/k#
+Ptable[speciesID,2]=length(which(out<=observedRepeats))/k#
+Ptable[speciesID,3]=observedRepeats-mean(out)}
+Ptable
+plot(Ptable[,3],-log(Ptable[,2],10)
+plot(Ptable[,3],-log(Ptable[,2],10))
+out
+observedRepeats
+speciesID
+speciesAboveThreshold
+speciesID= 11983
+out=mat.or.vec(k,1)#
+for (n in 1:k){#
+sampled=c(sample(1:65,sum(I1events[speciesID,])),sample(1:65,sum(I2events[speciesID,])),sample(1:65,sum(I3events[speciesID,])),sample(1:65,sum(I4events[speciesID,])))#
+out[n]=length(which(count(sampled)[,2]>1))}
+speciesID
+speciesID="11983"
+out=mat.or.vec(k,1)#
+for (n in 1:k){#
+sampled=c(sample(1:65,sum(I1events[speciesID,])),sample(1:65,sum(I2events[speciesID,])),sample(1:65,sum(I3events[speciesID,])),sample(1:65,sum(I4events[speciesID,])))#
+out[n]=length(which(count(sampled)[,2]>1))}
+out
+mean(out)
+observedRepeats=length(which(I1events[speciesID,]+I2events[speciesID,]+I3events[speciesID,]+I4events[speciesID,]>1))
+observedRepeats
+length(which(out>=observedRepeats))
+length(which(out<=observedRepeats))
+plot(Ptable[,3],-log(Ptable[,2],10))
+plot(Ptable[,3],-log(Ptable[,2],10),xlab="repeat VAEs (observed-expected)")
+plot(Ptable[,3],-log(Ptable[,2],10),xlab="repeat VAEs (observed-expected)",ylab="-log10(P-value)")
+10^-0.5
+10^-1.3
+10^-1
+Ptable
+apply(Ptable[,1:2],1,min)
+plot(Ptable[,3],-log(apply(Ptable[,1:2],1,min),10),xlab="repeat VAEs (observed-expected)",ylab="-log10(P-value)")
+plot(Ptable[,3],-log(apply(Ptable[,1:2],1,min),10),xlab="repeat VAEs (observed-expected)",ylab="-log10(P-value)");abline(v=0)
+plot(Ptable[,3],-log(apply(Ptable[,1:2],1,min),10),xlab="repeat VAEs (observed-expected)",ylab="-log10(P-value)");abline(v=0,lty="dashed")
+plot(Ptable[,3],-log(apply(Ptable[,1:2],1,min),10),xlab="repeat VAEs (observed-expected)",ylab="-log10(P-value)");abline(v=0,lty="dashed");abline(h=1.3,lty="dashed")
+plot(Ptable[,3],-log(apply(Ptable[,1:2],1,min),10),xlab="repeat VAEs (observed-expected)",ylab="-log10(P-value)",pch=16);abline(v=0,lty="dashed");abline(h=1.3,lty="dashed")
+plot(Ptable[,3],-log(apply(Ptable[,1:2],1,min),10),xlab="repeat VAEs (observed-expected)",ylab="-log10(P-value)",pch=16,cex=1.5);abline(v=0,lty="dashed");abline(h=1.3,lty="dashed")
+plot(Ptable[,3],-log(apply(Ptable[,1:2],1,min),10),xlab="# repeat VAEs (observed-expected)",ylab="-log10(P-value)",pch=16,cex=1.5);abline(v=0,lty="dashed");abline(h=1.3,lty="dashed")
+Ptable
+Ptable[order(Ptable[4],)]
+Ptable[order(Ptable[4]),]
+Ptable[order(Ptable[,4]),]
+Ptable[order(Ptable[,3]),]
+S
+k=50000#
+#
+#select species#
+summed=apply(I1events+I2events+I3events+I4events,1,sum)#
+speciesAboveThreshold=names(which(summed>=20))#
+#
+Ptable=mat.or.vec(length(speciesAboveThreshold),3)#
+colnames(Ptable)=c("p(E>O)","p(O>E)","O-E")#
+row.names(Ptable)=speciesAboveThreshold#
+#
+for(speciesID in speciesAboveThreshold){#
+#
+out=mat.or.vec(k,1)#
+for (n in 1:k){#
+sampled=c(sample(1:65,sum(I1events[speciesID,])),sample(1:65,sum(I2events[speciesID,])),sample(1:65,sum(I3events[speciesID,])),sample(1:65,sum(I4events[speciesID,])))#
+out[n]=length(which(count(sampled)[,2]>1))}#
+#
+observedRepeats=length(which(I1events[speciesID,]+I2events[speciesID,]+I3events[speciesID,]+I4events[speciesID,]>1))#
+#
+Ptable[speciesID,1]=length(which(out>=observedRepeats))/k#
+Ptable[speciesID,2]=length(which(out<=observedRepeats))/k#
+Ptable[speciesID,3]=observedRepeats-mean(out)}#
+##volcano plot#
+#
+plot(Ptable[,3],-log(apply(Ptable[,1:2],1,min),10),xlab="# repeat VAEs (observed-expected)",ylab="-log10(P-value)",pch=16,cex=1.5);abline(v=0,lty="dashed");abline(h=1.3,lty="dashed")
+out
+mean(out)
+observedRepeats
+k=1000#
+#
+#select species#
+summed=apply(I1events+I2events+I3events+I4events,1,sum)#
+speciesAboveThreshold=names(which(summed>=1))#
+#
+Ptable=mat.or.vec(length(speciesAboveThreshold),3)#
+colnames(Ptable)=c("p(E>O)","p(O>E)","O-E")#
+row.names(Ptable)=speciesAboveThreshold#
+#
+for(speciesID in speciesAboveThreshold){#
+#
+out=mat.or.vec(k,1)#
+for (n in 1:k){#
+sampled=c(sample(1:65,sum(I1events[speciesID,])),sample(1:65,sum(I2events[speciesID,])),sample(1:65,sum(I3events[speciesID,])),sample(1:65,sum(I4events[speciesID,])))#
+out[n]=length(which(count(sampled)[,2]>1))}#
+#
+observedRepeats=length(which(I1events[speciesID,]+I2events[speciesID,]+I3events[speciesID,]+I4events[speciesID,]>1))#
+#
+Ptable[speciesID,1]=length(which(out>=observedRepeats))/k#
+Ptable[speciesID,2]=length(which(out<=observedRepeats))/k#
+Ptable[speciesID,3]=observedRepeats-mean(out)}#
+##volcano plot#
+#
+plot(Ptable[,3],-log(apply(Ptable[,1:2],1,min),10),xlab="# repeat VAEs (observed-expected)",ylab="-log10(P-value)",pch=16,cex=1.5);abline(v=0,lty="dashed");abline(h=1.3,lty="dashed")
+k=10000#
+#
+#select species#
+summed=apply(I1events+I2events+I3events+I4events,1,sum)#
+speciesAboveThreshold=names(which(summed>=20))#
+#
+Ptable=mat.or.vec(length(speciesAboveThreshold),3)#
+colnames(Ptable)=c("p(E>O)","p(O>E)","O-E")#
+row.names(Ptable)=speciesAboveThreshold#
+#
+for(speciesID in speciesAboveThreshold){#
+#
+out=mat.or.vec(k,1)#
+for (n in 1:k){#
+sampled=c(sample(1:65,sum(I1events[speciesID,])),sample(1:65,sum(I2events[speciesID,])),sample(1:65,sum(I3events[speciesID,])),sample(1:65,sum(I4events[speciesID,])))#
+out[n]=length(which(count(sampled)[,2]>1))}#
+#
+observedRepeats=length(which(I1events[speciesID,]+I2events[speciesID,]+I3events[speciesID,]+I4events[speciesID,]>1))#
+#
+Ptable[speciesID,1]=length(which(out>=observedRepeats))/k#
+Ptable[speciesID,2]=length(which(out<=observedRepeats))/k#
+Ptable[speciesID,3]=observedRepeats-mean(out)}#
+##volcano plot#
+#
+plot(Ptable[,3],-log(apply(Ptable[,1:2],1,min),10),xlab="# repeat VAEs (observed-expected)",ylab="-log10(P-value)",pch=16,cex=1.5);abline(v=0,lty="dashed");abline(h=1.3,lty="dashed")
+Ptable
+plot(Ptable[,3],-log(apply(Ptable[,1:2],1,min),10),xlab="# repeat VAEs (observed-expected)",ylab="-log10(P-value)",pch=16,cex=1.5);abline(v=0,lty="dashed")

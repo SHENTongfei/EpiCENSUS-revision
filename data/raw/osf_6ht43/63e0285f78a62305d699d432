@@ -1,0 +1,23 @@
+source(file.path(WD,"functions", "normPV.R"))
+source(file.path(WD,"functions", "annotatePV.R"))
+normPV(file.path(WD,"data", "TBprog", "counts_annotated_TBprog.csv"))
+annotatePV()
+
+toexclude=c("X070208_D540.Pro_PV2T","X041058_D180.Pro_PV2T","X041073_D180.Pro_PV2T","X041119_D180.Pro_PV2T")
+
+base=2;offset=3
+datain=read.table(file=file.path(WD,"data", "TBprog", "Zscores_TBprog.tsv"),head=T,sep="\t",row.names=1)
+data1=base^offset+datain[order(row.names(datain)),]
+data1[data1<1]=1
+data2=data1[,-match(toexclude,colnames(data1))]
+data=log(data2,base)-offset
+
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]
+S=read.csv(file=file.path(WD,"data", "PV2species.csv"),head=F)
+CD=read.csv(file=file.path(WD,"data", "TBprog", "collectionDates.csv"),head=T)
+
+spacerTestIndeces=intersect(which(input$Category=="VariableSpacer"),which(input$annotation=="694009"))
+SARS2Nreplicated=grep("QLPQGTTLPK",input[,"peptide"])
+
+data=data[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]
+input=input[-Reduce(union,list(SARS2Nreplicated,spacerTestIndeces)),]

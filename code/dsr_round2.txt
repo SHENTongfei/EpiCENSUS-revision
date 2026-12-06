@@ -1,0 +1,51 @@
+=== DSR AUDIT ROUND 2: Experiment Credibility ===
+
+--- Cross-Validation Protocol ---
+  CV protocol mentions: 18
+  ✓ Multiple references to grouped CV
+
+--- Randomization/Seeds ---
+  Mentions: 6
+  ✓ Multi-seed ensembles used
+
+--- External Validation ---
+  VRC2: 27 mention(s)
+  MyImm: 14 mention(s)
+  external cohort: 5 mention(s)
+  independent: 6 mention(s)
+  ✓ External validation well-documented
+
+--- Baseline Fairness ---
+  ✓ identical protocol: 2 assertion(s)
+  ✓ same benchmark: 0 assertion(s)
+  ✓ no data leakage: 2 assertion(s)
+
+--- Statistical Rigor ---
+  bootstrap: 2 mention(s) ✓
+  confidence interval: 2 mention(s) ✓
+  p-value: 0 mention(s) ⚠
+  Spearman ρ: 0 mention(s) ⚠
+  MCC: 7 mention(s) ✓
+  AUROC: 0 mention(s) ⚠
+
+--- Sample Sizes ---
+  internal (PEDS): 0 mention(s) ⚠
+  VRC2: 0 mention(s) ⚠
+  MyImm: 0 mention(s) ⚠
+  segments: 6 mention(s) ✓
+  samples: 3 mention(s) ✓
+
+--- Ablation Studies ---
+  Ablation mentions: 7
+  ✓ Comprehensive ablation study
+
+--- Reproducibility ---
+  Reproducibility keywords: 42
+  ✓ Code/data availability mentioned
+
+--- P-hacking Risk ---
+  P-values reported: 0
+
+--- Cherry-picking Risk ---
+  Negative results mentioned: 0
+  ⚠ No negative results reported (potential cherry-picking)

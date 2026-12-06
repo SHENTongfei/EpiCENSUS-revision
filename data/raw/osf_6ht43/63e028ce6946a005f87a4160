@@ -1,0 +1,10 @@
+getLE=function(speciesID,timepoints,threshold=2.5){
+source(paste0(WD,"/functions/runPSEA.R"))
+source(paste0(WD,"/functions/MaxDeltabySpline.R"))
+source(paste0(WD,"/functions/splinenorm.R"))
+library(stringr)
+
+maxDelta=MaxDeltabySpline(timepoints[1],timepoints[2])
+outtable=runPSEA(maxDelta[[1]],maxDelta[[2]],threshold)
+LE=match(unlist(str_split(outtable[speciesID,"core_enrichment"],"/")),input[,1])
+return(LE)}

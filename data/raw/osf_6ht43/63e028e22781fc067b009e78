@@ -1,0 +1,55 @@
+##########################GLOBAL ANALYSIS##########################
+library(plyr)
+
+###############load tables and make ESbyPtable###########
+S=read.csv(file=file.path(WD,"data", "PV2species.csv"),head=F)
+EStable=read.csv(file=file.path(WD,"data", "TBprog", "PSEAtables", "EStable.csv"),head=T,row.names=1)
+Ptable=read.csv(file=file.path(WD,"data", "TBprog", "PSEAtables", "Ptable.csv"),head=T,row.names=1)
+CEtable=read.csv(file=file.path(WD,"data", "TBprog", "PSEAtables", "CEtable.csv"),head=T,row.names=1)
+maxDtable=read.csv(file=file.path(WD,"data", "TBprog", "PSEAtables", "maxDtable.csv"),head=T,row.names=1)
+minDtable=read.csv(file=file.path(WD,"data", "TBprog", "PSEAtables", "minDtable.csv"),head=T,row.names=1)
+maxMaxtable=read.csv(file=file.path(WD,"data", "TBprog", "PSEAtables", "maxMaxtable.csv"),head=T,row.names=1)
+
+
+# apply P threshold and make ESbyPtable for 65 donors with full time-series
+log10Pthresh=-log(Pthreshold,10)
+fulltimesets=grep(paste(plyr::count(substring(colnames(Ptable),2,7))[which(plyr::count(substring(colnames(Ptable),2,7))[,2]==3),1],collapse="|"),colnames(Ptable))
+
+EStable=EStable[,fulltimesets]
+Ptable=Ptable[,fulltimesets]
+CEtable=CEtable[,fulltimesets]
+maxDtable=maxDtable[,fulltimesets]
+minDtable=minDtable[,fulltimesets]
+maxMaxtable=maxMaxtable[,fulltimesets]
+
+selected=union(Reduce(intersect,list(which(EStable>0),which(maxDtable>Dthreshold),which(maxMaxtable>Mthreshold),which(Ptable>log10Pthresh))),Reduce(intersect,list(which(EStable<0),which(-minDtable>Dthreshold),which(maxMaxtable>Mthreshold),which(Ptable>log10Pthresh))))
+
+
+L=unlist(EStable);L[setdiff(1:length(L),selected)]=0
+ESbyPtable=matrix(L,nrow=nrow(EStable));colnames(ESbyPtable)=colnames(EStable);row.names(ESbyPtable)=row.names(EStable)
+L=unlist(CEtable);L[setdiff(1:length(L),selected)]=0
+CEbyPtable=matrix(L,nrow=nrow(CEtable));colnames(CEbyPtable)=colnames(CEtable);row.names(CEbyPtable)=row.names(CEtable)
+
+
+	###############event calling / quantification###########
+I1cols=which(substring(colnames(ESbyPtable),9,12)=="D000");I1events=ifelse(ESbyPtable[,I1cols]<0,1,0)
+I2cols=which(substring(colnames(ESbyPtable),9,12)=="D000");I2events=ifelse(ESbyPtable[,I2cols]>0,1,0)
+I3cols=which(substring(colnames(ESbyPtable),9,12)=="D180");I3events=ifelse(ESbyPtable[,I3cols]>0,1,0)
+I4cols=which(substring(colnames(ESbyPtable),9,12)=="D360");I4events=ifelse(ESbyPtable[,I4cols]>0,1,0)
+
+eventsPerVirus=sort(apply(I1events,1,sum)+apply(I2events,1,sum)+apply(I3events,1,sum)+apply(I4events,1,sum),decreasing=T)
+names(eventsPerVirus)=S[match(names(eventsPerVirus),S[,2]),1]
+
+
+eventSums=apply(I1events,2,sum)+apply(I2events,2,sum)+apply(I3events,2,sum)+apply(I4events,2,sum)
+eventsPerSubject=sort(eventSums,decreasing=T)
+
+totalEventCount=sum(eventsPerVirus)
+
+#CEpeptides in Events
+I1CEpeptideCounts=unlist(lapply(unlist(CEbyPtable[,I1cols])[which(I1events==1)], function(X) lengths(regmatches(X,gregexpr("PV2T",X)))))
+I2CEpeptideCounts=unlist(lapply(unlist(CEbyPtable[,I2cols])[which(I2events==1)], function(X) lengths(regmatches(X,gregexpr("PV2T",X)))))
+I3CEpeptideCounts=unlist(lapply(unlist(CEbyPtable[,I3cols])[which(I3events==1)], function(X) lengths(regmatches(X,gregexpr("PV2T",X)))))
+I4CEpeptideCounts=unlist(lapply(unlist(CEbyPtable[,I4cols])[which(I4events==1)], function(X) lengths(regmatches(X,gregexpr("PV2T",X)))))
+allCEpeptideCounts=sort(c(I1CEpeptideCounts, I2CEpeptideCounts, I3CEpeptideCounts, I4CEpeptideCounts),decreasing=T)
+

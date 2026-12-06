@@ -1,0 +1,10 @@
+{
+  "python": "C:/Users/TS/.conda/envs/EpiPrev/python.exe",
+  "output_root": "C:/EpiPrev/data/myimm_embeddings",
+  "towers": {
+    "esm2_3B":  {"kind":"esm","dim":2560,"heads":20,"weight":"C:/PLM/models/esm2_3B","dtype":"float16"}
+  },
+  "datasets": {
+    "myimm": {"type":"fasta","path":"C:/EpiPrev/data/myimm_sub15k.fasta","expected_rows":15000}
+  }
+}

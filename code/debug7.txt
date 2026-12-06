@@ -1,0 +1,14 @@
+Discussion: latex=41 narrative=4 total=45
+Found neural tangent at pos 2462
+Context: riant under mild fine-tuning---is consistent with neural tangent kernel theory (Jacot et al., 2020) and recent work on lottery ticket hypotheses in transformer architectures (Evans et al., 2023). The predictive framework builds on a long tradition co
+Jacot found at 2492: neural tangent kernel theory (Jacot et al., 2020) and recent work on lottery ticket hypoth
+Evans found at 2587: in transformer architectures (Evans et al., 2023). The predictive framework builds on a lo
+Churchill found at 7671: ptide screening applications (Churchill, 2016; Karpievitch et al., 2019). The concept of a
+Karpievitch found at 7688: pplications (Churchill, 2016; Karpievitch et al., 2019). The concept of antigenic drift an
+Fisher found at 7801: ed in influenza epidemiology (Fisher and Wood, 2017; Nelson and Winter, 2020), provides a 
+Nelson found at 7824: ology (Fisher and Wood, 2017; Nelson and Winter, 2020), provides a conceptual framework fo
+Discussion narrative cites: 4
+  (Jacot et al., 2020)
+  (Evans et al., 2023)
+  (Vaswani et al., 2017)
+  (Ragotte et al., 2021)

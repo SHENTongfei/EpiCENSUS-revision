@@ -1,0 +1,32 @@
+WD=file.path(getwd(), "dataAndCode/")
+source(file.path(WD,"functions", "loadTBprogData.R"))
+
+
+# uncomment the line below for SuppFigure 2b
+X="Ja.S._1X_PV2T_B";Y="Ja.S._1X_PV2T_C"
+# uncomment the line below for SuppFigure 2a
+# X="Sblk_PV2T_5X_A";Y="Sblk_PV2T_5X_E"
+
+# change name of "SuppFig2.pdf" below to avoid saving over the same plot for 2a/b
+pdf(file.path(WD,"outputs", "SuppFig2b.pdf"),10,7)
+
+
+plot(data[,X],data[,Y],cex=0.1,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="")
+par(new=T)
+plot(data[which(input$annot==10376),X],data[which(input$annot==10376),Y],cex=0.5,col="green",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")
+par(new=T)
+plot(data[which(input$annot==64320),X],data[which(input$annot==64320),Y],cex=0.5,col="red",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")
+par(new=T)
+plot(data[which(input$annot==11089),X],data[which(input$annot==11089),Y],cex=0.5,col="gold",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")
+par(new=T)
+plot(data[which(input$annot==37124),X],data[which(input$annot==37124),Y],cex=0.5,col="cyan",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")
+par(new=T)
+plot(data[which(input$annot==11072),X],data[which(input$annot==11072),Y],cex=0.5,col="blue",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")
+par(new=T)
+plot(data[which(input$annot==11082),X],data[which(input$annot==11082),Y],cex=0.5,col="purple",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),axes=F,xlab="",ylab="");abline(v=0.75,h=0.75,lty="dashed")
+par(new=T)
+plot(data[which(input$annot==11292),X],data[which(input$annot==11292),Y],cex=0.5,col="pink",pch=16,xlim=c(-1,6.5),ylim=c(-1,6.5),xlab="control(plate1)",ylab="control(plate2)");abline(v=0.75,h=0.75,lty="dashed")
+
+dev.off()
+
+cor.test(data[,X],data[,Y])

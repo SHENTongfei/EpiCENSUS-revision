@@ -1,0 +1,12 @@
+Introduction: citep=26, unique_keys=83, ref=0, eq=0
+Results: citep=12, unique_keys=39, ref=52, eq=0
+Discussion: citep=91, unique_keys=107, ref=1, eq=0
+Methods: citep=15, unique_keys=15, ref=1, eq=12
+Conclusion: citep=7, unique_keys=39, ref=0, eq=0
+
+TOTALS:
+  Total citep: 151
+  Unique keys: 133
+  Total ref: 54
+  Equations: 12
+  Invalid: 0

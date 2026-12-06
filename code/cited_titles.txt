@@ -1,0 +1,141 @@
+cited keys: 140
+Abdar202190 | A review of uncertainty quantification in deep learning: Techniques, app | Information Fusion
+Abraham201489 | Machine learning for neuroimaging with scikit-learn | Frontiers in Neuroinformatics
+Abramson202418 | Accurate structure prediction of biomolecular interactions with AlphaFol | Nature
+Africa2021126 | Escape of SARS-CoV-2 501Y.V2 from neutralization by convalescent plasma | Nature
+Aghanim202072 | Planck 2018 results | Astronomy and Astrophysics
+Aibar201720 | SCENIC: single-cell regulatory network inference and clustering | Nature Methods
+Alexandrov202040 | The repertoire of mutational signatures in human cancer | Nature
+Alzubaidi202198 | Review of deep learning: concepts, CNN architectures, challenges, applic | Journal Of Big Data
+Ash2020warm | On Warm-Starting Neural Network Training | Advances in Neural Information
+Barnes202027 | Structures of Human Antibodies Bound to SARS-CoV-2 Spike Reveal Common E | Cell
+Bateman2024102 | UniProt: the Universal Protein Knowledgebase in 2025 | Nucleic Acids Research
+Bedford201436 | Integrating influenza antigenic dynamics with molecular evolution | eLife
+Belgiu201679 | Random forest in remote sensing: A review of applications and future dir | ISPRS Journal of Photogrammetr
+Biau201682 | A random forest guided tour | Test
+Brandes2022106 | ProteinBERT: a universal deep-learning model of protein sequence and fun | Bioinformatics
+Brandes2023112 | Genome-wide prediction of disease variant effects with a deep protein la | Nature Genetics
+Breiman200168 | Random Forests | Machine Learning
+Briney201951 | Commonality despite exceptional diversity in the baseline human antibody | Nature
+BushmanFrederic2021136 | The human virome: assembly, composition and host interactions | Nature Reviews Microbiology
+Cao202208 | BA.2.12.1, BA.4 and BA.5 escape antibodies elicited by Omicron infection | Nature
+Cao2022143 | The gut virome: A new microbiome component in health and disease | EBioMedicine
+Chen200733 | Prediction of linear B-cell epitopes using amino acid pair antigenicity  | Amino Acids
+Chen201853 | Host Immune Response to Influenza A Virus Infection | Frontiers in Immunology
+CliffordJoakim202219 | BepiPred-3.0: Improved B-cell epitope prediction using protein language  | Nature Machine Intelligence
+Consiglio2020124 | The Immunology of Multisystem Inflammatory Syndrome in Children with COV | Cell
+Correia201432 | Proof of principle for epitope-focused vaccine design | Nature
+Crotty2015tfh | A brief history of T cell help to B cells | Nature Reviews Immunology
+DallaTorre2024110 | Nucleotide Transformer: building and evaluating robust foundation models | Nature Methods
+Dhanda201935 | IEDB-AR: immune epitope databaseanalysis resource in 2019 | Nucleic Acids Research
+Dimitrov201329 | AllergenFP: allergenicity prediction by descriptor fingerprints | Bioinformatics
+Dou201810 | Influenza A Virus Cell Entry, Replication, Virion Assembly and Movement | Frontiers in Immunology
+DoudMichael201604 | Accurate Measurement of the Effects of All Amino-Acid Mutations on Influ | Viruses
+Edwards2019144 | Global phylogeography and ancient evolution of the widespread human gut  | Nature Microbiology
+Elnaggar2021101 | ProtTrans: Toward Understanding the Language of Life Through Self-Superv | IEEE Transactions on Pattern A
+ElnaggarAhmed202395 | Ankh: Optimized protein language model unlocks general-purpose modelling | bioRxiv (preprint)
+Erbelding201852 | A Universal Influenza Vaccine: The Strategic Plan for the National Insti | The Journal of Infectious Dise
+Faria2021121 | Genomics and epidemiology of the P.1 SARS-CoV-2 lineage in Manaus, Brazi | Science
+Ferruz2022108 | ProtGPT2 is a deep unsupervised language model for protein design | Nature Communications
+Fleri201734 | The Immune Epitope Database and Analysis Resource in Epitope Discovery a | Frontiers in Immunology
+Fontanet2021127 | SARS-CoV-2 variants and ending the COVID-19 pandemic | The Lancet
+Forte2020135 | Cytomegalovirus Latency and Reactivation: An Intricate Interplay With th | Frontiers in Cellular and Infe
+Fowler201407 | Deep mutational scanning: a new style of protein science | Nature Methods
+FreundYoav199774 | A Decision-Theoretic Generalization of On-Line Learning and an Applicati | Journal of Computer and System
+Gaebler202146 | Evolution of antibody immunity to SARS-CoV-2 | Nature
+Gawlikowski202366 | A survey of uncertainty in deep neural networks | Artificial Intelligence Review
+Goel2021123 | mRNA vaccines induce durable immune memory to SARS-CoV-2 and variants of | Science
+Greaney202111 | Mapping mutations to the SARS-CoV-2 RBD that escape binding by different | Nature Communications
+Gregory2020139 | The Gut Virome Database Reveals Age-Dependent Patterns of Virome Diversi | Cell Host \& Microbe
+Guo2017calib | On Calibration of Modern Neural Networks | Advances in Neural Information
+Guo2020120 | Profiling Early Humoral Response to Diagnose Novel Coronavirus Disease ( | Clinical Infectious Diseases
+Hadfield2018nextstrain | Nextstrain: real-time tracking of pathogen evolution | Bioinformatics
+Hassija202362 | Interpreting Black-Box Models: A Review on Explainable Artificial Intell | Cognitive Computation
+HayesThomas202594 | Simulating 500 million years of evolution with a language model | Science
+HeKaiming201503 | Delving Deep into Rectifiers: Surpassing Human-Level Performance on Imag | 2015 IEEE International Confer
+HeKaiming201602 | Deep Residual Learning for Image Recognition | 2016 IEEE Conference on Comput
+Hie2023111 | Efficient evolution of human antibodies from general protein language mo | Nature Biotechnology
+Hopp1981antigenic | Prediction of protein antigenic determinants from amino acid sequences | Proceedings of the National Ac
+J2015114 | Comprehensive serological profiling of human populations using a synthet | Science
+JainSarthak201958 | Attention is not Explanation | Proceedings of the 2019 Confer
+James201377 | An Introduction to Statistical Learning | Springer Texts in Statistics
+Jespersen201722 | BepiPred-2.0: improving sequence-based B-cell epitope prediction using c | Nucleic Acids Research
+Ji2021100 | A Survey on Knowledge Graphs: Representation, Acquisition, and Applicati | IEEE Transactions on Neural Ne
+JumperJohn202192 | Highly accurate protein structure prediction with AlphaFold | Nature
+Kairouz202080 | Advances and Open Problems in Federated Learning | Foundations and Trends in Mach
+Kapoor2023leakage | Leakage and the reproducibility crisis in machine-learning-based science | Patterns
+Kringelum201230 | Reliable B Cell Epitope Predictions: Impacts of Method Development and I | PLoS Computational Biology
+Lan202039 | Structure of the SARS-CoV-2 spike receptor-binding domain bound to the A | Nature
+Larman2011130 | Autoantigen discovery with a synthetic human peptidome | Nature Biotechnology
+Larsen200625 | Improved method for predicting linear B-cell epitopes. | Immunome Research
+Lee201817 | Deep mutational scanning of hemagglutinin helps predict evolutionary fat | Proceedings of the National Ac
+Li2021129 | The emergence, genomic diversity and global spread of SARS-CoV-2 | Nature
+LinZeming202396 | Evolutionary-scale prediction of atomic-level protein structure with a l | Science
+Liu201960 | Deep Learning for Generic Object Detection: A Survey | International Journal of Compu
+Long2020116 | Antibody responses to SARS-CoV-2 in patients with COVID-19 | Nature Medicine
+Long2020117 | Clinical and immunological assessment of asymptomatic SARS-CoV-2 infecti | Nature Medicine
+Lu202043 | Development of therapeutic antibodies for the treatment of diseases | Journal of Biomedical Science
+Lundberg201757 | A Unified Approach to Interpreting Model Predictions | Neural Information Processing 
+Madani2023105 | Large language models generate functional protein sequences across diver | Nature Biotechnology
+Marsico2017134 | Congenital Cytomegalovirus infection: advances and challenges in diagnos | The Italian Journal of Pediatr
+Matijai2020133 | Gut Microbiota beyond BacteriaMycobiome, Virome, Archaeome, and Eukaryot | International Journal of Molec
+Melamed201315 | Deep mutational scanning of an RRM domain of the Saccharomyces cerevisia | RNA
+Mostafa201814 | Zoonotic Potential of Influenza A Viruses: A Comprehensive Overview | Viruses
+Nayfach2021140 | Metagenomic compendium of 189,680 DNA viruses from the human gut microbi | Nature Microbiology
+Neher2015nextflu | nextflu: real-time tracking of seasonal influenza virus evolution in hum | Bioinformatics
+Nijkamp2023113 | ProGen2: Exploring the boundaries of protein language models | Cell Systems
+ODonnell2018mhcflurry | MHCflurry: Open-Source Class I MHC Binding Affinity Prediction | Cell Systems
+ODonnell2020mhcflurry2 | MHCflurry 2.0: Improved Pan-Allele Prediction of MHC Class I-Presented P | Cell Systems
+Pardi201854 | Nucleoside-modified mRNA immunization elicits influenza virus hemaggluti | Nature Communications
+Pardias201806 | Common schizophrenia alleles are enriched in mutation-intolerant genes a | Nature Genetics
+Parker1986hydrophilicity | New hydrophilicity scale derived from high-performance liquid chromatogr | Biochemistry
+Parsa201967 | Toward safer highways, application of XGBoost and SHAP for real-time acc | Accident Analysis \& Preventio
+Peacock202412 | The global H5N1 influenza panzootic in mammals | Nature
+Pedregosa201270 | Scikit-learn: Machine Learning in Python | ORBi (University of Liege)
+Petrova2018evolution | The evolution of seasonal influenza viruses | Nature Reviews Microbiology
+Pinto202044 | Cross-neutralization of SARS-CoV-2 by a human monoclonal SARS-CoV antibo | Nature
+Planas2021125 | Sensitivity of infectious SARS-CoV-2 B.1.1.7 and B.1.351 variants to neu | Nature Medicine
+Planas202142 | Reduced sensitivity of SARS-CoV-2 variant Delta to antibody neutralizati | Nature
+Poh202037 | Two linear epitopes on the SARS-CoV-2 spike protein that elicit neutrali | Nature Communications
+Pollard2021vaccinology | A guide to vaccinology: from basic principles to new developments | Nature Reviews Immunology
+Ponomarenko200824 | ElliPro: a new structure-based tool for the prediction of antibody epito | BMC Bioinformatics
+Rives2021esm | Biological structure and function emerge from scaling unsupervised learn | Proceedings of the National Ac
+Robbiani202045 | Convergent antibody responses to SARS-CoV-2 in convalescent individuals | Nature
+Romero201516 | Dissecting enzyme function with microfluidic-based deep mutational scann | Proceedings of the National Ac
+Rubin201713 | A statistical framework for analyzing deep mutational scanning data | Genome biology
+Saha200623 | Prediction of continuous Bcell epitopes in an antigen using recurrent ne | Proteins Structure Function an
+Samek202165 | Explaining Deep Neural Networks and Beyond: A Review of Methods and Appl | Proceedings of the IEEE
+SanchezTrincado201731 | Fundamentals and Methods for T- and B-Cell Epitope Prediction | Journal of Immunology Research
+Schtt201764 | Quantum-chemical insights from deep tensor neural networks | Nature Communications
+Senior202059 | Improved protein structure prediction using potentials from deep learnin | Nature
+Seow2020122 | Longitudinal observation and decline of neutralizing antibody responses  | Nature Microbiology
+Shereen202041 | COVID-19 infection: Emergence, transmission, and characteristics of huma | Journal of Advanced Research
+Simonyan201475 | Very Deep Convolutional Networks for Large-Scale Image Recognition | International Conference on Le
+Singh200128 | ProPred: prediction of HLA-DR binding sites | Bioinformatics
+Smatti2018132 | EpsteinBarr Virus Epidemiology, Serology, and Genetic Variability of LMP | Frontiers in Oncology
+Smith2004antigenic | Mapping the Antigenic and Genetic Evolution of Influenza Virus | Science
+Srivastava2014dropout | Dropout: A Simple Way to Prevent Neural Networks from Overfitting | Journal of Machine Learning Re
+Starr201609 | Epistasis in protein evolution | Protein Science
+Starr202005 | Deep Mutational Scanning of SARS-CoV-2 Receptor Binding Domain Reveals C | Cell
+Sterlin202049 | IgA dominates the early neutralizing antibody response to SARS-CoV-2 | Science Translational Medicine
+Sundararajan201756 | Axiomatic Attribution for Deep Networks | International Conference on Ma
+Szklarczyk202297 | The STRING database in 2023: proteinprotein association networks and fun | Nucleic Acids Research
+Teufel202299 | SignalP 6.0 predicts all five types of signal peptides using protein lan | Nature Biotechnology
+Theodoris2023104 | Transfer learning enables predictions in network biology | Nature
+ThompsonJulie202293 | Faculty Opinions recommendation of Biological structure and function eme | Faculty Opinions  Post-Publica
+Thumuluri2022109 | DeepLoc 2.0: multi-label subcellular localization prediction using prote | Nucleic Acids Research
+Tisza2021142 | A catalog of tens of thousands of viruses from human metagenomes reveals | Proceedings of the National Ac
+To2020115 | Temporal profiles of viral load in posterior oropharyngeal saliva sample | The Lancet Infectious Diseases
+Tommaso2021141 | Intestinal Barrier in Human Health and Disease | International Journal of Envir
+Toubiana2020138 | Kawasaki-like multisystem inflammatory syndrome in children during the c | BMJ
+Townsend2021145 | The Human Gut Phageome: Origins and Roles in the Human Gut Microbiome | Frontiers in Cellular and Infe
+Vaccine2020correlates | Updates on immunologic correlates of vaccine-induced protection | Vaccine
+Vaswani201701 | Attention is All you Need | Neural Information Processing 
+Vatti201755 | Original antigenic sin: A comprehensive review | Journal of Autoimmunity
+Vita201821 | The Immune Epitope Database (IEDB): 2018 update | Nucleic Acids Research
+Walls202038 | Structure, Function, and Antigenicity of the SARS-CoV-2 Spike Glycoprote | Cell
+Wang202147 | mRNA vaccine-elicited antibodies to SARS-CoV-2 and circulating variants | Nature
+Whittaker2020137 | Clinical Characteristics of 58 Children With a Pediatric Inflammatory Mu | JAMA
+Wieczorek201726 | Major Histocompatibility Complex (MHC) Class I and MHC Class II Proteins | Frontiers in Immunology
+Woodruff202050 | Extrafollicular B cell responses correlate with neutralizing antibodies  | Nature Immunology
+ahin2020119 | COVID-19 vaccine BNT162b1 elicits human antibody and TH1 T cell response | Nature

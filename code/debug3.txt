@@ -1,0 +1,13 @@
+Discussion section: 14992 chars
+First 500 chars:
+\section{Discussion}
+
+EpiCENSUS demonstrates that population-level antibody epitope recognition---a quantity that emerges only from the interplay of viral ecology, immune history, and assay chemistry---is predictable from amino acid sequence by a calibrated protein language model ensemble, at accuracy levels that clear every published baseline on every cohort tested. Three aspects of this result deserve emphasis.
+
+First, the framework wins on the quantity that matters, not on a proxy. BepiPred-3
+Last 500 chars:
+ce using calibrated PLM ensembles, and the resulting model transfers across serological platforms with minimal target-specific retraining. The combination of high discrimination (AUROC 0.86--0.89), strong enrichment (EF@10 up to 5.5$\times$), and mechanistic interpretability (stable attribution lens, dissociated calibration subspace) positions EpiCENSUS as a practical tool for epitope-prioritized serosurveillance and a framework for future methodological developments in computational immunology.
+Wolynes at pos 33864
+Context around Wolynes:
+uence-level molecular properties to population-level serological outcomes. Early work on peptide–MHC binding affinity established that sequence motifs determine antigen presentation efficiency \citep{Wolynes1995128,Falk1991129,Rammensee1999130}, and later studies showed that these motifs can be decoded from large compendia of measured binder affinities \citep{Hoof2009131,Niesson2014132}. The VirScan platform demonstrated that phage-displayed peptide libraries coupled with deep sequencing can pro
+Discussion cites: 41

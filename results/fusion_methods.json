@@ -1,0 +1,18 @@
+[
+  {
+    "tag": "concat_baseline",
+    "AUROC": 0.5644554529343265
+  },
+  {
+    "tag": "gated_attention",
+    "AUROC": 0.6237387921192785
+  },
+  {
+    "tag": "prediction_stacking",
+    "AUROC": 0.5720043266437019
+  },
+  {
+    "tag": "bottleneck_fusion",
+    "AUROC": 0.654192849804307
+  }
+]

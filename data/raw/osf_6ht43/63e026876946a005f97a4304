@@ -1,0 +1,52 @@
+WD=file.path(getwd(), "dataAndCode/")
+pdf(file.path(WD,"outputs", "SuppFig8b.pdf"),6,3)
+par(mar=c(2,2,2,1.3))
+par(mfrow=c(1,2))
+
+###############sex###############
+
+testbinom=function(m,t){
+	p=19/(19+46)
+	if(t>0){
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}
+	if(t==0){return(1)}}
+
+data=read.csv(file=file.path(WD,"data", "TBprog", "VAEs_SpeciesXsex.csv"))
+data=data[which(data[,3]+data[,4]>0),]
+
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"male"],t=(data[X,"male"]+data[X,"female"]))))
+FCs=(data[,"male"]/(data[,"male"]+data[,"female"]))-(19/(19+46))
+
+selected=which(-log(Ps,10)>1.3)
+cols=rep("black",length(Ps));cols[selected]="red"
+plot(FCs,-log(Ps,10),ylim=c(0,2.2),cex=log(1+data[,3]+data[,4],10),xlab="fraction male (observed-expected)",ylab="-log10(P-value)",col=cols)
+abline(v=0,lty="dashed")
+abline(h=1.3,lty="dashed")
+text(FCs[selected]-0.05,0.1-log(Ps,10)[selected],data[selected,2],cex=0.25)
+
+
+###############progression###############
+par(mar=c(2,1.3,2,2))
+
+testbinom=function(m,t){
+	p=8/(8+57)
+	if(t>0){
+	if((m/t)<p){return(length(which(rbinom(1000000,t,p)<=m))/1000000)}
+	if((m/t)>=p){return(length(which(rbinom(1000000,t,p)>=m))/1000000)}}
+	if(t==0){return(1)}}
+
+data=read.csv(file=file.path(WD,"data", "TBprog", "VAEs_SpeciesXprog.csv"))
+data=data[which(data[,3]+data[,4]>0),]
+
+Ps=unlist(lapply(1:nrow(data), function(X) testbinom(m=data[X,"P"],t=(data[X,"P"]+data[X,"NP"]))))
+FCs=(data[,"P"]/(data[,"P"]+data[,"NP"]))-(8/(8+57))
+
+selected=which(-log(Ps,10)>1.3)
+cols=rep("black",length(Ps));cols[selected]="red"
+plot(FCs,-log(Ps,10),ylim=c(0,2.2),cex=log(1+data[,3]+data[,4],10),xlab="fraction progressor (observed-expected)",ylab="-log10(P-value)",col=cols,xlim=c(-0.3,0.9))
+abline(v=0,lty="dashed")
+abline(h=1.3,lty="dashed")
+text(FCs[selected]-0.05,0.1-log(Ps,10)[selected],data[selected,2],cex=0.25)
+
+dev.off()

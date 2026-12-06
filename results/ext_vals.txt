@@ -1,0 +1,28 @@
+final_main VRC                       0.6701
+final_main MyImm                     0.8478
+final_externals VRC_ensemble              0.6894
+final_externals VRC_single_seed0          0.6893
+final_externals MyImm_ensemble            0.8604
+final_externals MyImm_single_seed0        0.8607
+baselines_full External-VRC OURS: BLM-6tower concat (20%->80%) [corr 0.8917
+baselines_full External-MyImm OURS: BLM-6tower concat (20%->80%) 0.8597
+baselines_full External-MyImm BepiPred-3.0 (zero-shot) 0.3440
+baselines_full External-VRC BepiPred-3.0 (zero-shot) [corrected] 0.6295
+baselines_full External-MyImm MHCFlurry-2.0 (zero-shot, 9mer max) 0.5792
+baselines_full External-VRC MHCFlurry-2.0 (zero-shot, 9mer max) [cor 0.4149
+baselines_full External-MyImm classical: Ridge 0.4203
+baselines_full External-MyImm classical: LogReg_L2 0.4170
+baselines_full External-MyImm classical: RandomForest 0.7230
+baselines_full External-MyImm classical: SVM_RBF 0.6168
+baselines_full External-MyImm classical: HistGradBoost 0.6501
+baselines_full External-MyImm classical: KNN_k15 0.5237
+baselines_full External-MyImm classical: MLP_sk_64_32 0.6560
+baselines_full External-MyImm classical: GaussianNB 0.4228
+baselines_full External-VRC classical: Ridge (corrected) 0.7475
+baselines_full External-VRC classical: LogReg_L2 (corrected) 0.7523
+baselines_full External-VRC classical: RandomForest (corrected) 0.8306
+baselines_full External-VRC classical: SVM_RBF (corrected) 0.7928
+baselines_full External-VRC classical: HistGradBoost (corrected) 0.7858
+baselines_full External-VRC classical: KNN_k15 (corrected) 0.7521
+baselines_full External-VRC classical: MLP_sk (corrected) 0.7829
+baselines_full External-VRC classical: GaussianNB (corrected) 0.7130

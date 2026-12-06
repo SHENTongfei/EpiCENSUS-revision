@@ -1,0 +1,246 @@
+{
+  "_meta": {
+    "purpose": "single source of truth for all reported values",
+    "rule": "figures, tables and text must read from this file; never hand-enter numbers",
+    "generated_from": "results/*.json (frozen runs)",
+    "warning": "Two baseline runs exist (see run_registry.md). Table 3 uses the unified run; Figure 4A used the older run."
+  },
+  "table2_headline": {
+    "internal_peds": {
+      "auroc": 0.8615,
+      "mcc": 0.5085,
+      "rho": 0.551,
+      "ef10": null,
+      "source": "results/baselines_full.json (Internal-hfc, OURS)",
+      "alt_honest_grouped": {
+        "auroc": 0.825,
+        "note": "different configuration; do not mix with the headline"
+      }
+    },
+    "vrc2_heldout": {
+      "n": 5781,
+      "auroc": 0.8917,
+      "mcc": 0.5698,
+      "rho": 0.6481,
+      "ef10_raw": 5.4649,
+      "ef10_status": "RECOMPUTE against the same binary endpoint as AUROC/MCC",
+      "source": "results/final_vrc2.json"
+    },
+    "vrc2_clean": {
+      "n": 5742,
+      "auroc": 0.8883,
+      "mcc": 0.5587,
+      "rho": 0.6411,
+      "ef10_raw": 5.4078
+    },
+    "myimm_heldout": {
+      "auroc": 0.8597,
+      "mcc": 0.4712,
+      "rho": 0.7565,
+      "ef10_raw": 3.6552,
+      "source": "results/final_p3_externals.json"
+    }
+  },
+  "table3_baselines": {
+    "EpiCENSUS": {
+      "internal": 0.8615,
+      "vrc2": 0.8917,
+      "myimm": 0.8597
+    },
+    "Dolphyn-RF": {
+      "internal": 0.8295,
+      "vrc2": 0.8751,
+      "myimm": 0.8235
+    },
+    "RandomForest": {
+      "internal": 0.7997,
+      "vrc2": 0.8608,
+      "myimm": 0.8078
+    },
+    "HistGradientBoost": {
+      "internal": null,
+      "vrc2": 0.8614,
+      "myimm": 0.8067
+    },
+    "HGB-emb": {
+      "internal": 0.8188,
+      "vrc2": 0.8898,
+      "myimm": 0.8526
+    },
+    "Ridge": {
+      "internal": null,
+      "vrc2": 0.838,
+      "myimm": 0.8377
+    },
+    "MLP": {
+      "internal": null,
+      "vrc2": 0.838,
+      "myimm": 0.8474
+    },
+    "SVM": {
+      "internal": null,
+      "vrc2": 0.8376,
+      "myimm": 0.8449
+    },
+    "kNN": {
+      "internal": null,
+      "vrc2": 0.8289,
+      "myimm": 0.7587
+    },
+    "Logistic": {
+      "internal": null,
+      "vrc2": 0.8247,
+      "myimm": 0.8246
+    },
+    "GaussianNB": {
+      "internal": null,
+      "vrc2": 0.8167,
+      "myimm": 0.8037
+    }
+  },
+  "table4_ablations": {
+    "full_p3": {
+      "label": "Full P3 (six towers, inv. 27 bio, gentle calibration)",
+      "vrc2_auroc_mean": 0.8872,
+      "vrc2_auroc_sd": 0.0011
+    },
+    "single_esm2_650M": {
+      "label": "Single strongest tower (ESM2-650M)",
+      "vrc2_auroc_mean": 0.8711,
+      "vrc2_auroc_sd": 0.002
+    },
+    "single_esm2_3B": {
+      "label": "Single tower (ESM2-3B)",
+      "vrc2_auroc_mean": 0.8691,
+      "vrc2_auroc_sd": 0.0019
+    },
+    "single_prot_t5_xl": {
+      "label": "Single tower (ProtT5-XL)",
+      "vrc2_auroc_mean": 0.8578,
+      "vrc2_auroc_sd": 0.0036
+    },
+    "single_esm2_150M": {
+      "label": "Single tower (ESM2-150M)",
+      "vrc2_auroc_mean": 0.8578,
+      "vrc2_auroc_sd": 0.0038
+    },
+    "single_esm2_35M": {
+      "label": "Single tower (ESM2-35M)",
+      "vrc2_auroc_mean": 0.851,
+      "vrc2_auroc_sd": 0.0028
+    },
+    "single_ankh_base": {
+      "label": "Single tower (Ankh)",
+      "vrc2_auroc_mean": 0.8559,
+      "vrc2_auroc_sd": 0.0011
+    },
+    "drop_prot_t5_xl": {
+      "label": "- ProtT5-XL",
+      "vrc2_auroc_mean": 0.884,
+      "vrc2_auroc_sd": 0.0007
+    },
+    "drop_esm2_650M": {
+      "label": "- ESM2-650M",
+      "vrc2_auroc_mean": 0.8842,
+      "vrc2_auroc_sd": 0.0006
+    },
+    "drop_esm2_150M": {
+      "label": "- ESM2-150M",
+      "vrc2_auroc_mean": 0.8841,
+      "vrc2_auroc_sd": 0.0012
+    },
+    "drop_esm2_35M": {
+      "label": "- ESM2-35M",
+      "vrc2_auroc_mean": 0.8849,
+      "vrc2_auroc_sd": 0.0019
+    },
+    "drop_ankh_base": {
+      "label": "- Ankh",
+      "vrc2_auroc_mean": 0.8822,
+      "vrc2_auroc_sd": 0.002
+    },
+    "drop_esm2_3B": {
+      "label": "- ESM2-3B",
+      "vrc2_auroc_mean": 0.8846,
+      "vrc2_auroc_sd": 0.0033
+    }
+  },
+  "table5_genus": {
+    "Cytomegalovirus": {
+      "n": 3222,
+      "auroc": 0.8759,
+      "mcc": 0.4532,
+      "ef10_raw": 5.0329
+    },
+    "Lymphocryptovirus (EBV)": {
+      "n": 1795,
+      "auroc": 0.9077,
+      "mcc": 0.6329,
+      "ef10_raw": 3.4161
+    },
+    "Enterovirus": {
+      "n": 764,
+      "auroc": 0.8642,
+      "mcc": 0.6193,
+      "ef10_raw": 4.8305
+    }
+  },
+  "figure4_panelA": {
+    "EpiCENSUS": 0.8917,
+    "RandomForest": 0.8608,
+    "HistGradientBoost": 0.8614,
+    "BepiPred3": 0.4269,
+    "MHCFlurry": 0.4149,
+    "note": "Submitted Fig4A used an older baseline run: RF 0.831, HGB 0.786, BP3 0.629. Correct: 0.8608, 0.8614, 0.4269."
+  },
+  "figure4_panelF": {
+    "zeroshot": 0.7069,
+    "naive_pretrain": 0.8673,
+    "scratch": 0.8838,
+    "p3": 0.8918,
+    "table4_matched_3seed": {
+      "naive": null,
+      "note": "Table 4 uses 0.8654/0.8832/0.8872 from the matched 3-seed ablation; Fig4F uses a 5-seed run. Choose one protocol."
+    }
+  },
+  "table_adjacent": {
+    "BepiPred3": {
+      "internal": 0.4864,
+      "vrc2": 0.4269,
+      "myimm": 0.344
+    },
+    "MHCFlurry": {
+      "internal": 0.4749,
+      "vrc2": 0.4149,
+      "myimm": 0.5792
+    }
+  },
+  "conflicts": {
+    "RandomForest_vrc2": {
+      "unified_run": 0.8608,
+      "older_run": 0.8306,
+      "use": "unified_run (Table 3)"
+    },
+    "HistGradientBoost_vrc2": {
+      "unified_run": 0.8614,
+      "older_run": 0.7858,
+      "use": "unified_run (Table 3)"
+    },
+    "BepiPred3_vrc2": {
+      "per_residue_mean": 0.4269,
+      "older_corrected": 0.6295,
+      "use": "per_residue_mean (Table 4); verify with orientation check E6"
+    },
+    "MHCFlurry_vrc2": {
+      "dedicated_vrc2_file": 0.4149,
+      "older_run": 0.5592,
+      "use": "dedicated_vrc2_file (Table 4)"
+    },
+    "Internal_headline": {
+      "headline_config": 0.8615,
+      "honest_grouped_different_config": 0.825,
+      "final_grouped_3seed": 0.8504,
+      "use": "headline_config for Table 3; do not mix with the others"
+    }
+  }
+}

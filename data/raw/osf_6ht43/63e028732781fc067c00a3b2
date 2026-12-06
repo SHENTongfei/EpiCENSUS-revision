@@ -1,0 +1,18 @@
+getdates=function(input){
+V=sapply(strsplit(input,"_"), function(x) x[2])
+W=gsub("\\.","-",V)
+X=paste(paste0("20",sapply(strsplit(W,"-"), function(x) x[3])),sapply(strsplit(W,"-"), function(x) x[1]),sapply(strsplit(W,"-"), function(x) x[2]),sep="-")
+X1=gsub("202008","2008",X)
+X2=gsub("202009","2009",X1)
+X3=gsub("202010","2010",X2)
+X4=gsub("202011","2011",X3)
+X5=gsub("202012","2012",X4)
+X6=gsub("202013","2013",X5)
+X7=gsub("202014","2014",X6)
+X8=gsub("202015","2015",X7)
+X9=gsub("202016","2016",X8)
+X10=gsub("202017","2017",X9)
+X11=gsub("202018","2018",X10)
+X12=gsub("202019","2019",X11)
+Z=gsub("202020","2020",X12)
+return(as.Date(Z))}

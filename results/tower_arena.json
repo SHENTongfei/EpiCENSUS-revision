@@ -1,0 +1,74 @@
+[
+  {
+    "tag": "prot_t5_xl+esm2_650M..._concat",
+    "AUROC": 0.6712218217904126
+  },
+  {
+    "tag": "prot_t5_xl+esm2_650M.._bottleneck",
+    "AUROC": 0.6401265929794284
+  },
+  {
+    "tag": "prot_t5_xl+esm2_650M.._gated",
+    "AUROC": 0.5987413053958526
+  },
+  {
+    "tag": "prot_t5_xl+esm2_650M..._concat",
+    "AUROC": 0.6778689623290306
+  },
+  {
+    "tag": "prot_t5_xl+esm2_650M.._bottleneck",
+    "AUROC": 0.653478184378539
+  },
+  {
+    "tag": "prot_t5_xl+esm2_650M.._gated",
+    "AUROC": 0.6112879818922231
+  },
+  {
+    "tag": "esm2_3B+esm2_650M..._concat",
+    "AUROC": 0.6622154380679149
+  },
+  {
+    "tag": "esm2_3B+esm2_650M.._bottleneck",
+    "AUROC": 0.6339625917821948
+  },
+  {
+    "tag": "esm2_3B+esm2_650M.._gated",
+    "AUROC": 0.6028830709497977
+  },
+  {
+    "tag": "esm2_3B+esm2_650M..._concat",
+    "AUROC": 0.6654489968599274
+  },
+  {
+    "tag": "esm2_3B+esm2_650M.._bottleneck",
+    "AUROC": 0.6373082960213309
+  },
+  {
+    "tag": "esm2_3B+esm2_650M.._gated",
+    "AUROC": 0.6024362979588387
+  },
+  {
+    "tag": "esm2_3B+esm2_650M..._concat",
+    "AUROC": 0.6676602994454798
+  },
+  {
+    "tag": "esm2_3B+esm2_650M.._bottleneck",
+    "AUROC": 0.6438807046618233
+  },
+  {
+    "tag": "esm2_3B+esm2_650M.._gated",
+    "AUROC": 0.6294238427694175
+  },
+  {
+    "tag": "esm2_3B+prot_t5_xl..._concat",
+    "AUROC": 0.6660719848106703
+  },
+  {
+    "tag": "esm2_3B+prot_t5_xl.._bottleneck",
+    "AUROC": 0.630896299162165
+  },
+  {
+    "tag": "esm2_3B+prot_t5_xl.._gated",
+    "AUROC": 0.567988320118322
+  }
+]

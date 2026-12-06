@@ -1,0 +1,8 @@
+splinenorm=function(samplenames,indata=data,normtomin=TRUE){
+base=apply(indata[,samplenames],1,median)
+out=indata[,samplenames]
+for(focal in samplenames){
+SS=smooth.spline(base,indata[,focal])
+out[,focal]=indata[,focal]-predict(SS,base)$y}
+if(normtomin==TRUE){out=out-apply(out,1,min)}
+return(out)}

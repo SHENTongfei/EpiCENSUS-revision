@@ -1,0 +1,2778 @@
+{
+  "schema": "epiprev.repro_params/v3",
+  "generated_at": "2026-09-11T00:45:00+08:00",
+  "generated_by": "team-lead (论笃行) @ epicensus-ops",
+  "changelog": [
+    "v1 (2026-09-11 00:25): 初版 JSON 级参数全集 (17 节)",
+    "v2 (2026-09-11 00:45): 新增 citations 引用文献节 (含 BibTeX) / 每个数据集新增 original_source 原始出处 + citation_refs + terms / 每个数据源新增 access 复现下载路线 / 新增 cleanup_policy 交接清理边界 (教授指令) / 新增 references_full 可复制文献表",
+    {
+      "version": "v3",
+      "at": "2026-09-11 00:47:42",
+      "changes": [
+        "schema -> epiprev.repro_params/v3",
+        "新增 on_disk_snapshot（36 文件实测：绝对路径/bytes/lines/md5 + 25 目录统计）",
+        "新增 disk_footprint（数据资产合计 47.37 GiB）",
+        "新增 download_commands（5 步逐条可复制 + 预期字节/md5）",
+        "每个 datasets 条目新增 on_disk_check（实测存在性 + md5 复核）",
+        "plm_registry.total_gib 26.89(旧台账错误) -> 40.88(实测)；新增 measured_per_dir",
+        "发现 C:/PLM/models/esmc_6B 仅 74,930 B 元数据、权重未落盘",
+        "cleanup_policy 中 PLM 体积数字同步更正"
+      ]
+    },
+    {
+      "version": "v3.1",
+      "at": "2026-09-11 00:49:49",
+      "changes": [
+        "多文件数据集 on_disk_check 改为按 osf_id 对齐（17 条已补齐）",
+        "on_disk_snapshot 纳入补充文件 0 条",
+        "数据集中转录误差以实测值校正（如 65donorZs.csv）"
+      ]
+    },
+    {
+      "ts": "2026-09-10 05:0x",
+      "what": "A3/A4 锚点定案: D 时代未防护 sigmoid 产物, 不可复现; 新基线 B3_esm3 0.675 / logit_stack 0.670 (val687 stable-expit); y2_public 仅剩 A6 受影响"
+    }
+  ],
+  "project": {
+    "name": "EpiCENSUS / EpiPrev",
+    "one_liner": "表位 15-mer 序列 -> 三塔 PLM 嵌入 -> RF/MLP 基线 -> 融合梯子 -> Y2 校准 -> 外部独立验证",
+    "reproduction_target": "Dolphyn (Nature Communications 2024) — 1:1 复现其全管线",
+    "reproduction_target_full_citation": "Liebhoff, A-M.; Venkataraman, T.; Morgenlander, W.R.; Na, M.; Kula, T.; Waugh, K.; Morrison, C.; Rewers, M.; Longman, R.; Round, J.; Elledge, S.; Ruczinski, I.; Langmead, B.; Larman, H.B. Efficient encoding of large antigenic spaces by epitope prioritization with Dolphyn. Nature Communications 15(1), 1577 (2024). DOI: 10.1038/s41467-024-45601-8",
+    "root": "C:/EpiPrev",
+    "acceptance_rule": "NO-FAIL: 三套数据集(内部 test_internal / 外部A / 外部B)全部指标真实胜出；锚点逐位或容差命中；严禁用预测值自造标签(D2)",
+    "download_forbidden": true,
+    "download_forbidden_exception": "仅 y2_public 定向下载需教授豁免 (当前冻结)"
+  },
+  "meta": {
+    "purpose": "JSON 级复现参数全集：接手人可据此逐字段复算，无需读 Markdown 表格",
+    "evidence_tags": {
+      "measured_on_disk": "本文件生成时在 C 盘实测",
+      "from_split_locks": "来自 C:/EpiPrev/results/split_locks.json",
+      "from_spec": "来自 C:/EpiPrev/REBUILD_SPEC.md",
+      "from_osf_manifest": "来自 C:/EpiPrev/logs/osf_manifest.json",
+      "from_zenodo_record": "来自 C:/EpiPrev/logs/zenodo_10448728.json",
+      "from_deliverables_check": "来自 C:/EpiPrev/logs/deliverables_check.txt",
+      "from_repo_readme": "来自 GitHub kepsi/Dolphyn README.md",
+      "from_paper_meta": "来自论文页 citation meta / Data availability 段 (logs/nature_page.txt)",
+      "from_crossref": "来自 Crossref API 权威元数据 (2026-09-11 实时查询)",
+      "from_memory_log": "来自工作区记忆日志(2026-09-10)"
+    },
+    "truth_sources": [
+      "C:/EpiPrev/HANDOFF.md (v3.2 满血版)",
+      "C:/EpiPrev/REPRO_PARAMS.json (本文件)",
+      "C:/EpiPrev/REBUILD_SPEC.md",
+      "C:/EpiPrev/results/split_locks.json",
+      "C:/EpiPrev/logs/osf_manifest.json",
+      "C:/EpiPrev/logs/deliverables_check.txt",
+      "C:/EpiPrev/data/raw/Dolphyn-src/Dolphyn-main/README.md",
+      "C:/EpiPrev/logs/nature_page.txt (Dolphyn Data availability)",
+      "C:/EpiPrev/logs/nature_2023_page.txt (2023 论文 Data availability)"
+    ]
+  },
+  "citations": {
+    "note": "本节给出全部必引文献的权威元数据 (经 Crossref/论文页验证) 与 BibTeX，可直接复制进 bibliography",
+    "primary_papers": [
+      {
+        "key": "Liebhoff2024Dolphyn",
+        "role": "主复现对象论文 (Dolphyn 全管线)",
+        "title": "Efficient encoding of large antigenic spaces by epitope prioritization with Dolphyn",
+        "authors": [
+          "Liebhoff, Anna-Maria",
+          "Venkataraman, Thiagarajan",
+          "Morgenlander, William R.",
+          "Na, Miso",
+          "Kula, Tomasz",
+          "Waugh, Kathleen",
+          "Morrison, Charles",
+          "Rewers, Marian",
+          "Longman, Randy",
+          "Round, June",
+          "Elledge, Stephen",
+          "Ruczinski, Ingo",
+          "Langmead, Ben",
+          "Larman, H. Benjamin"
+        ],
+        "journal": "Nature Communications",
+        "volume": "15",
+        "issue": "1",
+        "pages": "1577",
+        "year": 2024,
+        "publication_date": "2024-02-21",
+        "doi": "10.1038/s41467-024-45601-8",
+        "issn": "2041-1723",
+        "url": "https://www.nature.com/articles/s41467-024-45601-8",
+        "title_note": "README/早期归档使用的旧标题为 'Efficient antibody profiling of the human gut phageome with Dolphyn'；正式发表标题以本字段为准",
+        "evidence_tag": "from_paper_meta + from_crossref",
+        "bibtex": "@article{Liebhoff2024Dolphyn, title={Efficient encoding of large antigenic spaces by epitope prioritization with Dolphyn}, author={Liebhoff, Anna-Maria and Venkataraman, Thiagarajan and Morgenlander, William R. and Na, Miso and Kula, Tomasz and Waugh, Kathleen and Morrison, Charles and Rewers, Marian and Longman, Randy and Round, June and Elledge, Stephen and Ruczinski, Ingo and Langmead, Ben and Larman, H. Benjamin}, journal={Nature Communications}, volume={15}, number={1}, pages={1577}, year={2024}, doi={10.1038/s41467-024-45601-8}}"
+      },
+      {
+        "key": "Kelley2023Virome",
+        "role": "外部集 E4–E6 (SISCAPA / MyImmunity / TBprog) 与 E2 (PV2T) 的数据来源论文",
+        "title": "Virome-wide detection of natural infection events and the associated antibody dynamics using longitudinal highly-multiplexed serology",
+        "authors": [
+          "Kelley, Erin J.",
+          "Henson, Sierra N.",
+          "Rahee, Fatima",
+          "Boyle, Annalee S.",
+          "Engelbrektson, Anna L.",
+          "Nelson, Georgia A.",
+          "Mead, Heather L.",
+          "Anderson, N. Leigh",
+          "Razavi, Morteza",
+          "Yip, Richard",
+          "Ladner, Jason T.",
+          "Scriba, Thomas J.",
+          "Altin, John A."
+        ],
+        "journal": "Nature Communications",
+        "volume": "14",
+        "issue": "1",
+        "pages": "1783",
+        "year": 2023,
+        "publication_date": "2023-03-30",
+        "doi": "10.1038/s41467-023-37378-z",
+        "url": "https://www.nature.com/articles/s41467-023-37378-z",
+        "data_availability": "All data generated in this study, including both raw and processed matrices, have been deposited in the Open Science Framework database under https://doi.org/10.17605/OSF.IO/6HT43 [https://osf.io/6ht43/]",
+        "authorship_note": "作者含 SISCAPA 技术发明人 N. Leigh Anderson / Morteza Razavi 与 TB 专家 Thomas J. Scriba — 与本项目 E4–E6 数据集属性闭环吻合",
+        "evidence_tag": "from_crossref + from_paper_meta",
+        "bibtex": "@article{Kelley2023Virome, title={Virome-wide detection of natural infection events and the associated antibody dynamics using longitudinal highly-multiplexed serology}, author={Kelley, Erin J. and Henson, Sierra N. and Rahee, Fatima and Boyle, Annalee S. and Engelbrektson, Anna L. and Nelson, Georgia A. and Mead, Heather L. and Anderson, N. Leigh and Razavi, Morteza and Yip, Richard and Ladner, Jason T. and Scriba, Thomas J. and Altin, John A.}, journal={Nature Communications}, volume={14}, number={1}, pages={1783}, year={2023}, doi={10.1038/s41467-023-37378-z}}"
+      }
+    ],
+    "data_archives": [
+      {
+        "key": "PEDS_Zenodo7979556",
+        "role": "PEDS (Public Epitope Dataset) 官方归档 — Dolphyn 论文 Data availability 指定地址",
+        "title": "Efficient antibody profiling of the human gut phageome with Dolphyn (affiliated data)",
+        "doi": "10.5281/zenodo.7979556",
+        "record_file_url": "https://zenodo.org/record/7979557/files/hfc_pubEpitopes.csv",
+        "source_note": "GitHub README 原文: 'except the Public Epitope Dataset, which can be found on Zenodo DOI 10.5281/zenodo.7979556'; Dolphyn Data availability 原文: 'The processed PhIP-Seq and public epitope reactivity data are available on Zenodo at https://doi.org/10.5281/zenodo.7979556'",
+        "probe_status": "2026-09-10 探测 7979556/7979557 失败 (proxy 504 / direct DNS 失败), 未下载",
+        "evidence_tag": "from_repo_readme + from_paper_meta"
+      },
+      {
+        "key": "PEDS_Zenodo10448728",
+        "role": "本项目实际下载源 (hfc_pubEpitopes.csv)",
+        "title": "Efficient antibody profiling of the human gut phageome with Dolphyn",
+        "creator": "A Liebhoff",
+        "doi": "10.5281/zenodo.10448728",
+        "publication_date": "2024-01-01",
+        "record_api": "https://zenodo.org/api/records/10448728",
+        "file_url": "https://zenodo.org/records/10448728/files/hfc_pubEpitopes.csv?download=1",
+        "note": "与 7979556 的版本关系未在元数据中声明 (related_identifiers = null)；两者文件名相同 (hfc_pubEpitopes.csv)，本项目用 10448728 版本 (md5 439afa380a4c9154dc8e90a3b8514bc4)",
+        "evidence_tag": "from_zenodo_record"
+      },
+      {
+        "key": "OSF_6ht43",
+        "role": "E2/E4/E5/E6 (PV2T / MyImmunity / TBprog / SISCAPA) 数据与代码归档",
+        "doi": "10.17605/OSF.IO/6HT43",
+        "url": "https://osf.io/6ht43/",
+        "api": "https://api.osf.io/v2/nodes/6ht43/files/osfstorage/?page[size]=100",
+        "file_count": 103,
+        "total_bytes": 404539501,
+        "evidence_tag": "from_paper_meta + from_osf_manifest"
+      },
+      {
+        "key": "GitHub_kepsi_Dolphyn",
+        "role": "训练表 / 标签 / VRC / PhageScan 原始文件 + 论文分析脚本",
+        "url": "https://github.com/kepsi/Dolphyn",
+        "codeload": "https://codeload.github.com/kepsi/Dolphyn/zip/refs/heads/main",
+        "evidence_tag": "from_repo_readme"
+      }
+    ],
+    "plm_models": [
+      {
+        "key": "Lin2023ESM2",
+        "role": "esm2_3B 塔 (2560-d) 模型论文",
+        "title": "Evolutionary-scale prediction of atomic-level protein structure with a language model",
+        "authors": [
+          "Lin, Zeming",
+          "Akin, Halil",
+          "Rao, Roshan",
+          "Hie, Brian"
+        ],
+        "journal": "Science",
+        "volume": "379",
+        "pages": "1123-1130",
+        "year": 2023,
+        "publication_date": "2023-03-17",
+        "doi": "10.1126/science.ade2574",
+        "evidence_tag": "from_crossref",
+        "bibtex": "@article{Lin2023ESM2, title={Evolutionary-scale prediction of atomic-level protein structure with a language model}, author={Lin, Zeming and Akin, Halil and Rao, Roshan and Hie, Brian and others}, journal={Science}, volume={379}, pages={1123--1130}, year={2023}, doi={10.1126/science.ade2574}}"
+      },
+      {
+        "key": "Hayes2025ESM3",
+        "role": "esm3_sm 塔 (1536-d) 模型论文",
+        "title": "Simulating 500 million years of evolution with a language model",
+        "authors": [
+          "Hayes, Thomas",
+          "Rao, Roshan",
+          "Akin, Halil"
+        ],
+        "journal": "Science",
+        "volume": "387",
+        "pages": "850-858",
+        "year": 2025,
+        "publication_date": "2025-02-21",
+        "doi": "10.1126/science.ads0018",
+        "evidence_tag": "from_crossref",
+        "bibtex": "@article{Hayes2025ESM3, title={Simulating 500 million years of evolution with a language model}, author={Hayes, Thomas and Rao, Roshan and Akin, Halil and others}, journal={Science}, volume={387}, pages={850--858}, year={2025}, doi={10.1126/science.ads0018}}"
+      },
+      {
+        "key": "EvolutionaryScale2024ESMC",
+        "role": "esmc_600m 塔 (1152-d) 模型",
+        "title": "ESM Cambrian (ESM-C) — ESM3-derived protein language model family",
+        "org": "EvolutionaryScale",
+        "year": 2024,
+        "model_id_hf": "EvolutionaryScale/esmc-600m-2024-12",
+        "citation_note": "ESMC 为 EvolutionaryScale 2024 年发布的模型族, 官方以模型卡/技术报告形式发布; 如后续有正式论文, 以官方发布为准 (建议核实)",
+        "evidence_tag": "from_plm_registry"
+      }
+    ],
+    "methods_and_source_datasets": [
+      {
+        "key": "CamarilloGuerrero2021GPD",
+        "role": "PhageScan 库底座 (Gut Phage Database)",
+        "title": "Massive expansion of human gut bacteriophage diversity",
+        "authors": [
+          "Camarillo-Guerrero, Luis F.",
+          "Almeida, Alexandre",
+          "Rangel-Pineros, Guillermo",
+          "Finn, Robert D.",
+          "Lawley, Trevor D."
+        ],
+        "journal": "Cell",
+        "volume": "184",
+        "pages": "1098-1109.e9",
+        "year": 2021,
+        "doi": "10.1016/j.cell.2021.01.029",
+        "evidence_tag": "from_paper_meta (Dolphyn CR1)"
+      },
+      {
+        "key": "Xu2015VirScan",
+        "role": "VRC 方法来源 (合成人类病毒组血清学)",
+        "title": "Comprehensive serological profiling of human populations using a synthetic human virome",
+        "authors": [
+          "Xu, George J.",
+          "Kula, Tomasz",
+          "Xu, Qikai",
+          "Elledge, Stephen J."
+        ],
+        "journal": "Science",
+        "volume": "348",
+        "pages": "aaa0698",
+        "year": 2015,
+        "doi": "10.1126/science.aaa0698",
+        "evidence_tag": "from_paper_meta (Dolphyn CR7)"
+      },
+      {
+        "key": "Larman2011PhIPSeq",
+        "role": "PhIP-Seq 方法奠基",
+        "title": "Autoantigen discovery with a synthetic human peptidome",
+        "authors": [
+          "Larman, H. Benjamin",
+          "Zhao, Zhenming",
+          "Laserson, Uri",
+          "Li, Mamie Z."
+        ],
+        "journal": "Nature Biotechnology",
+        "volume": "29",
+        "pages": "535-541",
+        "year": 2011,
+        "doi": "10.1038/nbt.1856",
+        "evidence_tag": "from_paper_meta (Dolphyn CR6)"
+      },
+      {
+        "key": "GrantMcAuley2022",
+        "role": "SISCAPA / HIV 发病率多检测算法背景",
+        "title": "Evaluation of multi-assay algorithms for cross-sectional HIV incidence estimation in settings with universal antiretroviral treatment",
+        "authors": [
+          "Grant-McAuley, Wendy"
+        ],
+        "journal": "BMC Infectious Diseases",
+        "volume": "22",
+        "year": 2022,
+        "doi": "10.1186/s12879-022-07850-0",
+        "evidence_tag": "from_paper_meta (Dolphyn CR5)"
+      },
+      {
+        "key": "AndreuSanchez2023",
+        "role": "PhIP-Seq 抗体表位库变异 (PhageScan 相关)",
+        "title": "Phage display sequencing reveals that genetic, environmental, and intrinsic factors influence variation of human antibody epitope repertoire",
+        "authors": [
+          "Andreu-Sanchez, Sergio"
+        ],
+        "journal": "Immunity",
+        "volume": "56",
+        "pages": "1376-1392.e8",
+        "year": 2023,
+        "doi": "10.1016/j.immuni.2023.04.003",
+        "evidence_tag": "from_paper_meta (Dolphyn CR2)"
+      },
+      {
+        "key": "Vogl2021",
+        "role": "微生物组血清抗体表位库",
+        "title": "Population-wide diversity and stability of serum antibody epitope repertoires against human microbiota",
+        "authors": [
+          "Vogl, Thomas"
+        ],
+        "journal": "Nature Medicine",
+        "volume": "27",
+        "pages": "1442-1450",
+        "year": 2021,
+        "doi": "10.1038/s41591-021-01409-3",
+        "evidence_tag": "from_paper_meta (Dolphyn CR10)"
+      },
+      {
+        "key": "Angkeow2022",
+        "role": "环境毒素/毒力因子噬菌体展示",
+        "title": "Phage display of environmental protein toxins and virulence factors reveals the prevalence, persistence, and genetics of antibody responses",
+        "authors": [
+          "Angkeow, Jeffrey W."
+        ],
+        "journal": "Immunity",
+        "volume": "55",
+        "pages": "1051-1066.e4",
+        "year": 2022,
+        "doi": "10.1016/j.immuni.2022.05.002",
+        "evidence_tag": "from_paper_meta (Dolphyn CR11)"
+      },
+      {
+        "key": "Bourgonje2023",
+        "role": "IBD PhIP-Seq 抗体签名",
+        "title": "Phage-display immunoprecipitation sequencing of the antibody epitope repertoire in inflammatory bowel disease reveals distinct antibody signatures",
+        "authors": [
+          "Bourgonje, Arno R."
+        ],
+        "journal": "Immunity",
+        "volume": "56",
+        "pages": "1393-1409.e6",
+        "year": 2023,
+        "doi": "10.1016/j.immuni.2023.04.017",
+        "evidence_tag": "from_paper_meta (Dolphyn CR3)"
+      },
+      {
+        "key": "Venkataraman2022",
+        "role": "人类 anellome 抗体谱",
+        "title": "Comprehensive profiling of antibody responses to the human anellome using programmable phage display",
+        "authors": [
+          "Venkataraman, Thiagarajan"
+        ],
+        "journal": "Cell Reports",
+        "volume": "41",
+        "pages": "111754",
+        "year": 2022,
+        "doi": "10.1016/j.celrep.2022.111754",
+        "evidence_tag": "from_paper_meta (Dolphyn CR4)"
+      },
+      {
+        "key": "Monaco2021",
+        "role": "泛过敏原噬菌体库",
+        "title": "Profiling serum antibodies with a pan allergen phage library identifies key wheat allergy epitopes",
+        "authors": [
+          "Monaco, Daniel R."
+        ],
+        "journal": "Nature Communications",
+        "volume": "12",
+        "year": 2021,
+        "doi": "10.1038/s41467-020-20622-1",
+        "evidence_tag": "from_paper_meta (Dolphyn CR8)"
+      },
+      {
+        "key": "Leviatan2022",
+        "role": "食物蛋白系统性 IgG 应答",
+        "title": "Allergenic food protein consumption is associated with systemic IgG antibody responses in non-allergic individuals",
+        "authors": [
+          "Leviatan, Sigal"
+        ],
+        "journal": "Immunity",
+        "volume": "55",
+        "pages": "2454-2469.e6",
+        "year": 2022,
+        "doi": "10.1016/j.immuni.2022.11.004",
+        "evidence_tag": "from_paper_meta (Dolphyn CR9)"
+      }
+    ],
+    "dataset_to_citation_map": {
+      "internal_train_PEDS": [
+        "PEDS_Zenodo7979556",
+        "PEDS_Zenodo10448728",
+        "Liebhoff2024Dolphyn"
+      ],
+      "external_VRC": [
+        "Liebhoff2024Dolphyn",
+        "Xu2015VirScan"
+      ],
+      "external_PhageScan": [
+        "Liebhoff2024Dolphyn",
+        "CamarilloGuerrero2021GPD",
+        "AndreuSanchez2023"
+      ],
+      "external_PV2T": [
+        "Kelley2023Virome",
+        "OSF_6ht43"
+      ],
+      "external_MyImmunity": [
+        "Kelley2023Virome",
+        "OSF_6ht43"
+      ],
+      "external_TBprog": [
+        "Kelley2023Virome",
+        "OSF_6ht43"
+      ],
+      "external_SISCAPA": [
+        "Kelley2023Virome",
+        "OSF_6ht43",
+        "GrantMcAuley2022"
+      ],
+      "tower_esm2_3B": [
+        "Lin2023ESM2"
+      ],
+      "tower_esmc_600m": [
+        "EvolutionaryScale2024ESMC"
+      ],
+      "tower_esm3_sm": [
+        "Hayes2025ESM3"
+      ]
+    }
+  },
+  "environment": {
+    "interpreter": "C:/Users/TS/.conda/envs/EpiPrev/python.exe",
+    "interpreter_note": "原 PGPR-PHYTOSHIELD env 已被教授本人删除(正常清理)；旧 env 一律不再依赖",
+    "alternate_same_stack_env": "C:/Users/TS/.conda/envs/ribefusion_l1/python.exe",
+    "python_version": "3.11.15",
+    "torch": "2.11.0+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "esm_sdk": "3.2.1.post1",
+    "safetensors": "0.8.0",
+    "einops": "present",
+    "transformers": "present (version not pinned; pip freeze 快照待补, 见 handoff_todo)",
+    "sitecustomize_patch": {
+      "file": "C:/Users/TS/.conda/envs/EpiPrev/Lib/site-packages/sitecustomize.py",
+      "routes": {
+        "esm3": "C:/PLM/models/esm3_sm",
+        "esmc-600": "C:/Users/TS/.cache/huggingface/hub/models--EvolutionaryScale--esmc-600m-2024-12/snapshots/e4d83bc7e10fd55c92e598e545f4a76bf04a6e5c"
+      },
+      "toggle_env": "DSR_DISABLE_ESM_LOCAL_PATCH",
+      "toggle_required_value": "0 or unset (1 = 禁用本地路由 = 自杀)",
+      "template_copy": "C:/Users/TS/.workbuddy/skills/do-sci-research/references/sitecustomize_esm_local.py"
+    },
+    "hardware": {
+      "gpu": "NVIDIA RTX 5080 Laptop",
+      "gpu_vram_total_gib": 15.92,
+      "gpu_vram_free_gib_measured": 14.71,
+      "ram_total_gib": 31.7,
+      "ram_avail_gib_measured": 12.1,
+      "ram_load_percent_measured": 62,
+      "commit_total_gib": 47.7,
+      "commit_avail_gib_measured": 12.9,
+      "disk_c_free_gib_measured": 288.7,
+      "measured_at": "2026-09-10T16:05:00+08:00"
+    },
+    "required_env_vars": {
+      "HF_HUB_OFFLINE": "1",
+      "PYTHONUNBUFFERED": "1",
+      "PYTHONFAULTHANDLER": "1",
+      "SCHEDULER_LOG_DIR": "C:/EpiPrev/gpuq/gpuq-runtime/logs",
+      "DSR_DISABLE_ESM_LOCAL_PATCH": "0 or unset",
+      "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True (仅显存碎片时)"
+    },
+    "debug_env_vars": {
+      "EPIPREV_CPU": "1 = 强制 CPU",
+      "EPIPREV_CHAIN_LOCAL": "1 = 允许本地链式(绕过 SIR-0)",
+      "SCHEDULER_TASK_ID": "调度器注入, 绕过 SIR-0"
+    },
+    "cwd_rule": "C:/EpiPrev/gpuq (防 gpuq runtime 流浪)"
+  },
+  "plm_registry": {
+    "root": "C:/PLM/models",
+    "hf_cache": "C:/Users/TS/.cache/huggingface/hub",
+    "verified": "9/9 (plm_ctl.py verify, 维度 2560/1152/1536 全对)",
+    "evidence_tag": "measured_on_disk",
+    "models": [
+      {
+        "name": "esm2_3B",
+        "path": "C:/PLM/models/esm2_3B",
+        "dim": 2560,
+        "size_gib": 11.0,
+        "format": "HF .bin 分片 x2",
+        "role": "tower1",
+        "status": "直用",
+        "citation": "Lin2023ESM2"
+      },
+      {
+        "name": "esmc_600m",
+        "path": "C:/Users/TS/.cache/huggingface/hub/models--EvolutionaryScale--esmc-600m-2024-12",
+        "registry_key": "esmc_600m",
+        "dim": 1152,
+        "size_gib": 2.2,
+        "role": "tower2",
+        "status": "直用(需 sitecustomize 路由)",
+        "citation": "EvolutionaryScale2024ESMC"
+      },
+      {
+        "name": "esm3_sm_open_v1",
+        "path": "C:/PLM/models/esm3_sm",
+        "registry_key": "esm3_sm_open_v1",
+        "dim": 1536,
+        "size_gib": 5.2,
+        "role": "tower3",
+        "status": "直用(需 sitecustomize 路由)",
+        "citation": "Hayes2025ESM3"
+      },
+      {
+        "name": "esm2_650M",
+        "path": "C:/PLM/models/esm2_650M",
+        "size_gib": 2.5,
+        "status": "备用",
+        "citation": "Lin2023ESM2"
+      },
+      {
+        "name": "ankh_base",
+        "path": "C:/PLM/models/ankh_base",
+        "size_gib": 2.8,
+        "status": "备用"
+      },
+      {
+        "name": "prot_bert",
+        "path": "C:/Users/TS/.cache/huggingface/hub (prot_bert)",
+        "size_gib": 3.1,
+        "status": "备用"
+      },
+      {
+        "name": "esm2_t30_150M",
+        "path": "HF cache",
+        "size_gib": 0.55,
+        "status": "备用"
+      },
+      {
+        "name": "esm2_t12_35M",
+        "path": "HF cache",
+        "status": "token 损坏, 不可用"
+      },
+      {
+        "name": "esm2_t6_8M",
+        "path": "HF cache",
+        "status": "备用"
+      }
+    ],
+    "total_gib_old_wrong": 26.89,
+    "total_gib": 40.88,
+    "total_bytes": 43890360013,
+    "measured_at": "2026-09-11 00:40 (os.stat 实测)",
+    "measured_per_dir": {
+      "esm2_3B": {
+        "files": 8,
+        "bytes": 17037357137,
+        "gib": 15.87,
+        "role": "tower1"
+      },
+      "esm2_650M": {
+        "files": 5,
+        "bytes": 2609507429,
+        "gib": 2.43,
+        "role": "备用"
+      },
+      "esm2_650M_2": {
+        "files": 4,
+        "bytes": 2609507338,
+        "gib": 2.43,
+        "role": "重复副本"
+      },
+      "esm3_sm": {
+        "files": 12,
+        "bytes": 5489386707,
+        "gib": 5.11,
+        "role": "tower3"
+      },
+      "esmc_6B": {
+        "files": 16,
+        "bytes": 74930,
+        "gib": 0.0,
+        "role": "仅元数据, 权重未落盘 ⚠️"
+      },
+      "prot_bert": {
+        "files": 6,
+        "bytes": 1684062029,
+        "gib": 1.57,
+        "role": "备用"
+      },
+      "ankh_base": {
+        "files": 5,
+        "bytes": 2946104124,
+        "gib": 2.74,
+        "role": "备用"
+      },
+      "biobert_protein": {
+        "files": 0,
+        "bytes": 0,
+        "gib": 0.0,
+        "role": "空目录"
+      },
+      "prot_t5_xl": {
+        "files": 17,
+        "bytes": 11514360318,
+        "gib": 10.72,
+        "role": "备用"
+      },
+      "protgpt2": {
+        "files": 0,
+        "bytes": 0,
+        "gib": 0.0,
+        "role": "空目录"
+      }
+    },
+    "note_v3": "实测 74 文件 / 43,890,360,013 B = 40.88 GiB，v1/v2 沿用的 26.89 GiB 为旧台账错误已作废；C:/PLM/models/esmc_6B 仅有 74,930 B 元数据、权重未落盘，塔 2 走的是 HF 缓存里的 esmc-600m-2024-12"
+  },
+  "data_sources": {
+    "train_table_and_vrc_phagescan": {
+      "type": "github_repo",
+      "repo": "kepsi/Dolphyn",
+      "repo_url": "https://github.com/kepsi/Dolphyn",
+      "codeload_zip": "https://codeload.github.com/kepsi/Dolphyn/zip/refs/heads/main",
+      "zip_filename": "Dolphyn-main.zip",
+      "zip_bytes": 17188887,
+      "extracted_to": "C:/EpiPrev/data/raw/Dolphyn-src/Dolphyn-main",
+      "access": {
+        "how": "codeload zip 直连下载 (repo 默认分支 main), 解包到 data/raw/Dolphyn-src/",
+        "why_this_channel": "GitHub API/网页在断代理直连可用; codeload 单请求拿全仓库",
+        "verify": "zip 解包后逐文件比对 deliverables_check.txt 的字节数"
+      },
+      "provides": [
+        "peds_features_15mer.csv (训练表)",
+        "peds_labels_15mer.csv (标签)",
+        "data/VRC_reactivity_validation.csv",
+        "data/PhageScan_peptide_logHFC.csv",
+        "Manuscript Analyses/*.ipynb (论文图表脚本)"
+      ],
+      "citation_refs": [
+        "Liebhoff2024Dolphyn"
+      ],
+      "terms": "仓库随论文公开 (论文 Code availability 指定); 引用主论文",
+      "evidence_tag": "measured_on_disk + from_repo_readme"
+    },
+    "sequence_master_table": {
+      "type": "zenodo",
+      "record_id": "10448728",
+      "record_api": "https://zenodo.org/api/records/10448728",
+      "file_url": "https://zenodo.org/records/10448728/files/hfc_pubEpitopes.csv?download=1",
+      "filename": "hfc_pubEpitopes.csv",
+      "bytes": 87109608,
+      "md5": "439afa380a4c9154dc8e90a3b8514bc4",
+      "rows_total": 46071,
+      "access": {
+        "how": "Zenodo API 取元数据 (zenodo_10448728.json) + 文件下载; 经 1099 代理 API 通道成功",
+        "script": "C:/EpiPrev/code/zenodo_retry.py",
+        "log": "C:/EpiPrev/logs/zenodo_retry.txt",
+        "verify": "md5 == 439afa380a4c9154dc8e90a3b8514bc4",
+        "probe_history": "7979556/7979557 探测失败(504/DNS); 10448728 通道成功"
+      },
+      "official_archive": "10.5281/zenodo.7979556 (论文 Data availability 指定; 未下载)",
+      "citation_refs": [
+        "Liebhoff2024Dolphyn",
+        "PEDS_Zenodo7979556",
+        "PEDS_Zenodo10448728"
+      ],
+      "evidence_tag": "measured_on_disk + from_zenodo_record"
+    },
+    "osf_project": {
+      "type": "osf",
+      "node": "6ht43",
+      "project_url": "https://osf.io/6ht43",
+      "doi": "10.17605/OSF.IO/6HT43",
+      "api": "https://api.osf.io/v2/nodes/6ht43/files/osfstorage/?page[size]=100",
+      "file_count": 103,
+      "total_bytes": 404539501,
+      "download_verified": "103/103 (逐字节 size 校验 + 断点续传, 3 轮重试队列)",
+      "local_dir": "C:/EpiPrev/data/raw/osf_6ht43",
+      "manifest": "C:/EpiPrev/logs/osf_manifest.json",
+      "summary": "C:/EpiPrev/logs/osf_summary.json",
+      "id_name_map": "C:/EpiPrev/logs/osf_names.txt",
+      "access": {
+        "how": "OSF API 列目录 -> 逐文件 https://osf.io/download/<id>/ 直连下载; 断点续传(.part) + size 校验",
+        "scripts": [
+          "C:/EpiPrev/code/osf_walk.py (列目录->manifest)",
+          "C:/EpiPrev/code/osf_dl.py (批量下载)"
+        ],
+        "logs": [
+          "C:/EpiPrev/logs/osf_walk.txt",
+          "C:/EpiPrev/logs/osf_dl.txt"
+        ],
+        "verify": "size 逐文件比对 osf_manifest.json; 关键文件校验记录见 logs/osf_key_files.txt"
+      },
+      "citation_refs": [
+        "Kelley2023Virome",
+        "OSF_6ht43"
+      ],
+      "evidence_tag": "from_osf_manifest"
+    },
+    "supplementary_2024_dolphyn": {
+      "type": "springer",
+      "article": "s41467-024-45601-8",
+      "doi": "10.1038/s41467-024-45601-8",
+      "local_dir": "C:/EpiPrev/data/raw/dolphyn_suppl",
+      "files": [
+        {
+          "name": "41467_2024_45601_MOESM1_ESM.pdf",
+          "bytes": 2828722,
+          "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-024-45601-8/MediaObjects/41467_2024_45601_MOESM1_ESM.pdf"
+        },
+        {
+          "name": "41467_2024_45601_MOESM2_ESM.pdf",
+          "bytes": 429806,
+          "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-024-45601-8/MediaObjects/41467_2024_45601_MOESM2_ESM.pdf"
+        },
+        {
+          "name": "41467_2024_45601_MOESM3_ESM.pdf",
+          "bytes": 257986,
+          "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-024-45601-8/MediaObjects/41467_2024_45601_MOESM3_ESM.pdf"
+        },
+        {
+          "name": "41467_2024_45601_MOESM4_ESM.zip",
+          "bytes": 1077817,
+          "role": "SourceData",
+          "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-024-45601-8/MediaObjects/41467_2024_45601_MOESM4_ESM.zip"
+        }
+      ],
+      "access": {
+        "how": "论文页 HTML 抓取 MOESM 链接 (nature_page.py) -> media.springernature.com 直连下载",
+        "script": "C:/EpiPrev/code/nature_page.py",
+        "log": "C:/EpiPrev/logs/nature_page.txt (含 Data availability 全文)",
+        "HTML_snapshot": "C:/EpiPrev/data/raw/nature_s41467-024-45601-8.html (425,510 B)"
+      },
+      "note": "论文仅存在 MOESM1-4；不存在 MOESM7(原台账记录有误, 已修正)",
+      "citation_refs": [
+        "Liebhoff2024Dolphyn"
+      ]
+    },
+    "source_paper_2023": {
+      "type": "nature",
+      "article": "s41467-023-37378-z",
+      "doi": "10.1038/s41467-023-37378-z",
+      "role": "SISCAPA / MyImmunity / TBprog / PV2T 数据来源论文 (Data availability 指向 OSF 6ht43)",
+      "fetch_script": "C:/EpiPrev/code/nature_2023_page.py",
+      "log": "C:/EpiPrev/logs/nature_2023_page.txt",
+      "data_availability_verbatim": "All data generated in this study, including both raw and processed matrices, have been deposited in the Open Science Framework database under https://doi.org/10.17605/OSF.IO/6HT43",
+      "citation_refs": [
+        "Kelley2023Virome"
+      ]
+    }
+  },
+  "datasets": [
+    {
+      "id": "internal_train_features",
+      "role": "training_features",
+      "tier": "internal",
+      "display_name": "PEDS 15-mer 手工特征表",
+      "source_ref": "train_table_and_vrc_phagescan",
+      "original_source": "PEDS (Public Epitope Dataset) — Dolphyn 论文配套数据; 官方归档 Zenodo 10.5281/zenodo.7979556",
+      "repo_relative_path": "dolphyn/trainingdata/peds_features_15mer.csv",
+      "local_path": "C:/EpiPrev/data/raw/Dolphyn-src/Dolphyn-main/dolphyn/trainingdata/peds_features_15mer.csv",
+      "bytes": 3988376,
+      "md5": "9a4f8922bee6c392d715b4f57c989074",
+      "rows_total": 3457,
+      "rows_data": 3456,
+      "cols_total": 557,
+      "feature_cols": 556,
+      "index_col": 0,
+      "observed_column_families": [
+        "sc_hydrophobic / sc_polaruncharged / sc_poseleccharged / sc_negeleccharged (侧链电荷-疏水族)",
+        "单残基组成 A,R,N,D,C,Q,E,G,H,I,L,K,M,F,P,S,T,W,Y,V (20)",
+        "d_K,d_C,d_G,d_H,d_I,d_M,d_F,d_Y,d_W,d_P,d_S (11 个 d_ 特征)",
+        "二肽组成 AA,AR,...,YY (20x20=400)"
+      ],
+      "sibling_lengths_available": [
+        "15mer(本用)",
+        "20mer",
+        "25mer",
+        "30mer",
+        "35mer",
+        "40mer",
+        "45mer"
+      ],
+      "citation_refs": [
+        "Liebhoff2024Dolphyn",
+        "PEDS_Zenodo7979556"
+      ],
+      "terms": "随论文公开; 引用主论文 + Zenodo 归档",
+      "evidence_tag": "measured_on_disk",
+      "on_disk_check": {
+        "verified_at": "2026-09-11 00:40",
+        "status": "EXISTS",
+        "path": "C:\\EpiPrev\\data\\raw\\Dolphyn-src\\Dolphyn-main\\dolphyn\\trainingdata\\peds_features_15mer.csv",
+        "bytes_measured": 3988376,
+        "lines_measured": 3457,
+        "md5_measured": "9a4f8922bee6c392d715b4f57c989074",
+        "verified": "confirmed_present"
+      }
+    },
+    {
+      "id": "internal_train_labels",
+      "role": "training_labels_y1",
+      "tier": "internal",
+      "display_name": "PEDS 15-mer 标签表 (y1)",
+      "source_ref": "train_table_and_vrc_phagescan",
+      "original_source": "PEDS reactivity 标注 (Dolphyn 论文配套; 论文归档 10.5281/zenodo.7979556 的 'public epitope reactivity data')",
+      "repo_relative_path": "dolphyn/trainingdata/peds_labels_15mer.csv",
+      "local_path": "C:/EpiPrev/data/raw/Dolphyn-src/Dolphyn-main/dolphyn/trainingdata/peds_labels_15mer.csv",
+      "bytes": 171205,
+      "md5": "c5648d104e2f61105508ae35074d8215",
+      "rows_total": 3457,
+      "rows_data": 3456,
+      "column_names": [
+        "index",
+        "reactivity",
+        "reactivity_binary"
+      ],
+      "label_semantics": "y1 = reactivity_binary (Dolphyn 原口径); 供 peds_rf/peds_mlp/plm_cells 与 B0 格",
+      "sha256_locked_in": "results/split_locks.json (source.labels)",
+      "citation_refs": [
+        "Liebhoff2024Dolphyn",
+        "PEDS_Zenodo7979556"
+      ],
+      "evidence_tag": "measured_on_disk",
+      "on_disk_check": {
+        "verified_at": "2026-09-11 00:40",
+        "status": "EXISTS",
+        "path": "C:\\EpiPrev\\data\\raw\\Dolphyn-src\\Dolphyn-main\\dolphyn\\trainingdata\\peds_labels_15mer.csv",
+        "bytes_measured": 171205,
+        "lines_measured": 3457,
+        "md5_measured": "c5648d104e2f61105508ae35074d8215",
+        "verified": "confirmed_present"
+      }
+    },
+    {
+      "id": "internal_fasta_unique",
+      "role": "embedding_input",
+      "tier": "internal",
+      "display_name": "去重 15-mer fasta (嵌入输入)",
+      "original_source": "由 PEDS 15-mer 生成 (剥 GGGGS linker 取 15-aa)",
+      "local_path": "C:/EpiPrev/data/processed/peds_15mer_unique.fasta",
+      "bytes": 184272,
+      "md5": "32013c00ea3dfa9635f146bae16c93eb",
+      "rows": 3433,
+      "construction": "剥 GGGGS linker 取 15-aa, 按肽序列去重",
+      "alphabet_check": "零非标准氨基酸 (std_aa = ACDEFGHIKLMNPQRSTVWY)",
+      "generator": "C:/EpiPrev/code/build_peds_fasta.py",
+      "citation_refs": [
+        "Liebhoff2024Dolphyn"
+      ],
+      "evidence_tag": "measured_on_disk",
+      "on_disk_check": {
+        "verified_at": "2026-09-11 00:40",
+        "status": "EXISTS",
+        "path": "C:\\EpiPrev\\data\\processed\\peds_15mer_unique.fasta",
+        "bytes_measured": 184272,
+        "lines_measured": 6866,
+        "md5_measured": "32013c00ea3dfa9635f146bae16c93eb",
+        "verified": "confirmed_present"
+      }
+    },
+    {
+      "id": "internal_fasta_all",
+      "role": "reference",
+      "tier": "internal",
+      "display_name": "全量 15-mer fasta",
+      "local_path": "C:/EpiPrev/data/processed/peds_15mer_all.fasta",
+      "bytes": 208761,
+      "md5": "f214b3cd14552d4de4d11c79f653a0bd",
+      "rows": 3456,
+      "citation_refs": [
+        "Liebhoff2024Dolphyn"
+      ],
+      "evidence_tag": "measured_on_disk",
+      "on_disk_check": {
+        "verified_at": "2026-09-11 00:40",
+        "status": "EXISTS",
+        "path": "C:\\EpiPrev\\data\\processed\\peds_15mer_all.fasta",
+        "bytes_measured": 208761,
+        "lines_measured": 6912,
+        "md5_measured": "f214b3cd14552d4de4d11c79f653a0bd",
+        "verified": "confirmed_present"
+      }
+    },
+    {
+      "id": "external_vrc",
+      "role": "external_test",
+      "tier": "tier1_headline",
+      "display_name": "VRC (SARS-CoV-2-like) 反应性验证集",
+      "source_ref": "train_table_and_vrc_phagescan",
+      "original_source": "Dolphyn 论文配套验证集 (仓库 data/ 目录); 用于论文中 EBV/病毒反应性分析 (Manuscript Analyses/EBV.ipynb); 方法溯源至 VirScan 合成病毒组血清学 (Xu et al. Science 2015)",
+      "used_by_notebook": "Manuscript Analyses/EBV.ipynb (读取语句: pd.read_table('../data/VRC_reactivity_validation.csv', sep=',', index_col=0))",
+      "repo_relative_path": "data/VRC_reactivity_validation.csv",
+      "local_path": "C:/EpiPrev/data/raw/Dolphyn-src/Dolphyn-main/data/VRC_reactivity_validation.csv",
+      "bytes": 536783,
+      "md5": "23e93bb46f867d5e8fa83e352b019cb2",
+      "rows_total": 7227,
+      "rows_data": 7226,
+      "cols": 5,
+      "column_names": [
+        "u_pep_id",
+        "reactive samples",
+        "min 1 sample reactive",
+        "min 2 sample reactive",
+        "min 5 sample reactive"
+      ],
+      "length_range_aa": [
+        14,
+        56
+      ],
+      "label_semantics": "二元文献/实验表位判定",
+      "primary_positive_definition": "min 1 sample reactive (lead 裁决 D3)",
+      "sensitivity_contrast": "min 2 sample reactive",
+      "extract_batch": 64,
+      "extract_chunk": 1000,
+      "pending": "正类率需在真塔跑前复算填入 (inventory §1 PLACEHOLDER)",
+      "citation_refs": [
+        "Liebhoff2024Dolphyn",
+        "Xu2015VirScan"
+      ],
+      "terms": "随论文公开; 引用主论文",
+      "evidence_tag": "measured_on_disk",
+      "on_disk_check": {
+        "verified_at": "2026-09-11 00:40",
+        "status": "EXISTS",
+        "path": "C:\\EpiPrev\\data\\raw\\Dolphyn-src\\Dolphyn-main\\data\\VRC_reactivity_validation.csv",
+        "bytes_measured": 536783,
+        "lines_measured": 7227,
+        "md5_measured": "23e93bb46f867d5e8fa83e352b019cb2",
+        "verified": "confirmed_present"
+      }
+    },
+    {
+      "id": "external_pv2t",
+      "role": "external_test",
+      "tier": "tier1_headline",
+      "display_name": "PV2T",
+      "source_ref": "osf_project",
+      "original_source": "Kelley et al. Nature Communications 14:1783 (2023) — 纵向高多重血清学病毒组研究; 数据存 OSF 6ht43 (DOI 10.17605/OSF.IO/6HT43)",
+      "files": [
+        {
+          "name": "PV2Tannotation.csv",
+          "osf_id": "63e0281078a62305dd99dae1",
+          "bytes": 1669854,
+          "url": "https://osf.io/download/63e0281078a62305dd99dae1/",
+          "cols": 7,
+          "column_names": [
+            "library_member",
+            "Category",
+            "annotation",
+            "Gene",
+            "FullName",
+            "peptide",
+            "SpacerSize"
+          ]
+        },
+        {
+          "name": "PV2T_meta.tsv",
+          "osf_id": "63e028521e968605d5b257df",
+          "bytes": 8015139,
+          "url": "https://osf.io/download/f673p/"
+        },
+        {
+          "name": "PV2T_meta_with_IDs.csv",
+          "osf_id": "63e028282781fc067c00a319",
+          "bytes": 8886646,
+          "url": "https://osf.io/download/63e028282781fc067c00a319/"
+        }
+      ],
+      "rows_contract": 15000,
+      "length_contract_aa": [
+        64,
+        64
+      ],
+      "label_semantics": "桥接标签(人群应答比例); bridging rate ~= 31.1% (待重算 ±0.1pp)",
+      "extract_batch": 64,
+      "extract_chunk": 1500,
+      "citation_refs": [
+        "Kelley2023Virome",
+        "OSF_6ht43"
+      ],
+      "evidence_tag": "from_osf_manifest",
+      "on_disk_check": {
+        "verified_at": "2026-09-11 00:40",
+        "method": "按 osf_id / 文件名 与 logs/data_inventory.json 逐条对齐",
+        "files": [
+          {
+            "name": "PV2Tannotation.csv",
+            "osf_id": "63e0281078a62305dd99dae1",
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e0281078a62305dd99dae1",
+            "bytes_measured": 1669854,
+            "lines_measured": 14877,
+            "md5_measured": "6613f3b45dba67b84fbad3cabd851834"
+          },
+          {
+            "name": "PV2T_meta.tsv",
+            "osf_id": "63e028521e968605d5b257df",
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e028521e968605d5b257df",
+            "bytes_measured": 8015139,
+            "lines_measured": 15001,
+            "md5_measured": "e6ff91307f5ec1c6e1cfede55bee2a68"
+          },
+          {
+            "name": "PV2T_meta_with_IDs.csv",
+            "osf_id": "63e028282781fc067c00a319",
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e028282781fc067c00a319",
+            "bytes_measured": 8886646,
+            "lines_measured": 15001,
+            "md5_measured": "8923e68ed4ef707bcc7c6757482cf42c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_phagescan",
+      "role": "external_test",
+      "tier": "tier2_screening",
+      "display_name": "PhageScan 噬菌体展示",
+      "source_ref": "train_table_and_vrc_phagescan",
+      "original_source": "Dolphyn 论文配套 PhIP-Seq 数据; 噬菌体库底座 = Gut Phage Database (Camarillo-Guerrero et al. Cell 2021); 分析脚本 Manuscript Analyses/GPD_PhARscore*.ipynb",
+      "repo_relative_path": "data/PhageScan_peptide_logHFC.csv",
+      "local_path": "C:/EpiPrev/data/raw/Dolphyn-src/Dolphyn-main/data/PhageScan_peptide_logHFC.csv",
+      "bytes": 8477045,
+      "md5": "bfb556792b432d635b98d7535f8303a5",
+      "rows_total": 48129,
+      "rows_data": 48128,
+      "cols": 53,
+      "column_semantics": "53 = 52 个样本列(样本名形如 S3.0078.01X194) + 1 索引/tile 列",
+      "length_contract_aa": [
+        168,
+        168
+      ],
+      "label_semantics": "仅 tile 级富集计数, 无直接表位布尔 -> 只可用于排序/topk_10pct 筛查(主文禁阈值制造标签, D2)",
+      "companion_file": "data/PhageScan_sampleAnnotation.csv",
+      "extract_batch": 24,
+      "extract_chunk": 2000,
+      "citation_refs": [
+        "Liebhoff2024Dolphyn",
+        "CamarilloGuerrero2021GPD",
+        "AndreuSanchez2023"
+      ],
+      "evidence_tag": "measured_on_disk",
+      "on_disk_check": {
+        "verified_at": "2026-09-11 00:40",
+        "status": "EXISTS",
+        "path": "C:\\EpiPrev\\data\\raw\\Dolphyn-src\\Dolphyn-main\\data\\PhageScan_peptide_logHFC.csv",
+        "bytes_measured": 8477045,
+        "lines_measured": 48129,
+        "md5_measured": "bfb556792b432d635b98d7535f8303a5",
+        "verified": "confirmed_present"
+      }
+    },
+    {
+      "id": "external_myimmunity",
+      "role": "external_secondary",
+      "tier": "tier3_ranking",
+      "display_name": "MyImmunity",
+      "source_ref": "osf_project",
+      "original_source": "Kelley et al. Nature Communications 14:1783 (2023); OSF 6ht43",
+      "files": [
+        {
+          "name": "counts_annotated_MyImmunity.csv",
+          "osf_id": "63e0291a2781fc06850094f7",
+          "bytes": 60197316,
+          "url": "https://osf.io/download/nwyx6/"
+        },
+        {
+          "name": "scores_MyImmunity.csv",
+          "osf_id": "63e029386946a006067a3f59",
+          "bytes": 107396589,
+          "url": "https://osf.io/download/q7ctx/"
+        }
+      ],
+      "rows_contract": 244000,
+      "label_semantics": "仅原始计数, 无标签 -> 预排序 / topk_10pct 筛查",
+      "citation_refs": [
+        "Kelley2023Virome",
+        "OSF_6ht43"
+      ],
+      "evidence_tag": "from_osf_manifest",
+      "on_disk_check": {
+        "verified_at": "2026-09-11 00:40",
+        "method": "按 osf_id / 文件名 与 logs/data_inventory.json 逐条对齐",
+        "files": [
+          {
+            "name": "counts_annotated_MyImmunity.csv",
+            "osf_id": "63e0291a2781fc06850094f7",
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e0291a2781fc06850094f7",
+            "bytes_measured": 60197316,
+            "lines_measured": 244001,
+            "md5_measured": "c6ec059808878f57cf5fc58f0e460816"
+          },
+          {
+            "name": "scores_MyImmunity.csv",
+            "osf_id": "63e029386946a006067a3f59",
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e029386946a006067a3f59",
+            "bytes_measured": 107396589,
+            "lines_measured": 244001,
+            "md5_measured": "6f1513cec86b0cbf11afeae04ff5dd0a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_tbprog",
+      "role": "external_secondary",
+      "tier": "tier3_ranking",
+      "display_name": "TBprog",
+      "source_ref": "osf_project",
+      "original_source": "Kelley et al. Nature Communications 14:1783 (2023) 的结核病进展队列 (作者含 TB 专家 Thomas J. Scriba); OSF 6ht43",
+      "files": [
+        {
+          "name": "counts_annotated_TBprog.csv",
+          "osf_id": "63e0297278a62305dc99d911",
+          "bytes": 19973841,
+          "url": "https://osf.io/download/e7cku/"
+        },
+        {
+          "name": "Zscores_TBprog.tsv",
+          "osf_id": "63e0298578a62305dd99dd78",
+          "bytes": 50697110,
+          "url": "https://osf.io/download/pdfs8/"
+        }
+      ],
+      "rows_contract": 15000,
+      "label_semantics": "连续进展 Z 分数; 回归/排序目标, 无布尔",
+      "citation_refs": [
+        "Kelley2023Virome",
+        "OSF_6ht43"
+      ],
+      "evidence_tag": "from_osf_manifest",
+      "on_disk_check": {
+        "verified_at": "2026-09-11 00:40",
+        "method": "按 osf_id / 文件名 与 logs/data_inventory.json 逐条对齐",
+        "files": [
+          {
+            "name": "counts_annotated_TBprog.csv",
+            "osf_id": "63e0297278a62305dc99d911",
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e0297278a62305dc99d911",
+            "bytes_measured": 19973841,
+            "lines_measured": 14877,
+            "md5_measured": "b99fcd3869e12a250c6aee93faa7ad2a"
+          },
+          {
+            "name": "Zscores_TBprog.tsv",
+            "osf_id": "63e0298578a62305dd99dd78",
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e0298578a62305dd99dd78",
+            "bytes_measured": 50697110,
+            "lines_measured": 14877,
+            "md5_measured": "4b72b245e38c44ee38919b1f8194585e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "external_siscapa",
+      "role": "external_secondary",
+      "tier": "tier3_ranking",
+      "display_name": "SISCAPA",
+      "source_ref": "osf_project",
+      "original_source": "Kelley et al. Nature Communications 14:1783 (2023); SISCAPA 技术背景见 Grant-McAuley et al. BMC Infect Dis 2022; OSF 6ht43",
+      "files": [
+        {
+          "name": "Zscores_SISCAPA.tsv",
+          "osf_id": "63e028fe6946a005f97a44e0",
+          "bytes": 10065945,
+          "url": "https://osf.io/download/x78r6/"
+        },
+        {
+          "name": "counts_annotated_SISCAPA.csv",
+          "osf_id": "63e029077d01870674bc48b8",
+          "bytes": 5257489,
+          "url": "https://osf.io/download/7fqmc/"
+        }
+      ],
+      "rows_contract": 14875,
+      "samples_approx": 96,
+      "label_semantics": "定量 Z 分数, 无布尔",
+      "citation_refs": [
+        "Kelley2023Virome",
+        "OSF_6ht43",
+        "GrantMcAuley2022"
+      ],
+      "evidence_tag": "from_osf_manifest",
+      "on_disk_check": {
+        "verified_at": "2026-09-11 00:40",
+        "method": "按 osf_id / 文件名 与 logs/data_inventory.json 逐条对齐",
+        "files": [
+          {
+            "name": "Zscores_SISCAPA.tsv",
+            "osf_id": "63e028fe6946a005f97a44e0",
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e028fe6946a005f97a44e0",
+            "bytes_measured": 10065945,
+            "lines_measured": 14877,
+            "md5_measured": "b3e6d0401f86c85134aa3ac1b6a67499"
+          },
+          {
+            "name": "counts_annotated_SISCAPA.csv",
+            "osf_id": "63e029077d01870674bc48b8",
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e029077d01870674bc48b8",
+            "bytes_measured": 5257489,
+            "lines_measured": 14877,
+            "md5_measured": "27537b391ba4ffcfc3abb15f3049c395"
+          }
+        ]
+      }
+    },
+    {
+      "id": "auxiliary_osf_files",
+      "role": "auxiliary",
+      "tier": "aux",
+      "files": [
+        {
+          "name": "PV1_annot_tax.csv",
+          "osf_id": "63e0294e2781fc0684009508",
+          "bytes": 46903488,
+          "url": "https://osf.io/download/npt3g/"
+        },
+        {
+          "name": "clinical_data.xlsx",
+          "osf_id": "63e027f92781fc067b009d81",
+          "bytes": 17485374,
+          "url": "https://osf.io/download/63e027f92781fc067b009d81/"
+        },
+        {
+          "name": "epitope_table_export_1662584662.csv",
+          "bytes": 18732536,
+          "role": "IEDB 导出"
+        },
+        {
+          "name": "65donorZs.csv",
+          "bytes": 20586216,
+          "bytes_measured_correction": true
+        },
+        {
+          "name": "CEtable.csv",
+          "bytes": 1586722
+        },
+        {
+          "name": "supplemental_table_2.csv",
+          "bytes": 2378498
+        },
+        {
+          "name": "ce_table_lib_iedb.csv",
+          "bytes": 7133218
+        },
+        {
+          "name": "PV2species.csv",
+          "bytes": 2209
+        }
+      ],
+      "citation_refs": [
+        "Kelley2023Virome",
+        "OSF_6ht43"
+      ],
+      "evidence_tag": "from_osf_manifest",
+      "on_disk_check": {
+        "verified_at": "2026-09-11 00:40",
+        "method": "按 osf_id / 文件名 与 logs/data_inventory.json 逐条对齐",
+        "files": [
+          {
+            "name": "PV1_annot_tax.csv",
+            "osf_id": "63e0294e2781fc0684009508",
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e0294e2781fc0684009508",
+            "bytes_measured": 46903488,
+            "lines_measured": 244001,
+            "md5_measured": "7f2f3edf8372e4e755525f9714c689cc"
+          },
+          {
+            "name": "clinical_data.xlsx",
+            "osf_id": "63e027f92781fc067b009d81",
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e027f92781fc067b009d81",
+            "bytes_measured": 17485374,
+            "lines_measured": 63345,
+            "md5_measured": "b08bcd13b52dd9504c5c2358c1982c01"
+          },
+          {
+            "name": "epitope_table_export_1662584662.csv",
+            "osf_id": null,
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e027dc6946a005ff7a3e2c",
+            "bytes_measured": 18732536,
+            "lines_measured": 81020,
+            "md5_measured": "1acc1f6185ad2f6b563a07ea8396f346"
+          },
+          {
+            "name": "65donorZs.csv",
+            "osf_id": null,
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e027e92781fc067c00a2af",
+            "bytes_measured": 20586216,
+            "lines_measured": 14822,
+            "md5_measured": "beb8b0b1df442270f887391316ea22bc",
+            "bytes_corrected": {
+              "was": 20586208,
+              "now": 20586216,
+              "note": "转录值与实测不符，以实测为准"
+            }
+          },
+          {
+            "name": "CEtable.csv",
+            "osf_id": null,
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e029981e968605d6b25d5e",
+            "bytes_measured": 1586722,
+            "lines_measured": 81,
+            "md5_measured": "3d2ae35e164fc156e4617d10f0529502"
+          },
+          {
+            "name": "supplemental_table_2.csv",
+            "osf_id": null,
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e027326946a005f97a437f",
+            "bytes_measured": 2378498,
+            "lines_measured": 27107,
+            "md5_measured": "4fcbd8f00c836c9fe4ece478550e2b93"
+          },
+          {
+            "name": "ce_table_lib_iedb.csv",
+            "osf_id": null,
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e0284b7d01870674bc4791",
+            "bytes_measured": 7133218,
+            "lines_measured": 49820,
+            "md5_measured": "5d7f88ab52a7b4222f0fe1e5bedd9ab6"
+          },
+          {
+            "name": "PV2species.csv",
+            "osf_id": null,
+            "on_disk": "EXISTS",
+            "local_path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e028ee1e968605d5b258a8",
+            "bytes_measured": 2209,
+            "lines_measured": 80,
+            "md5_measured": "af48ac08527acacabc1dcb92988646ca"
+          }
+        ]
+      }
+    }
+  ],
+  "splits": {
+    "lock_file": "C:/EpiPrev/results/split_locks.json",
+    "lock_file_bytes": 296398,
+    "generated_at": "2026-09-10 02:20:04",
+    "spec": "REBUILD_SPEC.md §2 (Dolphyn split 1:1, wildtype grouping, rs=1)",
+    "semantics": "dolphyn_patched: random.sample inputs sorted(); balance_DS neg-first-then-pos; rs=1 re-seeded per call",
+    "balanced_row_order": "sorted",
+    "source": {
+      "features": "C:/EpiPrev/data/raw/Dolphyn-src/Dolphyn-main/dolphyn/trainingdata/peds_features_15mer.csv",
+      "labels": "C:/EpiPrev/data/raw/Dolphyn-src/Dolphyn-main/dolphyn/trainingdata/peds_labels_15mer.csv"
+    },
+    "random_state": 1,
+    "grouping_variable": "wildtype",
+    "counts": {
+      "wildtype_test": 18,
+      "test_rows": 176,
+      "balanced_train_rows": 2272,
+      "train_full_rows": 3280
+    },
+    "hashes_sha256": {
+      "wildtype_test_ids": "26b2720bf17b33096aca0fc1eb676d0598e4b5f4e8b9a194e23c6d05e66537cd",
+      "test_row_ids": "86e8fec89f79db066cf287499b5149721e7a055a583f169646e0fefd8dfcd902",
+      "train_row_ids_full": "29d84a8f257dcf17856f8e2586a04ccdfbf6d33e13ab164eb75a9dcb9e26b8d8",
+      "train_row_ids_balanced": "4258e67d38ea34e389aa923a555125c10fa5e12942b99611dd608c787075d108"
+    },
+    "d_era_prefix_check": {
+      "wildtype_test_ids": true,
+      "test_row_ids": true,
+      "train_row_ids_full": true,
+      "train_row_ids_balanced": true
+    },
+    "determinism_double_run": true,
+    "wiring_check_seed1": {
+      "order": "sorted",
+      "auc_test": 0.6760018214936248,
+      "auc_oob": 0.7685676670055543,
+      "auc_whole": 0.9914327248993154,
+      "deltas": {
+        "auc_test": 0.0,
+        "auc_oob": 0.0,
+        "auc_whole": 0.0
+      },
+      "meaning": "逐位命中 D 盘时代锚点 -> 1:1 还原铁证"
+    },
+    "frozen_id_lists": {
+      "wildtype_test_ids_sample": [
+        "24987",
+        "80359",
+        "20601",
+        "40765",
+        "24176",
+        "67070",
+        "60519",
+        "64646",
+        "89973",
+        "54442",
+        "35188",
+        "2261",
+        "66079",
+        "13809",
+        "55015",
+        "59186",
+        "8530",
+        "11164"
+      ],
+      "test_row_ids_sample": [
+        "80359_15mer_start_1_GGGGSPALGAAPTGDPKPKK",
+        "80359_15mer_start_6_GGGGSAPTGDPKPKKNKKPK",
+        "80359_15mer_Cterm_GGGGSREHLRDIKAENTDAN",
+        "60519_15mer_start_1_GGGGSDKDGFRKQKKLDLLG"
+      ],
+      "note": "全量 id 列表见 split_locks.json frozen_id_lists 字段"
+    }
+  },
+  "labels": {
+    "y1": {
+      "name": "reactivity_binary",
+      "source": "C:/EpiPrev/data/raw/Dolphyn-src/Dolphyn-main/dolphyn/trainingdata/peds_labels_15mer.csv",
+      "md5": "c5648d104e2f61105508ae35074d8215",
+      "used_by": [
+        "peds_rf",
+        "peds_mlp",
+        "plm_cells",
+        "B0 格"
+      ],
+      "citation_refs": [
+        "Liebhoff2024Dolphyn"
+      ],
+      "status": "终裁完成"
+    },
+    "y2_public": {
+      "name": "public_epitope_2015",
+      "semantics": "文献布尔标注",
+      "source_status": "侦查完成(2026-09-18): D 时代规则不可唯一重建; IEDB exact 重建=40 条(1.157%)",
+      "positive_rate_anchor": 0.00409,
+      "measured_candidate_positive_rates": {
+        "reactivity_binary_repo": 0.3443,
+        "iedb_exact_2022_export": 0.01157,
+        "target_anchor": 0.00409
+      },
+      "n_rows": 3456,
+      "discrepancy_factor": 84,
+      "blocks_anchors": [
+        "A6 Y2 mcc 0.0851/0.0883 (仅此一项)"
+      ],
+      "options": {
+        "1": "推荐: IEDB exact 语义等价重建(40条/1.157%) + 锚点口径升级为新基线; 零下载",
+        "2": "定向补下载 IEDB 2015 历史导出(需教授豁免; 分析显示预期失败: exact 命中均为 2015 前已收录表位)",
+        "3": "y2_public 锚点挂起, y1 全链先跑(clf 锚点待定)"
+      },
+      "decision_in_force": "推荐路线 1; 待教授裁决",
+      "report": "C:/EpiPrev/results/y2_public_rebuild_report.md",
+      "reconstruction_scan": {
+        "rules_tested": [
+          "A exact",
+          "B PEDS⊂IEDB",
+          "C IEDB⊂PEDS",
+          "C2 <=12aa",
+          "C3 >=13aa",
+          "D exact15mer",
+          "F 8-11aa"
+        ],
+        "hits": [
+          40,
+          283,
+          200,
+          149,
+          66,
+          40,
+          66
+        ],
+        "min_hit": 40,
+        "conclusion": "所有自然匹配规则最小命中 40 条, 锚点 14 条(0.409%) 不可达; 规则不可唯一重建"
+      },
+      "note_v37": "A3/A4 no longer blocked by y2_public (D-era sigmoid artifacts, superseded by val-687 stable-expit baselines 0.675/0.670). See HANDOFF v3.7."
+    }
+  },
+  "anchors": {
+    "note": "复现成功 = 动态重算逐位/容差命中; 超限即 raise 停止, 不许近似",
+    "wiring_probe_seed1_exact": {
+      "auc_test": 0.6760018214936248,
+      "auc_oob": 0.7685676670055543,
+      "auc_whole": 0.9914327248993154,
+      "evidence_tag": "from_split_locks"
+    },
+    "targets": [
+      {
+        "id": "A1",
+        "name": "Dolphyn RF 复现 Test/OOB/Whole",
+        "reproduced_expect": [
+          0.676,
+          0.7686,
+          0.9914
+        ],
+        "paper_values": [
+          0.6726,
+          0.7624,
+          0.9924
+        ],
+        "tolerance": 0.02,
+        "module": "baselines.py B0 (RF + 556 维手工特征)",
+        "depends_on": [
+          "split 锁"
+        ],
+        "status": "wiring 探针已命中"
+      },
+      {
+        "id": "A2",
+        "name": "peds_rf / peds_mlp",
+        "target": {
+          "peds_rf": 0.6873,
+          "peds_rf_std": 0.0185,
+          "peds_mlp": 0.628,
+          "peds_mlp_std": 0.0029
+        },
+        "tolerance": 0.01,
+        "note": "确定性应逐位",
+        "module": "plm_cells.py",
+        "depends_on": [
+          "split 锁",
+          "y1 标签"
+        ]
+      },
+      {
+        "id": "A3",
+        "name": "B3_mlp_esm3_sm clf (5-seed mean)",
+        "target": 0.8232,
+        "range": [
+          0.782,
+          0.851
+        ],
+        "tolerance": 0.005,
+        "module": "baselines.py B3",
+        "depends_on": [
+          "esm3_sm 塔嵌入"
+        ],
+        "target_status": "SUPERSEDED (D-era unguarded-sigmoid artifact; not reproducible, not a real score)",
+        "superseded_reason": "baselines.py docstring self-proves 0.8232 = unguarded sigmoid product; y2_public attribution traced to falsified MOESM7 memory ruling; statistical impossibility on 14-positives; see HANDOFF v3.7",
+        "new_baseline": {
+          "reactivity_binary_val687_stable_expit": 0.675,
+          "evidence": "results/baselines_metrics.csv / results/fusion_metrics.csv (2026-09-17)"
+        }
+      },
+      {
+        "id": "A4",
+        "name": "logit_stack clf (5-seed)",
+        "target": 0.82808,
+        "tolerance": 0.005,
+        "module": "fuse_plm.py",
+        "depends_on": [
+          "三塔嵌入",
+          "y2_public (挂起)"
+        ],
+        "target_status": "SUPERSEDED (D-era unguarded-sigmoid artifact; not reproducible, not a real score)",
+        "superseded_reason": "baselines.py docstring self-proves 0.8232 = unguarded sigmoid product; y2_public attribution traced to falsified MOESM7 memory ruling; statistical impossibility on 14-positives; see HANDOFF v3.7",
+        "new_baseline": {
+          "reactivity_binary_val687_stable_expit": 0.67,
+          "evidence": "results/baselines_metrics.csv / results/fusion_metrics.csv (2026-09-17)"
+        }
+      },
+      {
+        "id": "A5",
+        "name": "三塔 zca_concat reg spearman",
+        "target": {
+          "seed0": 0.598,
+          "seed1": 0.58
+        },
+        "ef10": {
+          "seed0": 6.63,
+          "seed1": 6.56
+        },
+        "tolerance": 0.01,
+        "module": "fuse_plm.py",
+        "depends_on": [
+          "concat meanmax 10496 维"
+        ]
+      },
+      {
+        "id": "A6",
+        "name": "Y2 校准 mcc (topk_10pct)",
+        "target": {
+          "B3": 0.0851,
+          "stack": 0.0883
+        },
+        "precision_at_topk_0_5pct": 0.0514,
+        "tolerance": 0.005,
+        "module": "y2_calibration.py",
+        "depends_on": [
+          "y2_public (挂起)"
+        ]
+      },
+      {
+        "id": "A7",
+        "name": "嵌入维度",
+        "target": {
+          "mean_concat": 5248,
+          "meanmax_concat": 10496,
+          "per_tower_meanmax": {
+            "esm2_3B": 5120,
+            "esmc_600m": 2304,
+            "esm3_sm": 3072
+          }
+        },
+        "tolerance": "exact",
+        "module": "assemble_final"
+      }
+    ]
+  },
+  "hyperparameters": {
+    "embedding": {
+      "tower_order": [
+        "esm2_3B",
+        "esmc_600m",
+        "esm3_sm"
+      ],
+      "tower_dims": {
+        "esm2_3B": 2560,
+        "esmc_600m": 1152,
+        "esm3_sm": 1536
+      },
+      "model_refs": {
+        "esm2_3B": "C:/PLM/models/esm2_3B",
+        "esmc_600m": "registry:esmc_600m",
+        "esm3_sm": "registry:esm3_sm_open_v1"
+      },
+      "precision_compute": "fp16",
+      "precision_on_disk": "fp32",
+      "batch_size": 256,
+      "batch_size_note": "15-mer 全同长",
+      "chunk_size": 105,
+      "n_unique": 3433,
+      "chunks_total": 33,
+      "chunks_composition": "32 x 105 + 1 x 73",
+      "pooling": "mean || max per tower -> [N, 2*dim] (single forward)",
+      "pooling_primary": "meanmax",
+      "mean_derivation": "meanmax 前半列切片",
+      "esm3_l2_normalize": true,
+      "esm3_raw_std_approx": 253,
+      "forbidden": [
+        "output_hidden_states=True (会存 36 层, 爆显存)",
+        "pooler_output",
+        "对外序列加 BOS/EOS (mask 必须等于残基)"
+      ],
+      "cleanup_per_tower": [
+        "del model",
+        "gc.collect()",
+        "torch.cuda.empty_cache()"
+      ],
+      "artifacts": {
+        "per_tower_chunk": "{tower}/chunk_XXXX.npy [N, 2*dim]",
+        "per_tower_manifest": "{tower}/manifest.json (str keys required)",
+        "concat_mean": "concat_mean.npy [3433, 5248]",
+        "concat_meanmax": "concat_meanmax.npy [3433, 10496]",
+        "ids": "emb_ids.txt (跨塔顺序必须严格一致)"
+      },
+      "sir9_defenses": {
+        "F1": "独立 mp 子进程写心跳 (免疫 GIL)",
+        "F2": "进度绑心跳: loading 豁免 3600s; run 期 >900s 停跳让看门狗兜底",
+        "F3": "ctypes OpenProcess(SYNCHRONIZE) 父死自毁, fail-dead (句柄 NULL / 非 WAIT_TIMEOUT 一律按父死)"
+      },
+      "heartbeat_contract": {
+        "dir": "SCHEDULER_LOG_DIR",
+        "files": [
+          "{task_id}.heartbeat",
+          "{task_id}.progress"
+        ]
+      }
+    },
+    "baselines": {
+      "B0": {
+        "model": "RandomForest",
+        "features": "556 维手工特征 (peds_features_15mer.csv)",
+        "aligns_with": "Dolphyn",
+        "citation_refs": [
+          "Liebhoff2024Dolphyn"
+        ]
+      },
+      "B2_B3": {
+        "head": "Linear(d_in,128) -> Linear(128,1)",
+        "forbidden": "Linear(d,1) 直出头",
+        "loss": "BCEWithLogitsLoss",
+        "seeds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "split_fn": "stratified_split (与 plm_cells 同源复用)",
+        "device": "GPU 优先, CPU 可跑"
+      }
+    },
+    "fusion": {
+      "module": "fuse_plm.py",
+      "modes": [
+        "single_esm2",
+        "single_esmc",
+        "single_esm3",
+        "concat",
+        "zca_concat",
+        "sag",
+        "full",
+        "full_minus_esmc",
+        "full_minus_esm3",
+        "logit_stack"
+      ],
+      "zca_rule": "reg 端前提; clf 端毒药 (两族分开裁决)",
+      "gate": "sag / full 门控融合",
+      "temperature": "FusionNet self.log_temp.exp() (禁用模块引用 t.exp())",
+      "probability_formula": "1 / (1 + np.exp(-np.clip(out, -30, 30)))",
+      "clip_position": "必须在 exp 之前",
+      "train_path": "raw logits (BCEWithLogitsLoss); clip 仅评估路径",
+      "esm3_channel_l2_before_fusion": true,
+      "dump_preds": "--dump-preds -> npz (preds/y/ids)"
+    },
+    "y2_calibration": {
+      "module": "y2_calibration.py",
+      "cross_fitting": "val 内分层 2-fold cross-fitting (防乐观偏差)",
+      "strategies": [
+        "mcc_optimal (冻结阈值, 可移植)",
+        "topk_10pct (固定预算筛查)"
+      ],
+      "external_discipline": "零重训 / 零重校准 (冻结迁移)"
+    },
+    "plm_cells": {
+      "design": "{PEDS,PLM} x {RF,MLP} 2x2 factorial",
+      "guard": "每格运行前强制复验 split-lock 4/4 哈希",
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "output": "plm_vs_rf 主表"
+    }
+  },
+  "pipeline": {
+    "steps": [
+      {
+        "step": 0,
+        "name": "环境自检",
+        "cmd": "$PY -c \"import torch;print(torch.__version__,torch.version.cuda,torch.cuda.is_available())\"",
+        "expect": "2.11.0+cu128 12.8 True"
+      },
+      {
+        "step": 1,
+        "name": "修 esm2 加载",
+        "detail": "见 known_issues.IGNITE9.fix_candidates (推荐 ①)"
+      },
+      {
+        "step": 2,
+        "name": "GPU 三塔断言闸门",
+        "cmd": "cd C:/EpiPrev/code && HF_HUB_OFFLINE=1 PYTHONUNBUFFERED=1 PYTHONFAULTHANDLER=1 SCHEDULER_LOG_DIR=C:/EpiPrev/gpuq/gpuq-runtime/logs $PY extract_peds_embeds.py --gpu-smoke --chain-local",
+        "pass_criteria": [
+          "[gpu-smoke] esm2_3B dim=5120 PASS",
+          "esmc_600m dim=2304 PASS",
+          "esm3_sm dim=3072 PASS"
+        ]
+      },
+      {
+        "step": 3,
+        "name": "全量嵌入 (gpuq)",
+        "cmd": "$PY C:/EpiPrev/code/extract_peds_embeds.py --tower all --fasta C:/EpiPrev/data/processed/peds_15mer_unique.fasta --out-dir C:/EpiPrev/data/peds_15mer/embeddings --chunk-size 105",
+        "estimated": "1-1.5 h (33 chunks)",
+        "via": "gpuq scheduler, cwd=C:/EpiPrev/gpuq"
+      },
+      {
+        "step": 4,
+        "name": "split 重建",
+        "cmd": "$PY C:/EpiPrev/code/rebuild_split.py",
+        "check": "四哈希逐位对 results/split_locks.json; RF delta 必须 0"
+      },
+      {
+        "step": 5,
+        "name": "接力链",
+        "cmd": "$PY C:/EpiPrev/code/trigger_post_embeds.py --wait --wait-timeout 21600",
+        "does": "assemble concat 双口径 -> B0/B2/B3 x5 seeds -> 融合梯子 -> Y2"
+      },
+      {
+        "step": 6,
+        "name": "锚点对拍",
+        "detail": "见 anchors.targets + HANDOFF §15"
+      },
+      {
+        "step": 7,
+        "name": "y2_public 悬案",
+        "detail": "见 labels.y2_public.options"
+      },
+      {
+        "step": 8,
+        "name": "ext 线",
+        "detail": "先构建三外部 fasta -> 修 AUDIT-EXT 剩余项 -> 审计复验 -> ext_embed P1->P2->P3"
+      },
+      {
+        "step": 9,
+        "name": "stale 锁清理",
+        "detail": "gpuq/chain.lock.stale_* (确认无活动调度器后删除)"
+      }
+    ],
+    "gpuq": {
+      "scheduler_script": "C:/Users/TS/.workbuddy/skills/gpuq/scripts/start_scheduler.py",
+      "config": "C:/EpiPrev/gpuq/scheduler_config.json",
+      "tasks_ready": "C:/EpiPrev/gpuq/tasks_scheduler_ready.json",
+      "tasks_all": "C:/EpiPrev/gpuq/tasks_all_rebuild.json",
+      "cmd": "cd C:/EpiPrev/gpuq && $PY <scheduler_script> --config <config> --tasks <tasks_ready>",
+      "config_key_fields": {
+        "gpu_ids": [
+          0
+        ],
+        "poll_interval_sec": 5,
+        "heartbeat_timeout_sec": 1200,
+        "output_stall_sec": 1200,
+        "max_gpu_concurrent": 1,
+        "safe_reserve_mb": 256,
+        "log_dir": "C:/EpiPrev/gpuq/gpuq-runtime/logs",
+        "checkpoint_dir": "C:/EpiPrev/gpuq/gpuq-runtime/checkpoints",
+        "state_dir": "C:/EpiPrev/gpuq/gpuq-runtime/state"
+      },
+      "task_peds_embed_all": {
+        "priority": 1,
+        "min_mem_mb": 6000,
+        "target_mem_mb": 6000,
+        "max_mem_mb": 9000,
+        "max_retries": 3,
+        "retry_delay_sec": 30,
+        "timeout_sec": 14400,
+        "depends_on": []
+      }
+    },
+    "idempotency": {
+      "extract_peds_embeds": "每 chunk manifest 键命中 -> skip; 产物目录单实例锁",
+      "extract_external_embeds": "同上, 但 out-dir 必须 per-set (否则 P2 误读 P1 manifest)",
+      "trigger_post_embeds": "CSV tag 去重 (B2/B3 按 tag; 融合按 mode+plms+seed1)",
+      "chain_driver": "owner.pid + OpenProcess(SYNCHRONIZE): 活->让位, 死->清 stale, 异常->保守按活"
+    }
+  },
+  "known_issues": {
+    "IGNITE9": {
+      "severity": "blocker",
+      "symptom": "--gpu-smoke 加载 esm2_3B 时 SIGSEGV (EXIT=139), faulthandler 栈顶 extract_peds_embeds.py:284 (torch.load(mmap=True))",
+      "root_cause": "torch 2.11.0+cu128 + Windows 上 .bin 文件 mmap 读页不稳定 (与 ignite3 的 meta-mmap segfault 同源)",
+      "failed_routes": [
+        "plain from_pretrained (ignite1: 曾 PASS 一次后崩于后续塔; 复跑不可复现)",
+        "low_cpu_mem_usage=True meta 路线 (ignite3/ignite8: access violation @ _load_state_dict_into_meta_model)",
+        "低内存路线 (ignite4: 挂死 0/2)",
+        "GPU 侧 from_config (ignite7: CUDA OOM 50MiB + nn.Linear init AV)",
+        "tier0b CPU from_config + mmap 流式 (ignite8 键前缀错位 -> 已修; ignite9 修后 SIGSEGV @ mmap 读页)"
+      ],
+      "excluded_hypotheses": [
+        "权重文件损坏(625 键可读)",
+        "esm SDK 导入崩溃",
+        "显存不足",
+        "解释器损坏",
+        "sitecustomize 补丁失效"
+      ],
+      "fix_candidates": [
+        {
+          "rank": 1,
+          "name": "转 safetensors 后加载",
+          "detail": "分片转 model.safetensors (safetensors.torch.save_file 逐键流式), 再 from_pretrained(use_safetensors=True); Rust mmap Windows 稳定",
+          "cost": "磁盘 +11 GB (C 剩 288.7 GiB)"
+        },
+        {
+          "rank": 2,
+          "name": "mmap=False 整体读入",
+          "detail": "torch.load(..., weights_only=True) 去掉 mmap=True; 峰值 commit ~15.6 GB",
+          "risk": "当前 commit 可用仅 12.9 GB -> 可能 OOM; 需逐分片 读入->copy_->del 压峰值"
+        },
+        {
+          "rank": 3,
+          "name": "AV/Defender 排除目录",
+          "detail": "把 C:/PLM/models 与 C:/EpiPrev 加入杀软排除后重试 mmap",
+          "cost": "零成本, 先试"
+        },
+        {
+          "rank": 4,
+          "name": "monkeypatch mmap=False 但保留 transformers 路径",
+          "detail": "patch _load_state_dict_into_meta_model 前置 torch.load",
+          "risk": "治标"
+        },
+        {
+          "rank": 5,
+          "name": "esm SDK .pt 路线",
+          "detail": "esm2_t36_3B_UR50D()",
+          "status": "不可行 (需 .pt 格式, 下载 ~6.6 GB 违反零下载铁律)"
+        }
+      ]
+    },
+    "AUDIT_EXT": {
+      "severity": "high",
+      "module": "extract_external_embeds.py",
+      "findings": [
+        {
+          "id": "P0-1",
+          "desc": "load_esm3 未继承 R1 修复: 用 ESM3_ROOT=C:/PLM/models/ESM3_sm_open_v0 (实测 isdir=False; 真实根 C:/PLM/models/esm3_sm)",
+          "status": "待修"
+        },
+        {
+          "id": "P0-2",
+          "desc": "变长集无按长度分桶: vrc7k (14-56aa) esm3 塔必炸 + esmc fallback pad 污染",
+          "status": "待修"
+        },
+        {
+          "id": "P0-3",
+          "desc": "JSON 三条 ext cmd 共享 --out-dir 导致三集混串",
+          "status": "已修 (per-set out-dir)"
+        },
+        {
+          "id": "P1-1",
+          "desc": "ext cmd 解释器为占位符",
+          "status": "已修 (plm_master)"
+        },
+        {
+          "id": "P1-2",
+          "desc": "三个外部 fasta 未生成 (实测 MISSING)",
+          "status": "待构建"
+        },
+        {
+          "id": "MINOR",
+          "desc": "gpu_smoke 缺变长用例 (建议 14aa+56aa 双序列)",
+          "status": "待加"
+        }
+      ],
+      "report": "C:/EpiPrev/results/audit_ext_external_embeds.md"
+    },
+    "Y2_PUBLIC_GAP": {
+      "severity": "high (resolved-direction)",
+      "detail": "D 时代 y2_public 生成规则不可唯一重建(全部匹配规则最小 40 条 vs 锚点 14 条); 推荐 IEDB exact 语义等价重建(40条) 并升级锚点口径",
+      "handling": "路线 1: IEDB exact 重建 + A3/A4/A6 新基线; 待教授裁决",
+      "report": "C:/EpiPrev/results/y2_public_rebuild_report.md",
+      "v37_update": "A3/A4 scope removed (superseded); gap now only affects A6"
+    }
+  },
+  "external_eval_protocol": {
+    "report": "C:/EpiPrev/results/external_eval_protocol_draft.md",
+    "inventory": "C:/EpiPrev/results/external_validation_inventory.md",
+    "hard_rules": [
+      "D2: 预测值不得用于制造自己的评估标签 (主文); 分位数/同比例制造标签仅限敏感性附录",
+      "不得跨物种/跨抗原空间合并成一个 headline 数字; 必须 per-source 拆分",
+      "长度分层预注册 (subset S7); 禁止 on-the-fly trim/pad; 序列按原样消费",
+      "外部集零重训零重校准 (冻结阈值迁移)"
+    ],
+    "allowed_modes_per_set": {
+      "VRC": "完整分类(冻结阈值) + topk",
+      "PV2T": "bridging-rate 对比 + topk precision",
+      "PhageScan": "排序 / topk_10pct 筛查",
+      "MyImmunity": "排序 / topk_10pct 筛查",
+      "TBprog": "Spearman / 排序 (分位标签仅附录)",
+      "SISCAPA": "Spearman / 排序 (分位标签仅附录)"
+    },
+    "pre_eval_gate_per_set": [
+      "raw 文件 md5 记入 results/ manifest",
+      "行数 + unique 肽数对照 inventory 断言",
+      "序列字母表检查 (零非标准氨基酸)",
+      "标签列语义对照源论文补充材料再确认",
+      "正类率/bridging rate 重算并回填 inventory §1 PLACEHOLDER"
+    ]
+  },
+  "cleanup_policy": {
+    "instructed_by": "教授 2026-09-11 00:12 指令原文: '原先的跑的这个环境就可以删了。我到时候到新的文件当中去接新的环境去，但是数据和其他重要的记忆这些不准删'",
+    "principle": "数据 + 记忆 = 永久保留 (NEVER DELETE); 运行环境/中间产物 = 接手人在新环境就绪后可清理",
+    "never_delete": [
+      "C:/EpiPrev/data/ (全部原始数据与处理后数据: raw/ processed/ osf_6ht43/ Dolphyn-src/ dolphyn_suppl/ splits/)",
+      "C:/PLM/models/ (PLM 权重库 40.88 GiB / 74 文件 —  40.88 GiB (实测 43,890,360,013 B) — 属数据资产)",
+      "C:/Users/TS/.cache/huggingface/hub (PLM 权重缓存 6 GB)",
+      "C:/EpiPrev/results/ (审计报告 / split_locks.json / y2 排雷报告 / 外部集 inventory+protocol / 监控基线)",
+      "C:/EpiPrev/HANDOFF.md (本接手总文档)",
+      "C:/EpiPrev/REPRO_PARAMS.json (本 JSON 参数全集)",
+      "C:/EpiPrev/REBUILD_SPEC.md (规格书)",
+      "C:/EpiPrev/code/ (23 个脚本 — 复现代码)",
+      "C:/EpiPrev/logs/ + results/logs/ (数据溯源与点火诊断证据; 含 osf_manifest.json)",
+      "C:/Users/TS/WorkBuddy/2026-09-08-01-41-53/.workbuddy/memory/*.md (工作区记忆)",
+      "C:/Users/TS/.workbuddy/MEMORY.md (用户级记忆)"
+    ],
+    "deletable_after_new_env_ready": [
+      "C:/Users/TS/.conda/envs/plm_master/ (仅当新环境已具备: torch 2.11+cu128 / esm SDK / safetensors / sitecustomize 路由补丁)",
+      "C:/EpiPrev/gpuq/gpuq-runtime/ (调度器运行时 logs/checkpoints/state 残留)",
+      "C:/EpiPrev/gpuq/chain.lock.stale_* (stale 锁)",
+      "C:/EpiPrev/data/smoke_*/ (CPU 冒烟临时产物)",
+      "C:/EpiPrev/code/__pycache__/",
+      "C:/EpiPrev/handoff/ (空目录, 若最终未使用)",
+      "任意 *.part / *.tmp 下载残片"
+    ],
+    "never_delete_hard": [
+      "D 盘 (坏道外接盘) 任何读写",
+      "C:/Users/TS/WorkBuddy/ 下其他项目目录 (PGPR-* / PIACE / PRODIGY 等)",
+      "C:/.conda/envs/12880 (非 env, 属教授其他 AI 工具)"
+    ],
+    "procedure": [
+      "1. 先列将被清理的完整路径清单 (含字节数/影响面)",
+      "2. 与 never_delete 清单逐条比对, 确认零交集",
+      "3. 获得确认后批量执行, 每批 <=10 项",
+      "4. 每批后复查 never_delete 清单完整性",
+      "5. 记录清理日志到 C:/EpiPrev/logs/cleanup_log.txt"
+    ]
+  },
+  "handoff_todo": [
+    "修 esm2 加载 (known_issues.IGNITE9.fix_candidates 首选 ①)",
+    "跑 --gpu-smoke 三塔断言 -> 全量 33 chunks",
+    "重建 data/splits/ 并校验四哈希",
+    "构建三外部 fasta (vrc7k/pv2t/phagescan) + 修 AUDIT-EXT P0-1/P0-2 + 加变长 smoke 用例",
+    "y2_public 处置 (B 零下载侦查优先)",
+    "补 pip freeze 快照入 results/ (审计建议, 防 env 漂移)",
+    "清理 gpuq chain.lock.stale_*",
+    "重建团队 (chief-commander + 5 队员; 重启后全员阵亡)",
+    "若使用 PEDS 官方归档版本 (zenodo.7979556) 做交叉核对, 需先核实其与 10448728 的差异 (两 DOI 均已记录)",
+    {
+      "id": "HD-DATA-VERIFY",
+      "item": "接手后第一件事：跑 code/make_data_inventory.py 确认 36 文件 0 缺失",
+      "expected": "files exists=36 missing=0",
+      "evidence": "REPRO_PARAMS.json -> on_disk_snapshot"
+    }
+  ],
+  "disk_footprint": {
+    "measured_at": "2026-09-11 00:40",
+    "evidence_tag": "measured_on_disk",
+    "disk": "磁盘 0 = C 盘 NVMe YMTC PC411-1024G (健康); D 盘为坏道外接机械盘, 零使用",
+    "items": {
+      "plm_models": {
+        "path": "C:\\PLM\\models",
+        "files": 74,
+        "bytes": 43890360013,
+        "gib": 40.88
+      },
+      "hf_hub_cache": {
+        "path": "C:\\Users\\TS\\.cache\\huggingface\\hub",
+        "files": 153,
+        "bytes": 6462458723,
+        "gib": 6.02
+      },
+      "raw_data": {
+        "path": "C:\\EpiPrev\\data\\raw",
+        "files": 253,
+        "bytes": 514469485,
+        "gib": 0.48
+      },
+      "processed_data": {
+        "path": "C:\\EpiPrev\\data\\processed",
+        "files": 4,
+        "bytes": 595980,
+        "gib": 0.0
+      },
+      "results": {
+        "path": "C:\\EpiPrev\\results",
+        "files": 56,
+        "bytes": 387159,
+        "gib": 0.0
+      },
+      "code": {
+        "path": "C:\\EpiPrev\\code",
+        "files": 45,
+        "bytes": 536080,
+        "gib": 0.0
+      },
+      "logs": {
+        "path": "C:\\EpiPrev\\logs",
+        "files": 81,
+        "bytes": 118381,
+        "gib": 0.0
+      }
+    },
+    "total_data_assets_gib": 47.37
+  },
+  "on_disk_snapshot": {
+    "generated_by_script": "C:/EpiPrev/code/make_data_inventory.py",
+    "raw_outputs": [
+      "C:/EpiPrev/logs/data_inventory.json",
+      "C:/EpiPrev/logs/data_inventory.txt"
+    ],
+    "measured_at": "2026-09-11 00:42:41",
+    "summary": {
+      "files_listed": 36,
+      "files_exists": 36,
+      "files_missing": 0,
+      "listed_bytes": 543743097,
+      "dataset_entries_checked": 23,
+      "dataset_entries_exists": 23,
+      "dataset_entries_not_in_inventory": 0
+    },
+    "selfcheck_expected_output": "OK -> C:\\EpiPrev\\logs\\data_inventory.json  /  files exists=36 missing=0  listed=518.55 MiB",
+    "note": "OSF 下载文件以 OSF 短 ID 为文件名且无扩展名，语义名见 osf_filename；映射表 C:/EpiPrev/logs/osf_names.txt",
+    "files": [
+      {
+        "label": "训练集·手工特征表 556维",
+        "expected_source": "GitHub kepsi/Dolphyn",
+        "path": "C:\\EpiPrev\\data\\raw\\Dolphyn-src\\Dolphyn-main\\dolphyn\\trainingdata\\peds_features_15mer.csv",
+        "status": "EXISTS",
+        "bytes": 3988376,
+        "mtime": "2024-01-01 04:39:26",
+        "lines": 3457,
+        "md5": "9a4f8922bee6c392d715b4f57c989074"
+      },
+      {
+        "label": "训练集·标签表 y1",
+        "expected_source": "GitHub kepsi/Dolphyn",
+        "path": "C:\\EpiPrev\\data\\raw\\Dolphyn-src\\Dolphyn-main\\dolphyn\\trainingdata\\peds_labels_15mer.csv",
+        "status": "EXISTS",
+        "bytes": 171205,
+        "mtime": "2024-01-01 04:39:26",
+        "lines": 3457,
+        "md5": "c5648d104e2f61105508ae35074d8215"
+      },
+      {
+        "label": "训练集·序列大表 87MB",
+        "expected_source": "Zenodo 10448728",
+        "path": "C:\\EpiPrev\\data\\raw\\hfc_pubEpitopes.csv",
+        "status": "EXISTS",
+        "bytes": 87109608,
+        "mtime": "2026-09-10 02:25:35",
+        "lines": 46071,
+        "md5": "439afa380a4c9154dc8e90a3b8514bc4"
+      },
+      {
+        "label": "训练集·fasta(unique 3433)",
+        "expected_source": "本地生成(build_fasta.py)",
+        "path": "C:\\EpiPrev\\data\\processed\\peds_15mer_unique.fasta",
+        "status": "EXISTS",
+        "bytes": 184272,
+        "mtime": "2026-09-10 02:08:06",
+        "lines": 6866,
+        "md5": "32013c00ea3dfa9635f146bae16c93eb"
+      },
+      {
+        "label": "训练集·fasta(all 3456)",
+        "expected_source": "本地生成(build_fasta.py)",
+        "path": "C:\\EpiPrev\\data\\processed\\peds_15mer_all.fasta",
+        "status": "EXISTS",
+        "bytes": 208761,
+        "mtime": "2026-09-10 02:08:06",
+        "lines": 6912,
+        "md5": "f214b3cd14552d4de4d11c79f653a0bd"
+      },
+      {
+        "label": "训练集·行→肽段映射",
+        "expected_source": "本地生成",
+        "path": "C:\\EpiPrev\\data\\processed\\row2peptide.tsv",
+        "status": "EXISTS",
+        "bytes": 201865,
+        "mtime": "2026-09-10 02:08:06",
+        "lines": 3457,
+        "md5": "bf71bb680a5a3dff9edf0708db5886f9"
+      },
+      {
+        "label": "训练集·fasta 统计",
+        "expected_source": "本地生成",
+        "path": "C:\\EpiPrev\\data\\processed\\fasta_stats.json",
+        "status": "EXISTS",
+        "bytes": 1082,
+        "mtime": "2026-09-10 02:08:06",
+        "md5": "40f093150f5366b55613529da35f6a47"
+      },
+      {
+        "label": "外部E1·VRC 反应性标签",
+        "expected_source": "GitHub kepsi/Dolphyn",
+        "path": "C:\\EpiPrev\\data\\raw\\Dolphyn-src\\Dolphyn-main\\data\\VRC_reactivity_validation.csv",
+        "status": "EXISTS",
+        "bytes": 536783,
+        "mtime": "2024-01-01 04:39:26",
+        "lines": 7227,
+        "md5": "23e93bb46f867d5e8fa83e352b019cb2"
+      },
+      {
+        "label": "外部E3·PhageScan logHFC",
+        "expected_source": "GitHub kepsi/Dolphyn",
+        "path": "C:\\EpiPrev\\data\\raw\\Dolphyn-src\\Dolphyn-main\\data\\PhageScan_peptide_logHFC.csv",
+        "status": "EXISTS",
+        "bytes": 8477045,
+        "mtime": "2024-01-01 04:39:26",
+        "lines": 48129,
+        "md5": "bfb556792b432d635b98d7535f8303a5"
+      },
+      {
+        "label": "外部E3·PhageScan 样本注解",
+        "expected_source": "GitHub kepsi/Dolphyn",
+        "path": "C:\\EpiPrev\\data\\raw\\Dolphyn-src\\Dolphyn-main\\data\\PhageScan_sampleAnnotation.csv",
+        "status": "EXISTS",
+        "bytes": 1885,
+        "mtime": "2024-01-01 04:39:26",
+        "lines": 51,
+        "md5": "7745bd04b365c36bce33ae854ec59197"
+      },
+      {
+        "label": "外部E3·PhageScan 肽注解",
+        "expected_source": "GitHub kepsi/Dolphyn",
+        "path": "C:\\EpiPrev\\data\\raw\\Dolphyn-src\\Dolphyn-main\\data\\PhageScan_PeptideAnno.tsv",
+        "status": "EXISTS",
+        "bytes": 32860303,
+        "mtime": "2024-01-01 04:39:26",
+        "lines": 48129,
+        "md5": "92ad017ba523c794b505d5601e525788"
+      },
+      {
+        "label": "外部E3·PhageScan 蛋白簇",
+        "expected_source": "GitHub kepsi/Dolphyn",
+        "path": "C:\\EpiPrev\\data\\raw\\Dolphyn-src\\Dolphyn-main\\data\\PhageScan_pilot_proteinClusterReps.faa",
+        "status": "EXISTS",
+        "bytes": 949410,
+        "mtime": "2024-01-01 04:39:26",
+        "lines": 6708,
+        "md5": "68a3c678a0a779749984155d47b34bbb"
+      },
+      {
+        "label": "外部E2·PV2Tannotation.csv",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "PV2Tannotation.csv",
+        "osf_short_id": "63e0281078a62305dd99dae1",
+        "osf_all_ids": [
+          "63e0281078a62305dd99dae1"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e0281078a62305dd99dae1",
+        "status": "EXISTS",
+        "bytes": 1669854,
+        "mtime": "2026-09-10 02:53:22",
+        "lines": 14877,
+        "md5": "6613f3b45dba67b84fbad3cabd851834"
+      },
+      {
+        "label": "外部E2·PV2T_meta.tsv",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "PV2T_meta.tsv",
+        "osf_short_id": "63e028521e968605d5b257df",
+        "osf_all_ids": [
+          "63e028521e968605d5b257df",
+          "63e028041e968605d5b25792"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e028521e968605d5b257df",
+        "status": "EXISTS",
+        "bytes": 8015139,
+        "mtime": "2026-09-10 02:51:30",
+        "lines": 15001,
+        "md5": "e6ff91307f5ec1c6e1cfede55bee2a68"
+      },
+      {
+        "label": "外部E2·PV2T_meta_with_IDs.csv",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "PV2T_meta_with_IDs.csv",
+        "osf_short_id": "63e028282781fc067c00a319",
+        "osf_all_ids": [
+          "63e028282781fc067c00a319"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e028282781fc067c00a319",
+        "status": "EXISTS",
+        "bytes": 8886646,
+        "mtime": "2026-09-10 02:53:28",
+        "lines": 15001,
+        "md5": "8923e68ed4ef707bcc7c6757482cf42c"
+      },
+      {
+        "label": "外部E2·PV2Tspecies.csv",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "PV2species.csv",
+        "osf_short_id": "63e028ee1e968605d5b258a8",
+        "osf_all_ids": [
+          "63e028ee1e968605d5b258a8",
+          "63e0283f78a62305dc99d7a4"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e028ee1e968605d5b258a8",
+        "status": "EXISTS",
+        "bytes": 2209,
+        "mtime": "2026-09-10 02:45:22",
+        "lines": 80,
+        "md5": "af48ac08527acacabc1dcb92988646ca"
+      },
+      {
+        "label": "外部E4·counts_MyImmunity",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "counts_annotated_MyImmunity.csv",
+        "osf_short_id": "63e0291a2781fc06850094f7",
+        "osf_all_ids": [
+          "63e0291a2781fc06850094f7"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e0291a2781fc06850094f7",
+        "status": "EXISTS",
+        "bytes": 60197316,
+        "mtime": "2026-09-10 02:49:28",
+        "lines": 244001,
+        "md5": "c6ec059808878f57cf5fc58f0e460816"
+      },
+      {
+        "label": "外部E4·scores_MyImmunity",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "scores_MyImmunity.csv",
+        "osf_short_id": "63e029386946a006067a3f59",
+        "osf_all_ids": [
+          "63e029386946a006067a3f59"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e029386946a006067a3f59",
+        "status": "EXISTS",
+        "bytes": 107396589,
+        "mtime": "2026-09-10 02:50:30",
+        "lines": 244001,
+        "md5": "6f1513cec86b0cbf11afeae04ff5dd0a"
+      },
+      {
+        "label": "外部E5·counts_TBprog",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "counts_annotated_TBprog.csv",
+        "osf_short_id": "63e0297278a62305dc99d911",
+        "osf_all_ids": [
+          "63e0297278a62305dc99d911"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e0297278a62305dc99d911",
+        "status": "EXISTS",
+        "bytes": 19973841,
+        "mtime": "2026-09-10 02:50:42",
+        "lines": 14877,
+        "md5": "b99fcd3869e12a250c6aee93faa7ad2a"
+      },
+      {
+        "label": "外部E5·Zscores_TBprog",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "Zscores_TBprog.tsv",
+        "osf_short_id": "63e0298578a62305dd99dd78",
+        "osf_all_ids": [
+          "63e0298578a62305dd99dd78"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e0298578a62305dd99dd78",
+        "status": "EXISTS",
+        "bytes": 50697110,
+        "mtime": "2026-09-10 02:51:06",
+        "lines": 14877,
+        "md5": "4b72b245e38c44ee38919b1f8194585e"
+      },
+      {
+        "label": "外部E6·Zscores_SISCAPA",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "Zscores_SISCAPA.tsv",
+        "osf_short_id": "63e028fe6946a005f97a44e0",
+        "osf_all_ids": [
+          "63e028fe6946a005f97a44e0"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e028fe6946a005f97a44e0",
+        "status": "EXISTS",
+        "bytes": 10065945,
+        "mtime": "2026-09-10 02:48:54",
+        "lines": 14877,
+        "md5": "b3e6d0401f86c85134aa3ac1b6a67499"
+      },
+      {
+        "label": "外部E6·counts_SISCAPA",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "counts_annotated_SISCAPA.csv",
+        "osf_short_id": "63e029077d01870674bc48b8",
+        "osf_all_ids": [
+          "63e029077d01870674bc48b8"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e029077d01870674bc48b8",
+        "status": "EXISTS",
+        "bytes": 5257489,
+        "mtime": "2026-09-10 02:49:04",
+        "lines": 14877,
+        "md5": "27537b391ba4ffcfc3abb15f3049c395"
+      },
+      {
+        "label": "辅助·PV1_annot_tax.csv",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "PV1_annot_tax.csv",
+        "osf_short_id": "63e0294e2781fc0684009508",
+        "osf_all_ids": [
+          "63e0294e2781fc0684009508"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e0294e2781fc0684009508",
+        "status": "EXISTS",
+        "bytes": 46903488,
+        "mtime": "2026-09-10 02:49:49",
+        "lines": 244001,
+        "md5": "7f2f3edf8372e4e755525f9714c689cc"
+      },
+      {
+        "label": "辅助·clinical_data.xlsx",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "clinical_data.xlsx",
+        "osf_short_id": "63e027f92781fc067b009d81",
+        "osf_all_ids": [
+          "63e027f92781fc067b009d81"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e027f92781fc067b009d81",
+        "status": "EXISTS",
+        "bytes": 17485374,
+        "mtime": "2026-09-10 02:53:07",
+        "lines": 63345,
+        "md5": "b08bcd13b52dd9504c5c2358c1982c01"
+      },
+      {
+        "label": "辅助·IEDB表位导出",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "epitope_table_export_1662584662.csv",
+        "osf_short_id": "63e027dc6946a005ff7a3e2c",
+        "osf_all_ids": [
+          "63e027dc6946a005ff7a3e2c"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e027dc6946a005ff7a3e2c",
+        "status": "EXISTS",
+        "bytes": 18732536,
+        "mtime": "2026-09-10 02:54:31",
+        "lines": 81020,
+        "md5": "1acc1f6185ad2f6b563a07ea8396f346"
+      },
+      {
+        "label": "辅助·65donorZs.csv",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "65donorZs.csv",
+        "osf_short_id": "63e027e92781fc067c00a2af",
+        "osf_all_ids": [
+          "63e027e92781fc067c00a2af"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e027e92781fc067c00a2af",
+        "status": "EXISTS",
+        "bytes": 20586216,
+        "mtime": "2026-09-10 02:54:55",
+        "lines": 14822,
+        "md5": "beb8b0b1df442270f887391316ea22bc"
+      },
+      {
+        "label": "辅助·CEtable.csv",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "CEtable.csv",
+        "osf_short_id": "63e029981e968605d6b25d5e",
+        "osf_all_ids": [
+          "63e029981e968605d6b25d5e"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e029981e968605d6b25d5e",
+        "status": "EXISTS",
+        "bytes": 1586722,
+        "mtime": "2026-09-10 02:52:19",
+        "lines": 81,
+        "md5": "3d2ae35e164fc156e4617d10f0529502"
+      },
+      {
+        "label": "辅助·ce_table_lib_iedb",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "ce_table_lib_iedb.csv",
+        "osf_short_id": "63e0284b7d01870674bc4791",
+        "osf_all_ids": [
+          "63e0284b7d01870674bc4791"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e0284b7d01870674bc4791",
+        "status": "EXISTS",
+        "bytes": 7133218,
+        "mtime": "2026-09-10 02:55:33",
+        "lines": 49820,
+        "md5": "5d7f88ab52a7b4222f0fe1e5bedd9ab6"
+      },
+      {
+        "label": "辅助·supplemental_table_2",
+        "expected_source": "OSF 6ht43",
+        "osf_filename": "supplemental_table_2.csv",
+        "osf_short_id": "63e027326946a005f97a437f",
+        "osf_all_ids": [
+          "63e027326946a005f97a437f"
+        ],
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43\\63e027326946a005f97a437f",
+        "status": "EXISTS",
+        "bytes": 2378498,
+        "mtime": "2026-09-10 02:52:50",
+        "lines": 27107,
+        "md5": "4fcbd8f00c836c9fe4ece478550e2b93"
+      },
+      {
+        "label": "划分锁 split_locks.json",
+        "expected_source": "本地生成(rebuild_split.py)",
+        "path": "C:\\EpiPrev\\results\\split_locks.json",
+        "status": "EXISTS",
+        "bytes": 296398,
+        "mtime": "2026-09-10 02:20:04",
+        "md5": "1cf723b5d52279040c9b9eafb612ba8a"
+      },
+      {
+        "label": "补充材料 MOESM1",
+        "expected_source": "Springer s41467-024-45601-8",
+        "path": "C:\\EpiPrev\\data\\raw\\dolphyn_suppl\\41467_2024_45601_MOESM1_ESM.pdf",
+        "status": "EXISTS",
+        "bytes": 2828722,
+        "mtime": "2026-09-10 02:31:45",
+        "md5": "e5d33fb6cfcb20691be5af5fb3d73ed4"
+      },
+      {
+        "label": "补充材料 MOESM2",
+        "expected_source": "Springer s41467-024-45601-8",
+        "path": "C:\\EpiPrev\\data\\raw\\dolphyn_suppl\\41467_2024_45601_MOESM2_ESM.pdf",
+        "status": "EXISTS",
+        "bytes": 429806,
+        "mtime": "2026-09-10 02:31:48",
+        "md5": "7d74498bfedbf844beaca1dfd6b8bc0a"
+      },
+      {
+        "label": "补充材料 MOESM3",
+        "expected_source": "Springer s41467-024-45601-8",
+        "path": "C:\\EpiPrev\\data\\raw\\dolphyn_suppl\\41467_2024_45601_MOESM3_ESM.pdf",
+        "status": "EXISTS",
+        "bytes": 257986,
+        "mtime": "2026-09-10 02:31:51",
+        "md5": "d392db231ba77ae1739ed629d3970662"
+      },
+      {
+        "label": "补充材料 MOESM4(SourceData)",
+        "expected_source": "Springer s41467-024-45601-8",
+        "path": "C:\\EpiPrev\\data\\raw\\dolphyn_suppl\\41467_2024_45601_MOESM4_ESM.zip",
+        "status": "EXISTS",
+        "bytes": 1077817,
+        "mtime": "2026-09-10 02:31:54",
+        "md5": "2f299e77119ef117d9ca8c29fecc35bf"
+      },
+      {
+        "label": "GitHub 源码包 zip",
+        "expected_source": "GitHub codeload 直下",
+        "path": "C:\\EpiPrev\\data\\raw\\Dolphyn-main.zip",
+        "status": "EXISTS",
+        "bytes": 17188887,
+        "mtime": "2026-09-10 01:42:43",
+        "md5": "15bbb2f3456f2965591229ab8f296fdd"
+      },
+      {
+        "label": "Zenodo record 元数据",
+        "expected_source": "Zenodo API",
+        "path": "C:\\EpiPrev\\data\\raw\\zenodo_10448728.json",
+        "status": "EXISTS",
+        "bytes": 4696,
+        "mtime": "2026-09-10 02:25:00",
+        "md5": "c403b8e4b32cdd35a368081140ee8192"
+      }
+    ],
+    "directories": [
+      {
+        "label": "GitHub 源码解压目录",
+        "path": "C:\\EpiPrev\\data\\raw\\Dolphyn-src",
+        "status": "EXISTS",
+        "files": 74,
+        "bytes": 82244865
+      },
+      {
+        "label": "OSF 6ht43 全量目录(103文件)",
+        "path": "C:\\EpiPrev\\data\\raw\\osf_6ht43",
+        "status": "EXISTS",
+        "files": 103,
+        "bytes": 404539501
+      },
+      {
+        "label": "Springer 补充材料目录",
+        "path": "C:\\EpiPrev\\data\\raw\\dolphyn_suppl",
+        "status": "EXISTS",
+        "files": 35,
+        "bytes": 9918519
+      },
+      {
+        "label": "处理后数据目录",
+        "path": "C:\\EpiPrev\\data\\processed",
+        "status": "EXISTS",
+        "files": 4,
+        "bytes": 595980
+      },
+      {
+        "label": "外部集 fasta 目录(待建)",
+        "path": "C:\\EpiPrev\\data\\external",
+        "status": "EXISTS",
+        "files": 0,
+        "bytes": 0
+      },
+      {
+        "label": "split 产物目录(待建)",
+        "path": "C:\\EpiPrev\\data\\splits",
+        "status": "EXISTS",
+        "files": 0,
+        "bytes": 0
+      },
+      {
+        "label": "内部嵌入输出目录(待填)",
+        "path": "C:\\EpiPrev\\data\\peds_15mer\\embeddings",
+        "status": "EXISTS",
+        "files": 0,
+        "bytes": 0
+      },
+      {
+        "label": "外部集嵌入目录",
+        "path": "C:\\EpiPrev\\data\\embeddings_external",
+        "status": "EXISTS",
+        "files": 3,
+        "bytes": 246527
+      },
+      {
+        "label": "PLM 权重库 C:/PLM/models",
+        "path": "C:\\PLM\\models",
+        "status": "EXISTS",
+        "files": 74,
+        "bytes": 43890360013
+      },
+      {
+        "label": "  └ esm2_3B",
+        "path": "C:\\PLM\\models\\esm2_3B",
+        "status": "EXISTS",
+        "files": 8,
+        "bytes": 17037357137
+      },
+      {
+        "label": "  └ esm2_650M",
+        "path": "C:\\PLM\\models\\esm2_650M",
+        "status": "EXISTS",
+        "files": 5,
+        "bytes": 2609507429
+      },
+      {
+        "label": "  └ esm2_650M_2",
+        "path": "C:\\PLM\\models\\esm2_650M_2",
+        "status": "EXISTS",
+        "files": 4,
+        "bytes": 2609507338
+      },
+      {
+        "label": "  └ esm3_sm",
+        "path": "C:\\PLM\\models\\esm3_sm",
+        "status": "EXISTS",
+        "files": 12,
+        "bytes": 5489386707
+      },
+      {
+        "label": "  └ esmc_6B",
+        "path": "C:\\PLM\\models\\esmc_6B",
+        "status": "EXISTS",
+        "files": 16,
+        "bytes": 74930
+      },
+      {
+        "label": "  └ prot_bert",
+        "path": "C:\\PLM\\models\\prot_bert",
+        "status": "EXISTS",
+        "files": 6,
+        "bytes": 1684062029
+      },
+      {
+        "label": "  └ ankh_base",
+        "path": "C:\\PLM\\models\\ankh_base",
+        "status": "EXISTS",
+        "files": 5,
+        "bytes": 2946104124
+      },
+      {
+        "label": "  └ biobert_protein",
+        "path": "C:\\PLM\\models\\biobert_protein",
+        "status": "EXISTS",
+        "files": 0,
+        "bytes": 0
+      },
+      {
+        "label": "  └ prot_t5_xl",
+        "path": "C:\\PLM\\models\\prot_t5_xl",
+        "status": "EXISTS",
+        "files": 17,
+        "bytes": 11514360318
+      },
+      {
+        "label": "  └ protgpt2",
+        "path": "C:\\PLM\\models\\protgpt2",
+        "status": "EXISTS",
+        "files": 0,
+        "bytes": 0
+      },
+      {
+        "label": "HF 权重缓存",
+        "path": "C:\\Users\\TS\\.cache\\huggingface\\hub",
+        "status": "EXISTS",
+        "files": 153,
+        "bytes": 6462458723
+      },
+      {
+        "label": "results 结果/审计目录",
+        "path": "C:\\EpiPrev\\results",
+        "status": "EXISTS",
+        "files": 56,
+        "bytes": 387159
+      },
+      {
+        "label": "code 代码目录",
+        "path": "C:\\EpiPrev\\code",
+        "status": "EXISTS",
+        "files": 45,
+        "bytes": 536080
+      },
+      {
+        "label": "logs 证据目录",
+        "path": "C:\\EpiPrev\\logs",
+        "status": "EXISTS",
+        "files": 81,
+        "bytes": 118381
+      },
+      {
+        "label": "gpuq 调度目录",
+        "path": "C:\\EpiPrev\\gpuq",
+        "status": "EXISTS",
+        "files": 5,
+        "bytes": 6440
+      }
+    ]
+  },
+  "download_commands": {
+    "rule": "零下载铁律的例外：仅在数据丢失时重下；重下后必须核对 bytes + md5",
+    "expected_bytes": {
+      "Dolphyn-main.zip": 17188887,
+      "hfc_pubEpitopes.csv": 87109608,
+      "PV2Tannotation.csv": 1669854,
+      "PV2T_meta.tsv": 8015139,
+      "counts_annotated_MyImmunity.csv": 60197316,
+      "scores_MyImmunity.csv": 107396589,
+      "counts_annotated_TBprog.csv": 19973841,
+      "Zscores_TBprog.tsv": 50697110,
+      "Zscores_SISCAPA.tsv": 10065945,
+      "counts_annotated_SISCAPA.csv": 5257489,
+      "hfc_pubEpitopes_md5": "439afa380a4c9154dc8e90a3b8514bc4"
+    },
+    "steps": [
+      {
+        "step": 1,
+        "what": "训练集 + E1 VRC + E3 PhageScan（GitHub 源码包）",
+        "commands": [
+          "mkdir -p /c/EpiPrev/data/raw && cd /c/EpiPrev/data/raw",
+          "curl -L -o Dolphyn-main.zip https://codeload.github.com/kepsi/Dolphyn/zip/refs/heads/main",
+          "unzip -q Dolphyn-main.zip -d Dolphyn-src-tmp && mv Dolphyn-src-tmp/Dolphyn-main Dolphyn-src"
+        ],
+        "expected": "Dolphyn-main.zip = 17,188,887 B"
+      },
+      {
+        "step": 2,
+        "what": "训练集序列大表（Zenodo 10448728，本项目实测源）",
+        "commands": [
+          "curl -L -o hfc_pubEpitopes.csv \"https://zenodo.org/records/10448728/files/hfc_pubEpitopes.csv?download=1\""
+        ],
+        "expected": "87,109,608 B；md5 439afa380a4c9154dc8e90a3b8514bc4",
+        "note": "官方归档为 zenodo.7979556（探测失败未用）；版本关系见 citations.data_archives"
+      },
+      {
+        "step": 3,
+        "what": "外部集 E2/E4/E5/E6（OSF 6ht43，103 文件）",
+        "commands": [
+          "curl -s \"https://api.osf.io/v2/nodes/6ht43/files/osfstorage/?page%5Bsize%5D=100\" -o osf_page1.json",
+          "mkdir -p osf_6ht43 && cd osf_6ht43",
+          "curl -L -o 63e0281078a62305dd99dae1 \"https://osf.io/download/63e0281078a62305dd99dae1/\""
+        ],
+        "expected": "合计 404,539,501 B；短 ID -> 语义名映射见 C:/EpiPrev/logs/osf_names.txt"
+      },
+      {
+        "step": 4,
+        "what": "论文补充材料 MOESM1-4（Springer）",
+        "commands": [
+          "curl -L -o MOESM1 \"https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-45601-8/MediaObjects/41467_2024_45601_MOESM1_ESM.pdf\"",
+          "curl -L -o MOESM4 \"https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-024-45601-8/MediaObjects/41467_2024_45601_MOESM4_ESM.zip\""
+        ],
+        "expected": "2,828,722 / 429,806 / 257,986 / 1,077,817 B"
+      },
+      {
+        "step": 5,
+        "what": "重下后核对",
+        "commands": [
+          "C:/Users/TS/.conda/envs/plm_master/python.exe C:/EpiPrev/code/make_data_inventory.py"
+        ],
+        "expected": "files exists=36 missing=0  listed=518.55 MiB"
+      }
+    ]
+  }
+}

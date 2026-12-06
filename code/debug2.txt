@@ -1,0 +1,10 @@
+body_fixed size: 58523
+main.tex size: 52723
+body has neural tangent: False
+body has lottery ticket: False
+body has Wolynes: False
+discussion length: 19651 chars
+discussion cites: 56
+conclusion cites: 7
+main.tex cites: 72
+main has input: False

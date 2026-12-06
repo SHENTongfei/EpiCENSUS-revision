@@ -1,0 +1,10 @@
+Total citep: 151
+Unique keys: 136
+Refs: 54
+Equations: 12
+Invalid: 0
+  Introduction: citep=28, ref=0
+  Results: citep=12, ref=52
+  Discussion: citep=91, ref=1
+  Materials and methods: citep=13, ref=1
+  Conclusion: citep=7, ref=0

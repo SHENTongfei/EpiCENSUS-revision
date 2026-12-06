@@ -1,0 +1,11 @@
+{
+ "grouped_trained_hfc_tower_profile": {
+  "prot_t5_xl": 0.15854362836496516,
+  "esm2_650M": 0.18505569365274396,
+  "esm2_150M": 0.09303127579810234,
+  "esm2_35M": 0.07044763327373008,
+  "ankh_base": 0.12074107730660974,
+  "esm2_3B": 0.3721806916038487
+ },
+ "note": "hfc attribution with segment-grouped-trained net (replaces row-split-trained)"
+}

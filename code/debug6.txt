@@ -1,0 +1,11 @@
+neural tangent: in Discussion at pos 29049
+Wolynes: in Discussion at pos 29411
+Avsec: in Discussion at pos 30979
+Intro: 27 cites
+Results: 13 cites
+Discussion: 41 cites
+Methods: 22 cites
+Conclusion: 3 cites
+Discussion geometry. at pos 2317
+Disc after geometry (300 chars):  under mild fine-tuning---is consistent with neural tangent kernel theory (Jacot et al., 2020) and recent work on lottery ticket hypotheses in transformer architectures (Evans et al., 2023). The predictive framework builds on a long tradition connecting molecular properties to population outcomes. E
+Total cites: 106

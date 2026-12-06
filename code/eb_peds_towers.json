@@ -1,0 +1,17 @@
+{
+  "_comment": "EB config for EpiPrev peds 15-mer additional PLM towers (fusion expansion). CPU mode (PIACE holds GPU). Output embeddings.npz per tower, ID-aligned to peds_15mer_unique.fasta.",
+  "python": "C:/Users/TS/.conda/envs/EpiPrev/python.exe",
+  "output_root": "C:/EpiPrev/data/peds_15mer/eb_embeddings",
+  "towers": {
+    "esm2_150M": {"kind": "esm",  "dim": 640,  "heads": 20, "weight": "C:/Users/TS/.cache/huggingface/hub/models--facebook--esm2_t30_150M_UR50D/snapshots/main", "dtype": "float16"},
+    "esm2_35M":  {"kind": "esm",  "dim": 480,  "heads": 20, "weight": "C:/Users/TS/.cache/huggingface/hub/models--facebook--esm2_t12_35M_UR50D/snapshots/main", "dtype": "float16"},
+    "esm2_8M":   {"kind": "esm",  "dim": 320,  "heads": 20, "weight": "C:/Users/TS/.cache/huggingface/hub/models--facebook--esm2_t6_8M_UR50D/snapshots/main", "dtype": "float16"},
+    "esm2_650M": {"kind": "esm",  "dim": 1280, "heads": 20, "weight": "C:/PLM/models/esm2_650M", "dtype": "float16"},
+    "prot_bert": {"kind": "bert", "dim": 1024, "heads": 16, "weight": "C:/PLM/models/prot_bert", "dtype": "float16"},
+    "ankh_base": {"kind": "ankh", "dim": 768,  "heads": 12, "weight": "C:/PLM/models/ankh_base", "dtype": "bfloat16"},
+    "prot_t5_xl":{"kind": "t5",   "dim": 1024, "heads": 16, "weight": "C:/PLM/models/prot_t5_xl", "dtype": "bfloat16"}
+  },
+  "datasets": {
+    "peds": {"type": "fasta", "path": "C:/EpiPrev/data/processed/peds_15mer_unique.fasta", "expected_rows": 3433}
+  }
+}

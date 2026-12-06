@@ -1,0 +1,12 @@
+{
+  "_comment": "EB config: mixed-length PEDS (15-45mer) for length-robust internal training. CPU.",
+  "python": "C:/Users/TS/.conda/envs/EpiPrev/python.exe",
+  "output_root": "C:/EpiPrev/data/peds_15mer/multilen_embeddings",
+  "towers": {
+    "ankh_base": {"kind": "ankh", "dim": 768,  "heads": 12, "weight": "C:/PLM/models/ankh_base", "dtype": "bfloat16"},
+    "esm2_650M":{"kind": "esm",  "dim": 1280, "heads": 20, "weight": "C:/PLM/models/esm2_650M", "dtype": "float16"}
+  },
+  "datasets": {
+    "multilen": {"type": "fasta", "path": "C:/EpiPrev/data/processed/peds_multilen_unique.fasta", "expected_rows": 16525}
+  }
+}

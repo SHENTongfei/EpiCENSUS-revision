@@ -1,0 +1,12 @@
+{
+  "_comment": "EB config: VRC external 50-mer peptides, winning towers ankh + esm2_650M (CPU, PIACE holds GPU).",
+  "python": "C:/Users/TS/.conda/envs/EpiPrev/python.exe",
+  "output_root": "C:/EpiPrev/data/external/vrc7k/embeddings",
+  "towers": {
+    "ankh_base": {"kind": "ankh", "dim": 768,  "heads": 12, "weight": "C:/PLM/models/ankh_base", "dtype": "bfloat16"},
+    "esm2_650M":{"kind": "esm",  "dim": 1280, "heads": 20, "weight": "C:/PLM/models/esm2_650M", "dtype": "float16"}
+  },
+  "datasets": {
+    "vrc": {"type": "fasta", "path": "C:/EpiPrev/data/external/vrc7k/vrc7k.fasta", "expected_rows": 7226}
+  }
+}

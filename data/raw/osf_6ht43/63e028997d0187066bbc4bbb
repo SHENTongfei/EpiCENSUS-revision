@@ -1,0 +1,46 @@
+source(file.path(WD,"functions", "loadTBprogData.R"))
+source(file.path(WD,"functions", "runPSEA.R"))
+source(file.path(WD,"functions", "MaxDeltabySpline.R"))
+
+###identify all consecutive pairs
+allpairs=mat.or.vec(0,2)
+donors=unique(substring(colnames(data),1,7))[startsWith(unique(substring(colnames(data),1,7)),"X")]
+for (donor in donors){
+T1=paste0(donor,"_D000.Pro_PV2T")
+T2=paste0(donor,"_D180.Pro_PV2T")
+T3=paste0(donor,"_D360.Pro_PV2T")
+T4=paste0(donor,"_D540.Pro_PV2T")
+existing=c(T1,T2,T3,T4)[which(c(T1,T2,T3,T4) %in% colnames(data))]
+if (length(existing)>1){allpairs=rbind(allpairs,matrix(unlist(lapply(1:(length(existing)-1),function(X) c(existing[X],existing[X+1]))),ncol=2,byrow=TRUE))}}
+
+##run PSEA
+thresh=0.75; minES=0; Pthresh=0.05; enrichmentMetric="NES"; pMetric="p.adjust"
+Ptable=mat.or.vec(nrow(S),nrow(allpairs));colnames(Ptable)=apply(allpairs,1,paste,collapse="_");row.names(Ptable)=S[,2]
+EStable=CEtable=maxDtable=minDtable=maxMaxtable=Ptable
+
+print(paste0("Pairs analyzed (of ",nrow(allpairs),"):"))
+for (paircounter in 1:nrow(allpairs)){
+
+###fit spline
+maxDelta=MaxDeltabySpline(allpairs[paircounter,1],allpairs[paircounter,2])
+maxZ=maxDelta[[1]];deltaZ=maxDelta[[2]];SSx=maxDelta[[3]];SSy=maxDelta[[4]]
+maxDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(deltaZ[which(input$annot==X)])))
+minDtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) min(deltaZ[which(input$annot==X)])))
+maxMaxtable[,paircounter]=unlist(lapply(row.names(maxDtable), function(X) max(maxZ[which(input$annot==X)])))
+
+###runPSEA
+outtable=runPSEA(maxZ,deltaZ,threshold=thresh)
+if (nrow(outtable)>0){
+	EStable[match(outtable[,"ID"],row.names(EStable)),paircounter]=outtable[,enrichmentMetric]
+	Ptable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=-log(outtable[,pMetric],10)
+	CEtable[match(outtable[,"ID"],row.names(Ptable)),paircounter]=outtable[,"core_enrichment"]}
+
+cat(paste0("..",paircounter))}
+
+###write outputs
+write.csv(EStable,file.path(WD,"data", "TBprog", "PSEAtables", "EStable.csv"),quote=F)
+write.csv(Ptable,file.path(WD,"data", "TBprog", "PSEAtables", "Ptable.csv"),quote=F)
+write.csv(CEtable,file.path(WD,"data", "TBprog", "PSEAtables", "CEtable.csv"),quote=F)
+write.csv(maxDtable,file.path(WD,"data", "TBprog", "PSEAtables", "maxDtable.csv"),quote=F)
+write.csv(minDtable,file.path(WD,"data", "TBprog", "PSEAtables", "minDtable.csv"),quote=F)
+write.csv(maxMaxtable,file.path(WD,"data", "TBprog", "PSEAtables", "maxMaxtable.csv"),quote=F)

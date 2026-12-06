@@ -1,0 +1,40 @@
+[
+  {
+    "tag": "internal_binary",
+    "AUROC": 0.9844118071173258,
+    "std": 0.0012175584086768659
+  },
+  {
+    "tag": "internal_regression",
+    "rho": 0.8212031817465343,
+    "std": 0.005985518919450348
+  },
+  {
+    "tag": "VRC_binary_20%FT",
+    "AUROC": 0.6788561849832486,
+    "MCC": 1403182.0
+  },
+  {
+    "tag": "MyImm_binary_20%FT",
+    "AUROC": 0.8281181355079698,
+    "MCC": 11743200.0
+  },
+  {
+    "tag": "VRC_regression",
+    "rho": 0.2845142838959009,
+    "AUROC": 0.6401436229926143
+  },
+  {
+    "tag": "MyImm_regression",
+    "rho": 0.6484730609562389,
+    "AUROC": 0.773965913340547
+  },
+  {
+    "tag": "ridge_binary_VRC",
+    "AUROC": 0.5297174253903617
+  },
+  {
+    "tag": "ridge_binary_MyImm",
+    "AUROC": 0.41164876845110354
+  }
+]

@@ -1,0 +1,17 @@
+=== probe_0910_0356 network re-probe ===
+--- ports ---
+port 1099 : OPEN
+port 10807 : closed
+--- via 1099 ---
+https://www.baidu.com            -> 200 t=1.643001s
+https://zenodo.org               -> 000 t=10.010499s
+https://link.springer.com        -> 000 t=10.014607s
+https://osf.io                   -> 000 t=10.002928s
+https://github.com               -> 200 t=0.898906s
+https://huggingface.co           -> 000 t=10.012828s
+--- direct (noproxy) ---
+https://zenodo.org               -> 000 t=0.034959s
+https://link.springer.com        -> 303 t=1.349196s
+https://osf.io                   -> 200 t=1.058277s
+https://github.com               -> 200 t=0.550804s
+https://huggingface.co           -> 000 t=10.012883s

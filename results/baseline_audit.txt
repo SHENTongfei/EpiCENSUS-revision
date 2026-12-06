@@ -1,0 +1,36 @@
+=== MHCFlurry_hfc (baseline_mhcflurry.json) ===
+  vrc: AUROC=0.5592 MCC=0.0814 rho=0.1443  (MHCFlurry_vrc(80%held,zero-shot))
+  myimm: AUROC=0.5792 MCC=0.1017 rho=0.1871  (MHCFlurry_myimm(80%held,zero-shot))
+  hfc: AUROC=0.4749 MCC=0.0107 rho=-0.0645  (MHCFlurry_hfc(internal,zero-shot))
+
+=== MHCFlurry_vrc2 (baseline_mhcflurry_vrc2.json) ===
+  MHCFlurry_vrc2: AUROC=0.4149 MCC=-0.0619 rho=-0.1612  ()
+
+=== BepiPred3 (baseline_bepipred3.json) ===
+  hfc_raw: AUROC=0.4864 MCC=-0.0001 rho=-0.0023  (BP3_hfc(internal,zero-shot))
+  hfc_lin: AUROC=0.4974 MCC=0.0178 rho=0.0125  (BP3linear_hfc(internal,zero-shot))
+  vrc_raw: AUROC=0.4269 MCC=-0.0458 rho=-0.1225  (BP3_VRC(80%held,zero-shot))
+  vrc_lin: AUROC=0.4280 MCC=-0.0446 rho=-0.1197  (BP3linear_VRC(80%held))
+  myimm_raw: AUROC=0.3440 MCC=-0.1393 rho=-0.3341  (BP3_MyImm(80%held,zero-shot))
+  myimm_lin: AUROC=0.3436 MCC=-0.1364 rho=-0.3351  (BP3linear_MyImm(80%held))
+
+=== DolphynRF (baseline_dolphyn_rf.json) ===
+  DolphynRF_grouped: AUROC=0.8295 MCC=0.4340 rho=0.5098  ()
+
+=== BaselinesVRC2 (baselines_vrc2.json) ===
+  classical_Ridge: AUROC=0.7475 MCC=0.3432 rho=0.4589  (Ridge_vrc2)
+  classical_LogReg_L2: AUROC=0.7523 MCC=0.3432 rho=0.4684  (LogReg_L2_vrc2)
+  classical_RandomForest: AUROC=0.8306 MCC=0.4623 rho=0.5274  (RandomForest_vrc2)
+  classical_SVM_RBF: AUROC=0.7928 MCC=0.3883 rho=0.4773  (SVM_RBF_vrc2)
+  classical_HistGradBoost: AUROC=0.7858 MCC=0.3704 rho=0.4968  (HistGradBoost_vrc2)
+  classical_KNN_k15: AUROC=0.7521 MCC=0.3350 rho=0.4119  (KNN_k15_vrc2)
+  classical_MLP_sk: AUROC=0.7829 MCC=0.3828 rho=0.4231  (MLP_sk_vrc2)
+  classical_GaussianNB: AUROC=0.7130 MCC=0.2705 rho=0.4092  (GaussianNB_vrc2)
+  BP3_vrc2: AUROC=0.6295 MCC=0.1572 rho=0.2905  (BP3_vrc2)
+
+=== UnifiedV2 (unified_baselines_v2.json) ===
+Traceback (most recent call last):
+  File "C:\EpiPrev\code\audit_baselines.py", line 31, in <module>
+    print('  %s: AUROC=%.4f MCC=%.4f rho=%.4f  (%s)' % (k, auc, mcc, rho, tag))
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+TypeError: must be real number, not str

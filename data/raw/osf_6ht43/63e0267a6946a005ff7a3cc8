@@ -1,0 +1,939 @@
+percentages
+countedpositions
+cor.test(1:5,5:1)
+cor.test(1:5,5:1)$p.value
+cor.test(1:5,5:1,method="spearman")$p.value
+cor.test(1:10,10:1,method="spearman")$p.value
+cor.test(1:7,7:1,method="spearman")$p.value
+cor.test(1:7,8:2,method="spearman")$p.value
+cor.test(1:7,8:2,method="spearman")$cor
+cor.test(1:7,8:2,method="spearman")
+cor.test(1:7,8:2,method="spearman")[1]
+cor.test(1:7,8:2,method="spearman")[5]
+cor.test(1:7,8:2,method="spearman")[4]
+cor.test(1:7,8:2,method="spearman")$rho
+cor.test(1:7,8:2,method="spearman")[4]
+cor.test(1:7,8:2,method="spearman")[4];cor.test(1:7,8:2,method="spearman")$p
+cor.test(1:7,8:2,method="spearman")[4];cor.test(1:7,8:2,method="spearman")$p-value
+cor.test(1:7,8:2,method="spearman")[4];cor.test(1:7,8:2,method="spearman")$p.value
+cor.test(sample(1:5),sample(1:5),method="spearman")[4];cor.test(1:7,8:2,method="spearman")$p.value
+X=sample(1:5),Y=sample(1:5);cor.test(X,Y,method="spearman")[4];cor.test(X,Y,method="spearman")$p.value
+X=sample(1:5);Y=sample(1:5);cor.test(X,Y,method="spearman")[4];cor.test(X,Y,method="spearman")$p.value
+X=sample(1:5);Y=sample(1:5)cor.test(X,Y,method="spearman")[4];cor.test(X,Y,method="spearman")$p.value
+X=sample(1:5);Y=sample(1:5)#
+cor.test(X,Y,method="spearman")[4]#
+cor.test(X,Y,method="spearman")$p.value
+##############################SEASONALITY###############################
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogGlobalData.R")#
+S=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotations/PV2species.csv",head=F)#
+CD=read.csv("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/clinical/collectionDates.csv",head=T)
+S
+ESbyPtable
+max(ESbyPtable)
+unlist(ESbyPtable)
+which(unlist(ESbyPtable)>0)
+length(which(unlist(ESbyPtable)>0))
+length(which(unlist(ESbyPtable)<0))
+509+432
+Spositives=S[match(names(eventsPerVirus[which(eventsPerVirus>0)]),S[,1]),]
+Spositives
+out=mat.or.vec(nrow(Spositives),7)#
+#
+for (n in 1:nrow(Spositives)){#
+focalvirus=Spositives[n,2]#
+I1count=length(which(ESbyPtable[as.character(focalvirus),I1cols]<(0)))#
+I2count=length(which(ESbyPtable[as.character(focalvirus),I2cols]>(0)))#
+I3count=length(which(ESbyPtable[as.character(focalvirus),I3cols]>(0)))#
+I4count=length(which(ESbyPtable[as.character(focalvirus),I4cols]>(0)))#
+#
+totalevents=sum(I1count,I2count,I3count,I4count)#
+maxevents=max(I1count,I2count,I3count,I4count)#
+Ntrials=500000;if(focalvirus==11320){Ntrials=20000000}#
+P=(length(which(apply(rmultinom(Ntrials,totalevents,c(0.25,0.25,0.25,0.25)),2,max)>=maxevents)))/Ntrials#
+out[n,c(1:3,5:6)]=cbind(focalvirus,round(-log(P,10),2),which.max(c(I1count,I2count,I3count,I4count)),totalevents,maxevents)#
+cat(paste0("..",n))}#
+colnames(out)=c("Species","log10P","Interval","Interval_nudged","total events","max events","log10Padj")#
+out[,"Interval_nudged"]=as.numeric(out[,"Interval"])+(sample(1:2000)[1:nrow(out)]/8000)-(1/8)
+which(ESbyPtable!0)
+which(ESbyPtable!=0)
+length(which(ESbyPtable!=0)_
+length(which(ESbyPtable!=0))
+##############################SUB-SPECIES##########################
+library(stringr)#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogData.R")#
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogGlobalData.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/fetchUniprot.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/runMSA.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/getkmers.R")
+ESbyPtable
+which(ESbyPtable>0)
+which(ESbyPtable<0)
+#######Figure 2a########
+#
+library(gplots)#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogData.R")#
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogGlobalData.R")#
+S=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotations/PV2species.csv",head=F)#
+#
+plottype="1interval"#
+#
+pdf("/Users/jaltin/Desktop/Fig2aHeatmap.pdf",10,7)#
+#
+if(plottype=="3interval"){#
+toplot=ESbyPtable[union(which(apply(ESbyPtable,1,max)>0),which(apply(ESbyPtable,1,min)<0)),]#
+decreasingDonorlist=substring(names(eventSums)[order(eventSums,decreasing=TRUE)],1,7)#
+colOrder=unlist(lapply(decreasingDonorlist,function(X) grep(X,colnames(toplot))))#
+toplotordered=as.matrix(toplot[order(-apply(toplot,1,function(X) length(which(X>0)))),colOrder])#
+colsep=c(0,cumsum(count(substring(colnames(EStable),2,7))[order(match(count(substring(colnames(EStable),2,7))[,1],substring(colnames(EStable),2,7))),2]))#
+colnames(toplotordered)=gsub("X","S",substring(colnames(toplotordered),1,7))#
+row.names(toplotordered)=S[match(row.names(toplotordered),S[,2]),1]#
+heatmap.2(toplotordered,scale="none",Rowv=FALSE,Colv=FALSE,cexCol=0.7,cexRow=0.55,tracecol=NA,key=F,dendrogram="none",col=bluered(75),colsep=colsep,sepcolor="black")}#
+#
+if(plottype=="1interval"){#
+I1indeces=which(as.vector(I1events)==1)#
+I2indeces=which(as.vector(I2events)==1)#
+I3indeces=which(as.vector(I3events)==1)#
+I4indeces=which(as.vector(I4events)==1)#
+#
+multipleEvents=unique(c(I1indeces,I2indeces,I3indeces,I4indeces)[duplicated(c(I1indeces,I2indeces,I3indeces,I4indeces))])#
+#
+colorVector=rep(0,length(as.vector(ESbyPtable))/3)#
+colorVector[I1indeces]=1#
+colorVector[I2indeces]=2#
+colorVector[I3indeces]=3#
+colorVector[I4indeces]=4#
+colorVector[multipleEvents]=5#
+colorMatrix=matrix(colorVector,ncol=65,byrow=FALSE)#
+colnames(colorMatrix)=substring(colnames(I1events),1,7)#
+row.names(colorMatrix)=row.names(I1events)#
+#
+summed=apply(I1events+I2events+I3events+I4events,1,sum)#
+virusOrder=names(sort(summed[which(summed>0)],decreasing=TRUE))#
+decreasingDonorlist=substring(names(eventSums)[order(eventSums,decreasing=TRUE)],1,7)#
+toplotordered=as.matrix(colorMatrix[virusOrder,decreasingDonorlist])#
+#
+heatmap.2(toplotordered,scale="none",Rowv=FALSE,Colv=FALSE,cexCol=0.7,colsep=0:ncol(toplotordered),rowsep=0:nrow(toplotordered),sepcolor="black",cexRow=0.0001,tracecol=NA,key=F,dendrogram="none",col=c("white","#009E73","#F0E442","#D55E00","#56B4E9","black"))#
+}#
+#
+dev.off()
+log(1m2)
+log(1,2)
+log(0,2)
+toplotordered
+nrow(toplotordered)
+ncol(toplotordered)
+write.csv(toplotordered, file="/Users/jaltin/Desktop/65donorsX48species.csv",quote=F,row.names=F)
+multipleEvents
+I1indeces
+write.csv(toplotordered, file="/Users/jaltin/Desktop/65donorsX48species.csv",quote=F,row.names=1)
+write.csv(toplotordered, file="/Users/jaltin/Desktop/65donorsX48species.csv",quote=F)
+row.names(toplotordered)
+match(row.names(toplotordered),S[,2])
+S[match(row.names(toplotordered),S[,2]).1]
+S[match(row.names(toplotordered),S[,2]),1]
+write.csv(cbind(S[match(row.names(toplotordered),S[,2]),1],toplotordered), file="/Users/jaltin/Desktop/65donorsX48species.csv",quote=F)
+201*3+19+19
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogGlobalData.R")
+colnames(data)
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogData.R")#
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogGlobalData.R")#
+S=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotations/PV2species.csv",head=F)#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/spagplot.R")
+pdf("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/timeDependent/longitudinalPlots_new.pdf",30,30)#
+par(mar=c(2.5,2.5,5,2.5))#
+for (species in c("72149")){#
+	par(mfrow=c(8,9))#
+	for (subject in unique(substring(names(which(I1events[as.character(species),]+I2events[as.character(species),]+I3events[as.character(species),]+I4events[as.character(species),]>0)),1,7))){				spagplot(species,subjects)#
+		print(subject)}}#
+dev.off()
+dev.off()
+species
+subjects
+subject
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogData.R")#
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogGlobalData.R")#
+S=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotations/PV2species.csv",head=F)#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/spagplot.R")#
+pdf("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/timeDependent/longitudinalPlots_new.pdf",30,30)#
+par(mar=c(2.5,2.5,5,2.5))#
+for (species in c("72149")){#
+	par(mfrow=c(8,9))#
+	for (subject in unique(substring(names(which(I1events[as.character(species),]+I2events[as.character(species),]+I3events[as.character(species),]+I4events[as.character(species),]>0)),1,7))){				spagplot(species,subject)#
+		print(subject)}}#
+dev.off()
+species
+subject
+spagplot(species,subject)
+title=TRUE;ymax=4
+species
+subjects
+subject
+donorlist=unique(substring(colnames(ESbyPtable),1,7))
+names=lapply(donorlist,function(X) c(paste0(X,"_D000.Pro_PV2T"),paste0(X,"_D180.Pro_PV2T"),paste0(X,"_D360.Pro_PV2T"),paste0(X,"_D540.Pro_PV2T")))
+names
+Zlist=lapply(names,function(X) data[,X])#
+Slist=lapply(1:length(Zlist),function(X) splinenorm(colnames(Zlist[[X]]),indata=Zlist[[X]]))#
+names(Zlist)=donorlist;names(Slist)=donorlist
+Zlist
+class(Zlist)
+length(Zlist)
+Zlist[[1]]
+donorlist
+donorlist=unique(substring(colnames(ESbyPtable),1,7))#
+donorlist=subject#
+names=lapply(donorlist,function(X) c(paste0(X,"_D000.Pro_PV2T"),paste0(X,"_D180.Pro_PV2T"),paste0(X,"_D360.Pro_PV2T"),paste0(X,"_D540.Pro_PV2T")))#
+Zlist=lapply(names,function(X) data[,X])#
+Slist=lapply(1:length(Zlist),function(X) splinenorm(colnames(Zlist[[X]]),indata=Zlist[[X]]))#
+names(Zlist)=donorlist;names(Slist)=donorlist
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/spagplot.R")#
+pdf("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/timeDependent/longitudinalPlots_new.pdf",30,30)#
+par(mar=c(2.5,2.5,5,2.5))#
+for (species in c("72149")){#
+	par(mfrow=c(8,9))#
+	for (subject in unique(substring(names(which(I1events[as.character(species),]+I2events[as.character(species),]+I3events[as.character(species),]+I4events[as.character(species),]>0)),1,7))){				spagplot(species,subject)#
+		print(subject)}}#
+dev.off()
+S
+pdf("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/timeDependent/longitudinalPlots_new.pdf",30,30)#
+par(mar=c(2.5,2.5,5,2.5))#
+for (species in c("11320")){#
+	par(mfrow=c(8,9))#
+	for (subject in unique(substring(names(which(I1events[as.character(species),]+I2events[as.character(species),]+I3events[as.character(species),]+I4events[as.character(species),]>0)),1,7))){				spagplot(species,subject)#
+		print(subject)}}#
+dev.off()
+dev.off()
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/spagplot.R")#
+pdf("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/timeDependent/longitudinalPlots_new.pdf",30,30)#
+par(mar=c(2.5,2.5,5,2.5))#
+for (species in c("11320")){#
+	par(mfrow=c(8,9))#
+	for (subject in unique(substring(names(which(I1events[as.character(species),]+I2events[as.character(species),]+I3events[as.character(species),]+I4events[as.character(species),]>0)),1,7))){				spagplot(species,subject)#
+		print(subject)}}#
+dev.off()
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/spagplot.R")
+dev.off()
+pdf("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/timeDependent/longitudinalPlots_new.pdf",30,30)#
+par(mar=c(2.5,2.5,5,2.5))#
+for (species in c("11320")){#
+	par(mfrow=c(8,9))#
+	for (subject in unique(substring(names(which(I1events[as.character(species),]+I2events[as.character(species),]+I3events[as.character(species),]+I4events[as.character(species),]>0)),1,7))){				spagplot(species,subject)#
+		print(subject)}}#
+dev.off()
+species
+subject
+subjects=subject
+names=lapply(subjects,function(X) c(paste0(X,"_D000.Pro_PV2T"),paste0(X,"_D180.Pro_PV2T"),paste0(X,"_D360.Pro_PV2T"),paste0(X,"_D540.Pro_PV2T")))
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/spagplot.R")#
+pdf("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/timeDependent/longitudinalPlots_new.pdf",30,30)#
+par(mar=c(2.5,2.5,5,2.5))#
+for (species in c("11320")){#
+	par(mfrow=c(8,9))#
+	for (subject in unique(substring(names(which(I1events[as.character(species),]+I2events[as.character(species),]+I3events[as.character(species),]+I4events[as.character(species),]>0)),1,7))){				spagplot(species,subject)#
+		print(subject)}}#
+dev.off()
+S
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/spagplot.R")#
+pdf("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/timeDependent/longitudinalPlots_new.pdf",30,30)#
+par(mar=c(2.5,2.5,5,2.5))#
+for (species in c("11320","11041","10359")){#
+	par(mfrow=c(8,9))#
+	for (subject in unique(substring(names(which(I1events[as.character(species),]+I2events[as.character(species),]+I3events[as.character(species),]+I4events[as.character(species),]>0)),1,7))){				spagplot(species,subject)#
+		print(subject)}}#
+dev.off()
+65*4
+6*4*2
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogData.R")#
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogGlobalData.R")
+S
+library(gplots)#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogData.R")#
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogGlobalData.R")#
+S=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotations/PV2species.csv",head=F)#
+#
+plottype="1interval"
+I1events
+S
+I1events["10359",]
+max(I1events["10359",])
+sum(I1events["10359",])
+I2events["10359",]
+which(I2events["10359",]==1)
+names(which(I2events["10359",]==1))
+names(which(I3events["10359",]==1))
+names(which(I4events["10359",]==1))
+ncol(I1event)
+ncol(I1events)
+substring(names(which(I4events["10359",]==1)),2,7
+substring(names(which(I4events["10359",]==1)),2,7)
+c(substring(names(which(I2events["10359",]==1)),2,7),substring(names(which(I3events["10359",]==1)),2,7),substring(names(which(I4events["10359",]==1)),2,7))
+unique(c(substring(names(which(I2events["10359",]==1)),2,7),substring(names(which(I3events["10359",]==1)),2,7),substring(names(which(I4events["10359",]==1)),2,7)))
+pdf("/Users/jaltin/Desktop/Fig2aHeatmap.pdf",10,7)#
+#
+if(plottype=="3interval"){#
+toplot=ESbyPtable[union(which(apply(ESbyPtable,1,max)>0),which(apply(ESbyPtable,1,min)<0)),]#
+decreasingDonorlist=substring(names(eventSums)[order(eventSums,decreasing=TRUE)],1,7)#
+colOrder=unlist(lapply(decreasingDonorlist,function(X) grep(X,colnames(toplot))))#
+toplotordered=as.matrix(toplot[order(-apply(toplot,1,function(X) length(which(X>0)))),colOrder])#
+colsep=c(0,cumsum(count(substring(colnames(EStable),2,7))[order(match(count(substring(colnames(EStable),2,7))[,1],substring(colnames(EStable),2,7))),2]))#
+colnames(toplotordered)=gsub("X","S",substring(colnames(toplotordered),1,7))#
+row.names(toplotordered)=S[match(row.names(toplotordered),S[,2]),1]#
+heatmap.2(toplotordered,scale="none",Rowv=FALSE,Colv=FALSE,cexCol=0.7,cexRow=0.55,tracecol=NA,key=F,dendrogram="none",col=bluered(75),colsep=colsep,sepcolor="black")}#
+#
+if(plottype=="1interval"){#
+I1indeces=which(as.vector(I1events)==1)#
+I2indeces=which(as.vector(I2events)==1)#
+I3indeces=which(as.vector(I3events)==1)#
+I4indeces=which(as.vector(I4events)==1)#
+#
+multipleEvents=unique(c(I1indeces,I2indeces,I3indeces,I4indeces)[duplicated(c(I1indeces,I2indeces,I3indeces,I4indeces))])#
+#
+colorVector=rep(0,length(as.vector(ESbyPtable))/3)#
+colorVector[I1indeces]=1#
+colorVector[I2indeces]=2#
+colorVector[I3indeces]=3#
+colorVector[I4indeces]=4#
+colorVector[multipleEvents]=5#
+colorMatrix=matrix(colorVector,ncol=65,byrow=FALSE)#
+colnames(colorMatrix)=substring(colnames(I1events),1,7)#
+row.names(colorMatrix)=row.names(I1events)#
+#
+summed=apply(I1events+I2events+I3events+I4events,1,sum)#
+virusOrder=names(sort(summed[which(summed>0)],decreasing=TRUE))#
+decreasingDonorlist=substring(names(eventSums)[order(eventSums,decreasing=TRUE)],1,7)#
+toplotordered=as.matrix(colorMatrix[virusOrder,decreasingDonorlist])#
+#
+heatmap.2(toplotordered,scale="none",Rowv=FALSE,Colv=FALSE,cexCol=0.7,colsep=0:ncol(toplotordered),rowsep=0:nrow(toplotordered),sepcolor="black",cexRow=0.0001,tracecol=NA,key=F,dendrogram="none",col=c("white","#009E73","#F0E442","#D55E00","#56B4E9","black"))#
+}#
+#
+dev.off()#
+#
+#y-legend of Figure 2a#
+pdf("/Users/jaltin/Desktop/Fig2speciesLegend.pdf",3,5.5)#
+par(mar=c(0,0,0,0))#
+plot(1:nrow(toplotordered),col="white",axes=F);text(10,(nrow(toplotordered)-1):0,S[match(row.names(toplotordered),S[,2]),1],cex=0.6,0)#
+dev.off()#
+#
+#side barplots#
+barplot(eventsPerVirus[which(eventsPerVirus>0)])#
+barplot(eventsPerSubject)													#
+#
+#leading-edge counts#
+sort(unlist(lapply(V,function(X) str_count(X,"PV2T"))))#
+#######Figure 2bc########
+#
+#cases to highlight#
+species1="11234"; pair1=c("X070177_D180.Pro_PV2T","X070177_D360.Pro_PV2T")		#7#
+species2="10335"; pair2=c("X070200_D180.Pro_PV2T","X070200_D360.Pro_PV2T")		#11#
+species3="694003"; pair3=c("X040695_D000.Pro_PV2T","X040695_D180.Pro_PV2T")		#2#
+species4="95342"; pair4=c("X070167_D000.Pro_PV2T","X070167_D180.Pro_PV2T")		#23#
+species5="11216"; pair5=c("X070663_D180.Pro_PV2T","X070663_D360.Pro_PV2T")		#27#
+species6="11983"; pair6=c("X070157_D000.Pro_PV2T","X070157_D180.Pro_PV2T")		#46#
+#
+pdf("/Users/jaltin/Desktop/Fig2bcPlots.pdf",12,4.5)#
+#
+par(mfrow=c(2,6),mar=c(2,0.5,0.5,0.5))#
+#
+makeplot=function(A,B,species){#
+#
+order=c(which(input$annot!=species),which(input$annot==species))#
+#
+col=rep("black",nrow(data))#
+col[which(input[order,"annotation"]==species)]="red"#
+cex=rep(0.2,nrow(data))#
+cex[which(input[order,"annotation"]==species)]=1#
+#
+plot(data[order,A],data[order,B],xlim=c(-1,5),ylim=c(-1,5),pch=16,cex=cex,col=col,yaxt="n",xlab="",ylab="",cex.axis=2)#
+Axis(side=2,labels=FALSE)#
+text(-1,4.8,S[match(species,S[,2]),1],col="red",adj=0,cex=1.32)}#
+#
+makeplot(pair1[1],pair1[2],species=species1)#
+makeplot(pair2[1],pair2[2],species=species2)#
+makeplot(pair3[1],pair3[2],species=species3)#
+makeplot(pair4[1],pair4[2],species=species4)#
+makeplot(pair5[1],pair5[2],species=species5)#
+makeplot(pair6[1],pair6[2],species=species6)#
+#
+par(mar=c(2,0.5,4,0.5))#
+#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/spagplot.R")#
+counts=c(9,22,11,5,14,14)#
+for (focal in 1:6){#
+if(focal==1){subject=substring(pair1[1],1,7);species=species1}#
+if(focal==2){subject=substring(pair2[1],1,7);species=species2}#
+if(focal==3){subject=substring(pair3[1],1,7);species=species3}#
+if(focal==4){subject=substring(pair4[1],1,7);species=species4}#
+if(focal==5){subject=substring(pair5[1],1,7);species=species5}#
+if(focal==6){subject=substring(pair6[1],1,7);species=species6}#
+spagplot(species,subjects,title=FALSE,ymax=2.5)#
+text(500,2.4,counts[focal],col="black",cex=1.75)}#
+dev.off()
+#######Figure 2a########
+#
+library(gplots)#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogData.R")#
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogGlobalData.R")#
+S=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotations/PV2species.csv",head=F)#
+#
+plottype="1interval"#
+#
+pdf("/Users/jaltin/Desktop/Fig2aHeatmap.pdf",10,7)#
+#
+if(plottype=="3interval"){#
+toplot=ESbyPtable[union(which(apply(ESbyPtable,1,max)>0),which(apply(ESbyPtable,1,min)<0)),]#
+decreasingDonorlist=substring(names(eventSums)[order(eventSums,decreasing=TRUE)],1,7)#
+colOrder=unlist(lapply(decreasingDonorlist,function(X) grep(X,colnames(toplot))))#
+toplotordered=as.matrix(toplot[order(-apply(toplot,1,function(X) length(which(X>0)))),colOrder])#
+colsep=c(0,cumsum(count(substring(colnames(EStable),2,7))[order(match(count(substring(colnames(EStable),2,7))[,1],substring(colnames(EStable),2,7))),2]))#
+colnames(toplotordered)=gsub("X","S",substring(colnames(toplotordered),1,7))#
+row.names(toplotordered)=S[match(row.names(toplotordered),S[,2]),1]#
+heatmap.2(toplotordered,scale="none",Rowv=FALSE,Colv=FALSE,cexCol=0.7,cexRow=0.55,tracecol=NA,key=F,dendrogram="none",col=bluered(75),colsep=colsep,sepcolor="black")}#
+#
+if(plottype=="1interval"){#
+I1indeces=which(as.vector(I1events)==1)#
+I2indeces=which(as.vector(I2events)==1)#
+I3indeces=which(as.vector(I3events)==1)#
+I4indeces=which(as.vector(I4events)==1)#
+#
+multipleEvents=unique(c(I1indeces,I2indeces,I3indeces,I4indeces)[duplicated(c(I1indeces,I2indeces,I3indeces,I4indeces))])#
+#
+colorVector=rep(0,length(as.vector(ESbyPtable))/3)#
+colorVector[I1indeces]=1#
+colorVector[I2indeces]=2#
+colorVector[I3indeces]=3#
+colorVector[I4indeces]=4#
+colorVector[multipleEvents]=5#
+colorMatrix=matrix(colorVector,ncol=65,byrow=FALSE)#
+colnames(colorMatrix)=substring(colnames(I1events),1,7)#
+row.names(colorMatrix)=row.names(I1events)#
+#
+summed=apply(I1events+I2events+I3events+I4events,1,sum)#
+virusOrder=names(sort(summed[which(summed>0)],decreasing=TRUE))#
+decreasingDonorlist=substring(names(eventSums)[order(eventSums,decreasing=TRUE)],1,7)#
+toplotordered=as.matrix(colorMatrix[virusOrder,decreasingDonorlist])#
+#
+heatmap.2(toplotordered,scale="none",Rowv=FALSE,Colv=FALSE,cexCol=0.7,colsep=0:ncol(toplotordered),rowsep=0:nrow(toplotordered),sepcolor="black",cexRow=0.0001,tracecol=NA,key=F,dendrogram="none",col=c("white","#009E73","#F0E442","#D55E00","#56B4E9","black"))#
+}#
+#
+dev.off()
+I1
+which(as.vector(I1events)==1)
+I1events
+S
+I1events[10376,]
+I1events["10376",]
+which(I1events["10376",]==1)
+names(which(I1events["10376",]==1))
+names(which(I2events["10376",]==1))
+names(which(I3events["10376",]==1))
+names(which(I4events["10376",]==1))
+S
+c(names(which(I2events["10376",]==1)),names(which(I3events["10376",]==1)),names(which(I4events["10376",]==1)))
+data=read.csv(file="/Users/jaltin/Google Drive/Shared drives/ViralPepSeq_Writing/Manuscripts/longitudinalPepSeq/revisions/LuminexData/acs_antibody_data_from_miguel.csv")#
+data[,5]=log(data[,5],10)#
+donorlist=unlist(read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/65donors.csv",head=F))#
+#
+###CMV#
+#focal=data[intersect(which(data$SubjectID %in% donorlist),which(data$antigen=="CMV pentamer")),]#
+#focal=data[intersect(which(data$SubjectID %in% donorlist),which(data$antigen=="CMV gB")),]#
+#events=c("70407_I3","70424_I1","70392_I3","70290_I1","70074_I2","70140_I1","70180_I3","70440_I2","41125_I3","60231_I1","70119_I1","70203_I3","70218_I1","70276_I1","70360_I1","71135_I2","40333_I1")#
+#
+###FLU#
+focal=data[intersect(which(data$SubjectID %in% donorlist),which(data$antigen=="HA")),]#
+#events=c("41120_I2","41140_I2","70056_I2","70157_I1","70167_I2","70180_I2","70202_I2","70218_I2","70229_I2","70236_I2","70262_I1","70313_I1","70360_I2","70424_I2","71153_I2","40695_I2","40741_I1","40843_I2","41003_I2","41037_I2")#
+#events=c("41120_I2","41140_I2","70056_I2","70167_I2","70180_I2","70202_I2","70218_I2","70229_I2","70236_I2","70360_I2","70424_I2","71153_I2","40695_I2","40843_I2","41003_I2","41037_I2")#
+#events=c("70157_I1","70262_I1","70313_I1","40741_I1")	#add the other H1N1 event?#
+###EBV#
+focal=data[intersect(which(data$SubjectID %in% donorlist),which(data$antigen=="EBV")),]#
+events=c("70200_I1","70313_I1","41104_I1","41125_I2","70276_I2","70355_I2","41033_I2","70293_I3","70438_I3","41033_I3")#
+#events=c("70276_I2","41125_I2","41104_I1","70200_I1","70293_I3","70313_I1","70355_I2")#
+#events=c("70140_I1","71115_I1","40741_I1","40741_I1","41003_I1")#
+IL=as.data.frame(mat.or.vec(0,2))#
+for (donor in donorlist){#
+		D0=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D0")),"resp"]#
+		D180=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D180")),"resp"]#
+		D360=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D360")),"resp"]#
+		D540=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D540")),"resp"]#
+	I1=D180-D0; if(length(D0)==0 || length(D180)==0) {I1="X"}#
+	I2=D360-D180; if(length(D180)==0 || length(D360)==0) {I2="X"}#
+	I3=D540-D360; if(length(D360)==0 || length(D540)==0) {I3="X"}#
+	toadd=as.data.frame(rbind(c(paste(donor,"I1",sep="_"),I1),c(paste(donor,"I2",sep="_"),I2),c(paste(donor,"I3",sep="_"),I3)))#
+	IL=rbind(toadd,IL)}#
+#
+IL=IL[which(IL[,2]!="X"),]#
+#
+VAE=as.numeric(IL[which(IL[,1] %in% events),2])#
+nonVAE=as.numeric(IL[setdiff(1:nrow(IL),which(IL[,1] %in% events)),2])#
+boxplot(VAE,nonVAE);t.test(VAE,nonVAE)
+focal
+focal[,1]
+unique(focal[,1])
+VAE
+nonVAE
+c(names(which(I2events["10376",]==1)),names(which(I3events["10376",]==1)),names(which(I4events["10376",]==1)))
+names(which(I1events["10376",]==1))
+focal=data[intersect(which(data$SubjectID %in% donorlist),which(data$antigen=="EBV")),]#
+#events=c("70200_I1","70313_I1","41104_I1","41125_I2","70276_I2","70355_I2","41033_I2","70293_I3","70438_I3","41033_I3")#
+#events=c("70276_I2","41125_I2","41104_I1","70200_I1","70293_I3","70313_I1","70355_I2")#
+events=c("70140_I1","71115_I1","40741_I1","41003_I1") #"40741_I1"#
+IL=as.data.frame(mat.or.vec(0,2))#
+for (donor in donorlist){#
+		D0=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D0")),"resp"]#
+		D180=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D180")),"resp"]#
+		D360=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D360")),"resp"]#
+		D540=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D540")),"resp"]#
+	I1=D180-D0; if(length(D0)==0 || length(D180)==0) {I1="X"}#
+	I2=D360-D180; if(length(D180)==0 || length(D360)==0) {I2="X"}#
+	I3=D540-D360; if(length(D360)==0 || length(D540)==0) {I3="X"}#
+	toadd=as.data.frame(rbind(c(paste(donor,"I1",sep="_"),I1),c(paste(donor,"I2",sep="_"),I2),c(paste(donor,"I3",sep="_"),I3)))#
+	IL=rbind(toadd,IL)}#
+#
+IL=IL[which(IL[,2]!="X"),]#
+#
+VAE=as.numeric(IL[which(IL[,1] %in% events),2])#
+nonVAE=as.numeric(IL[setdiff(1:nrow(IL),which(IL[,1] %in% events)),2])#
+boxplot(VAE,nonVAE);t.test(VAE,nonVAE)
+events=c("70140_I1","71115_I1","40741_I1","41003_I1","40741_I1") #"40741_I1"#
+IL=as.data.frame(mat.or.vec(0,2))#
+for (donor in donorlist){#
+		D0=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D0")),"resp"]#
+		D180=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D180")),"resp"]#
+		D360=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D360")),"resp"]#
+		D540=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D540")),"resp"]#
+	I1=D180-D0; if(length(D0)==0 || length(D180)==0) {I1="X"}#
+	I2=D360-D180; if(length(D180)==0 || length(D360)==0) {I2="X"}#
+	I3=D540-D360; if(length(D360)==0 || length(D540)==0) {I3="X"}#
+	toadd=as.data.frame(rbind(c(paste(donor,"I1",sep="_"),I1),c(paste(donor,"I2",sep="_"),I2),c(paste(donor,"I3",sep="_"),I3)))#
+	IL=rbind(toadd,IL)}#
+#
+IL=IL[which(IL[,2]!="X"),]#
+#
+VAE=as.numeric(IL[which(IL[,1] %in% events),2])#
+nonVAE=as.numeric(IL[setdiff(1:nrow(IL),which(IL[,1] %in% events)),2])#
+boxplot(VAE,nonVAE);t.test(VAE,nonVAE)
+focal=data[intersect(which(data$SubjectID %in% donorlist),which(data$antigen=="EBV")),]#
+events=c("70200_I1","70313_I1","41104_I1","41125_I2","70276_I2","70355_I2","41033_I2","70293_I3","70438_I3","41033_I3")#
+#events=c("70276_I2","41125_I2","41104_I1","70200_I1","70293_I3","70313_I1","70355_I2")#
+#events=c("70140_I1","71115_I1","40741_I1","41003_I1")#
+IL=as.data.frame(mat.or.vec(0,2))#
+for (donor in donorlist){#
+		D0=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D0")),"resp"]#
+		D180=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D180")),"resp"]#
+		D360=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D360")),"resp"]#
+		D540=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D540")),"resp"]#
+	I1=D180-D0; if(length(D0)==0 || length(D180)==0) {I1="X"}#
+	I2=D360-D180; if(length(D180)==0 || length(D360)==0) {I2="X"}#
+	I3=D540-D360; if(length(D360)==0 || length(D540)==0) {I3="X"}#
+	toadd=as.data.frame(rbind(c(paste(donor,"I1",sep="_"),I1),c(paste(donor,"I2",sep="_"),I2),c(paste(donor,"I3",sep="_"),I3)))#
+	IL=rbind(toadd,IL)}#
+#
+IL=IL[which(IL[,2]!="X"),]#
+#
+VAE=as.numeric(IL[which(IL[,1] %in% events),2])#
+nonVAE=as.numeric(IL[setdiff(1:nrow(IL),which(IL[,1] %in% events)),2])#
+boxplot(VAE,nonVAE);t.test(VAE,nonVAE)
+events=c("70276_I2","41125_I2","41104_I1","70200_I1","70293_I3","70313_I1","70355_I2")#
+#events=c("70140_I1","71115_I1","40741_I1","41003_I1")#
+IL=as.data.frame(mat.or.vec(0,2))#
+for (donor in donorlist){#
+		D0=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D0")),"resp"]#
+		D180=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D180")),"resp"]#
+		D360=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D360")),"resp"]#
+		D540=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D540")),"resp"]#
+	I1=D180-D0; if(length(D0)==0 || length(D180)==0) {I1="X"}#
+	I2=D360-D180; if(length(D180)==0 || length(D360)==0) {I2="X"}#
+	I3=D540-D360; if(length(D360)==0 || length(D540)==0) {I3="X"}#
+	toadd=as.data.frame(rbind(c(paste(donor,"I1",sep="_"),I1),c(paste(donor,"I2",sep="_"),I2),c(paste(donor,"I3",sep="_"),I3)))#
+	IL=rbind(toadd,IL)}#
+#
+IL=IL[which(IL[,2]!="X"),]#
+#
+VAE=as.numeric(IL[which(IL[,1] %in% events),2])#
+nonVAE=as.numeric(IL[setdiff(1:nrow(IL),which(IL[,1] %in% events)),2])#
+boxplot(VAE,nonVAE);t.test(VAE,nonVAE)
+c(names(which(I2events["10376",]==1)),names(which(I3events["10376",]==1)),names(which(I4events["10376",]==1)))
+events=c("70276_I2","41125_I2","41104_I1","70200_I1","70293_I3","70313_I1","70355_I2","70438_I3")#
+#events=c("70140_I1","71115_I1","40741_I1","41003_I1")#
+IL=as.data.frame(mat.or.vec(0,2))#
+for (donor in donorlist){#
+		D0=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D0")),"resp"]#
+		D180=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D180")),"resp"]#
+		D360=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D360")),"resp"]#
+		D540=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D540")),"resp"]#
+	I1=D180-D0; if(length(D0)==0 || length(D180)==0) {I1="X"}#
+	I2=D360-D180; if(length(D180)==0 || length(D360)==0) {I2="X"}#
+	I3=D540-D360; if(length(D360)==0 || length(D540)==0) {I3="X"}#
+	toadd=as.data.frame(rbind(c(paste(donor,"I1",sep="_"),I1),c(paste(donor,"I2",sep="_"),I2),c(paste(donor,"I3",sep="_"),I3)))#
+	IL=rbind(toadd,IL)}#
+#
+IL=IL[which(IL[,2]!="X"),]#
+#
+VAE=as.numeric(IL[which(IL[,1] %in% events),2])#
+nonVAE=as.numeric(IL[setdiff(1:nrow(IL),which(IL[,1] %in% events)),2])#
+boxplot(VAE,nonVAE);t.test(VAE,nonVAE)
+###EBV#
+focal=data[intersect(which(data$SubjectID %in% donorlist),which(data$antigen=="EBV")),]#
+#events=c("70200_I1","70313_I1","41104_I1","41125_I2","70276_I2","70355_I2","41033_I2","70293_I3","70438_I3","041033_I3")#
+events=c("70276_I2","41125_I2","41104_I1","70200_I1","70293_I3","70313_I1","70355_I2")#
+#events=c("70140_I1","71115_I1","40741_I1","41003_I1")#
+IL=as.data.frame(mat.or.vec(0,2))#
+for (donor in donorlist){#
+		D0=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D0")),"resp"]#
+		D180=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D180")),"resp"]#
+		D360=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D360")),"resp"]#
+		D540=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D540")),"resp"]#
+	I1=D180-D0; if(length(D0)==0 || length(D180)==0) {I1="X"}#
+	I2=D360-D180; if(length(D180)==0 || length(D360)==0) {I2="X"}#
+	I3=D540-D360; if(length(D360)==0 || length(D540)==0) {I3="X"}#
+	toadd=as.data.frame(rbind(c(paste(donor,"I1",sep="_"),I1),c(paste(donor,"I2",sep="_"),I2),c(paste(donor,"I3",sep="_"),I3)))#
+	IL=rbind(toadd,IL)}#
+#
+IL=IL[which(IL[,2]!="X"),]#
+#
+VAE=as.numeric(IL[which(IL[,1] %in% events),2])#
+nonVAE=as.numeric(IL[setdiff(1:nrow(IL),which(IL[,1] %in% events)),2])#
+boxplot(VAE,nonVAE);t.test(VAE,nonVAE)
+VAE
+focal=data[intersect(which(data$SubjectID %in% donorlist),which(data$antigen=="EBV")),]#
+events=c("70200_I1","70313_I1","41104_I1","41125_I2","70276_I2","70355_I2","41033_I2","70293_I3","70438_I3","041033_I3")#
+#events=c("70276_I2","41125_I2","41104_I1","70200_I1","70293_I3","70313_I1","70355_I2")#
+#events=c("70140_I1","71115_I1","40741_I1","41003_I1")#
+IL=as.data.frame(mat.or.vec(0,2))#
+for (donor in donorlist){#
+		D0=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D0")),"resp"]#
+		D180=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D180")),"resp"]#
+		D360=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D360")),"resp"]#
+		D540=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D540")),"resp"]#
+	I1=D180-D0; if(length(D0)==0 || length(D180)==0) {I1="X"}#
+	I2=D360-D180; if(length(D180)==0 || length(D360)==0) {I2="X"}#
+	I3=D540-D360; if(length(D360)==0 || length(D540)==0) {I3="X"}#
+	toadd=as.data.frame(rbind(c(paste(donor,"I1",sep="_"),I1),c(paste(donor,"I2",sep="_"),I2),c(paste(donor,"I3",sep="_"),I3)))#
+	IL=rbind(toadd,IL)}#
+#
+IL=IL[which(IL[,2]!="X"),]#
+#
+VAE=as.numeric(IL[which(IL[,1] %in% events),2])#
+nonVAE=as.numeric(IL[setdiff(1:nrow(IL),which(IL[,1] %in% events)),2])#
+boxplot(VAE,nonVAE);t.test(VAE,nonVAE)
+focal=data[intersect(which(data$SubjectID %in% donorlist),which(data$antigen=="EBV")),]#
+#events=c("70200_I1","70313_I1","41104_I1","41125_I2","70276_I2","70355_I2","41033_I2","70293_I3","70438_I3","041033_I3")#
+events=c("70140_I1","71115_I1","40741_I1","41003_I1")#
+#
+#events=c("70276_I2","41125_I2","41104_I1","70200_I1","70293_I3","70313_I1","70355_I2")#
+IL=as.data.frame(mat.or.vec(0,2))#
+for (donor in donorlist){#
+		D0=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D0")),"resp"]#
+		D180=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D180")),"resp"]#
+		D360=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D360")),"resp"]#
+		D540=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D540")),"resp"]#
+	I1=D180-D0; if(length(D0)==0 || length(D180)==0) {I1="X"}#
+	I2=D360-D180; if(length(D180)==0 || length(D360)==0) {I2="X"}#
+	I3=D540-D360; if(length(D360)==0 || length(D540)==0) {I3="X"}#
+	toadd=as.data.frame(rbind(c(paste(donor,"I1",sep="_"),I1),c(paste(donor,"I2",sep="_"),I2),c(paste(donor,"I3",sep="_"),I3)))#
+	IL=rbind(toadd,IL)}#
+#
+IL=IL[which(IL[,2]!="X"),]#
+#
+VAE=as.numeric(IL[which(IL[,1] %in% events),2])#
+nonVAE=as.numeric(IL[setdiff(1:nrow(IL),which(IL[,1] %in% events)),2])#
+boxplot(VAE,nonVAE);t.test(VAE,nonVAE)
+focal=data[intersect(which(data$SubjectID %in% donorlist),which(data$antigen=="EBV")),]#
+events=c("70200_I1","70313_I1","41104_I1","41125_I2","70276_I2","70355_I2","41033_I2","70293_I3","70438_I3","041033_I3")#
+#events=c("70140_I1","71115_I1","40741_I1","41003_I1")#
+#
+#events=c("70276_I2","41125_I2","41104_I1","70200_I1","70293_I3","70313_I1","70355_I2")#
+IL=as.data.frame(mat.or.vec(0,2))#
+for (donor in donorlist){#
+		D0=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D0")),"resp"]#
+		D180=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D180")),"resp"]#
+		D360=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D360")),"resp"]#
+		D540=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D540")),"resp"]#
+	I1=D180-D0; if(length(D0)==0 || length(D180)==0) {I1="X"}#
+	I2=D360-D180; if(length(D180)==0 || length(D360)==0) {I2="X"}#
+	I3=D540-D360; if(length(D360)==0 || length(D540)==0) {I3="X"}#
+	toadd=as.data.frame(rbind(c(paste(donor,"I1",sep="_"),I1),c(paste(donor,"I2",sep="_"),I2),c(paste(donor,"I3",sep="_"),I3)))#
+	IL=rbind(toadd,IL)}#
+#
+IL=IL[which(IL[,2]!="X"),]#
+#
+VAE=as.numeric(IL[which(IL[,1] %in% events),2])#
+nonVAE=as.numeric(IL[setdiff(1:nrow(IL),which(IL[,1] %in% events)),2])#
+boxplot(VAE,nonVAE);t.test(VAE,nonVAE)
+c(names(which(I2events["10376",]==1)),names(which(I3events["10376",]==1)),names(which(I4events["10376",]==1)))
+EStable[,c(names(which(I2events["10376",]==1)),names(which(I3events["10376",]==1)),names(which(I4events["10376",]==1)))]
+S
+EStable["10376",c(names(which(I2events["10376",]==1)),names(which(I3events["10376",]==1)),names(which(I4events["10376",]==1)))]
+sort(EStable["10376",c(names(which(I2events["10376",]==1)),names(which(I3events["10376",]==1)),names(which(I4events["10376",]==1)))])
+events=c("70200_I1","70313_I1","41104_I1","41125_I2","70276_I2","70355_I2","70293_I3","70438_I3")#
+#events=c("70276_I2","41125_I2","41104_I1","70200_I1","70293_I3","70313_I1","70355_I2")#
+IL=as.data.frame(mat.or.vec(0,2))#
+for (donor in donorlist){#
+		D0=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D0")),"resp"]#
+		D180=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D180")),"resp"]#
+		D360=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D360")),"resp"]#
+		D540=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D540")),"resp"]#
+	I1=D180-D0; if(length(D0)==0 || length(D180)==0) {I1="X"}#
+	I2=D360-D180; if(length(D180)==0 || length(D360)==0) {I2="X"}#
+	I3=D540-D360; if(length(D360)==0 || length(D540)==0) {I3="X"}#
+	toadd=as.data.frame(rbind(c(paste(donor,"I1",sep="_"),I1),c(paste(donor,"I2",sep="_"),I2),c(paste(donor,"I3",sep="_"),I3)))#
+	IL=rbind(toadd,IL)}#
+#
+IL=IL[which(IL[,2]!="X"),]#
+#
+VAE=as.numeric(IL[which(IL[,1] %in% events),2])#
+nonVAE=as.numeric(IL[setdiff(1:nrow(IL),which(IL[,1] %in% events)),2])#
+boxplot(VAE,nonVAE);t.test(VAE,nonVAE)
+VAEs
+VAE
+events=c("70200_I1","70313_I1","41104_I1","70276_I2","70355_I2","70293_I3","70438_I3")#
+#events=c("70276_I2","41125_I2","41104_I1","70200_I1","70293_I3","70313_I1","70355_I2")#
+IL=as.data.frame(mat.or.vec(0,2))#
+for (donor in donorlist){#
+		D0=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D0")),"resp"]#
+		D180=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D180")),"resp"]#
+		D360=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D360")),"resp"]#
+		D540=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D540")),"resp"]#
+	I1=D180-D0; if(length(D0)==0 || length(D180)==0) {I1="X"}#
+	I2=D360-D180; if(length(D180)==0 || length(D360)==0) {I2="X"}#
+	I3=D540-D360; if(length(D360)==0 || length(D540)==0) {I3="X"}#
+	toadd=as.data.frame(rbind(c(paste(donor,"I1",sep="_"),I1),c(paste(donor,"I2",sep="_"),I2),c(paste(donor,"I3",sep="_"),I3)))#
+	IL=rbind(toadd,IL)}#
+#
+IL=IL[which(IL[,2]!="X"),]#
+#
+VAE=as.numeric(IL[which(IL[,1] %in% events),2])#
+nonVAE=as.numeric(IL[setdiff(1:nrow(IL),which(IL[,1] %in% events)),2])#
+boxplot(VAE,nonVAE);t.test(VAE,nonVAE)
+events=c("70200_I1","70313_I1","41104_I1","41125_I2","70276_I2","70355_I2","41033_I2","70293_I3","70438_I3","041033_I3") #allVAEs
+IL=as.data.frame(mat.or.vec(0,2))#
+for (donor in donorlist){#
+		D0=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D0")),"resp"]#
+		D180=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D180")),"resp"]#
+		D360=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D360")),"resp"]#
+		D540=focal[intersect(which(focal$SubjectID==donor),which(focal$VisitType=="D540")),"resp"]#
+	I1=D180-D0; if(length(D0)==0 || length(D180)==0) {I1="X"}#
+	I2=D360-D180; if(length(D180)==0 || length(D360)==0) {I2="X"}#
+	I3=D540-D360; if(length(D360)==0 || length(D540)==0) {I3="X"}#
+	toadd=as.data.frame(rbind(c(paste(donor,"I1",sep="_"),I1),c(paste(donor,"I2",sep="_"),I2),c(paste(donor,"I3",sep="_"),I3)))#
+	IL=rbind(toadd,IL)}#
+#
+IL=IL[which(IL[,2]!="X"),]#
+#
+VAE=as.numeric(IL[which(IL[,1] %in% events),2])#
+nonVAE=as.numeric(IL[setdiff(1:nrow(IL),which(IL[,1] %in% events)),2])#
+boxplot(VAE,nonVAE);t.test(VAE,nonVAE)
+VAEs
+VAE
+IL
+IL[events,]
+evemts
+events
+IL[which(IL[,2] %in% events),]
+IL[which(IL[,1] %in% events),]
+events=c("70200_I1","70313_I1","41104_I1","41125_I2","70276_I2","70355_I2","41033_I2","70293_I3","70438_I3","041033_I3") #allVAEs
+IL[which(IL[,1] %in% events),]
+EStable["10376",c(names(which(I2events["10376",]==1)),names(which(I3events["10376",]==1)),names(which(I4events["10376",]==1)))]
+sort(EStable["10376",c(names(which(I2events["10376",]==1)),names(which(I3events["10376",]==1)),names(which(I4events["10376",]==1)))])
+focal
+S
+sort(EStable["10359",c(names(which(I2events["10359",]==1)),names(which(I3events["10359",]==1)),names(which(I4events["10359",]==1)))])
+52/4
+8pos 5neg
+sort(EStable["10359",c(names(which(I2events["10359",]==1)),names(which(I3events["10359",]==1)),names(which(I4events["10359",]==1)))],decreasing=TRUE)
+sort(EStable["10359",c(names(which(I2events["10359",]==1)),names(which(I3events["10359",]==1)),names(which(I4events["10359",]==1)))],decreasing=TRUE)[1:10]
+names(sort(EStable["10359",c(names(which(I2events["10359",]==1)),names(which(I3events["10359",]==1)),names(which(I4events["10359",]==1)))],decreasing=TRUE)[1:10])
+names(sort(EStable["10359",c(names(which(I2events["10359",]==1)),names(which(I3events["10359",]==1)),names(which(I4events["10359",]==1)))],decreasing=TRUE)[1:11])
+names(sort(EStable["10359",c(names(which(I2events["10359",]==1)),names(which(I3events["10359",]==1)),names(which(I4events["10359",]==1)))],decreasing=TRUE)[1:12])
+sort(EStable["10359",c(names(which(I2events["10359",]==1)),names(which(I3events["10359",]==1)),names(which(I4events["10359",]==1)))],decreasing=T)
+sort(EStable["10359",],decreasing=T)
+sort(EStable["10359",c(names(which(I2events["10359",]==1)),names(which(I3events["10359",]==1)),names(which(I4events["10359",]==1)))],decreasing=T)
+#######Figure 2a########
+#
+library(gplots)#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogData.R")#
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogGlobalData.R")#
+S=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotations/PV2species.csv",head=F)
+EStable
+EStable["11320",]
+I1events
+I1events["11320",]
+which(I1events["11320",]==1)
+which(I2events["11320",]==1)
+which(I3events["11320",]==1)
+which(I4events["11320",]==1)
+EStable["11320",names(which(I3events["11320",]==1))]
+sort(EStable["11320",names(which(I3events["11320",]==1))])
+sort(Ptable["11320",names(which(I3events["11320",]==1))])
+sort(Ptable["11320",names(which(I1events["11320",]==1))])
+sort(Ptable["11320",names(which(I2events["11320",]==1))])
+Ptable["11320",names(which(I1events["11320",]==1))]
+names(which(I1events["11320",]==1))
+names(which(I4events["11320",]==1))
+names(which(I2events["11320",]==1))
+names(which(I3events["11320",]==1))
+which(I3events["11320",]==1)
+intersect(which(I3events["11320",]==0)
+which(I3events["11320",]==0)
+names(which(I3events["11320",]==0))
+EStable["11320",names(which(I3events["11320",]==0))]
+sprt(EStable["11320",names(which(I3events["11320",]==0))])
+sort(EStable["11320",names(which(I3events["11320",]==0))])
+plotPV("X040886_D180.Pro_PV2T","X040886_D360.Pro_PV2T",focal="Flu")
+plotPV("X041104_D180.Pro_PV2T","X041104_D360.Pro_PV2T",focal="Flu")
+plotPV("X070390_D180.Pro_PV2T","X070390_D360.Pro_PV2T",focal="Flu")
+plotPV("X070276_D180.Pro_PV2T","X070276_D360.Pro_PV2T",focal="Flu")
+plotPV("X071158_D180.Pro_PV2T","X071158_D360.Pro_PV2T",focal="Flu")
+plotPV("X070440_D180.Pro_PV2T","X070440_D360.Pro_PV2T",focal="Flu")
+plotPV("X071132_D180.Pro_PV2T","X071132_D360.Pro_PV2T")
+plotPV("X071132_D180.Pro_PV2T","X071132_D360.Pro_PV2T",focal="Flu")
+plotPV("X071158_D180.Pro_PV2T","X071158_D360.Pro_PV2T",focal="Flu")
+plotPV("X070361_D180.Pro_PV2T","X070361_D360.Pro_PV2T",focal="Flu")
+sort(Ptable["11320",names(which(I3events["11320",]==1))])
+sort(Ptable["11320",names(which(I3events["11320",]==1))],decreasing=T)
+##############################SUB-SPECIES##########################
+library(stringr)#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogData.R")#
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogGlobalData.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/fetchUniprot.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/runMSA.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/getkmers.R")#
+#
+species="fluA"#
+plot="strain"#
+k=7#
+#
+####enteroD#
+if (species=="enteroD"){#
+focalspecies="138951"#
+selectedevents=colnames(ESbyPtable)[intersect(grep("D000",colnames(ESbyPtable)),which(ESbyPtable[focalspecies,]<0))]#
+#
+proteintable=mat.or.vec(3,4);colnames(proteintable)=c("Gene","UID","seq","MSAseq")#
+proteintable[,"Gene"]=c("Polyprotein","Polyprotein","Polyprotein")#
+proteintable[,"UID"]=c("Q68T42","P32537","P32537")#
+proteintable[,"seq"]=unlist(lapply(proteintable[,2],function(X) fetchUniprot(X)))#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/experimental/20210730_IM0031(TB_PV2T)/analysis/timeDependent/subSpecies/EVD94.R");proteintable[3,3]=EVD94#
+proteintable[,"MSAseq"]=runMSA(proteintable[,3])#
+#
+#substring(proteintable[1,"MSAseq"],844,844)="A"#
+#proteintable[,"MSAseq"]=substring(proteintable[,"MSAseq"],555,857)#
+#
+refkmers=lapply(proteintable[,"seq"],function(X) getkmers(X,k))#
+#
+layout(matrix(c(1,2,3,4,4),nrow=5,ncol=1,byrow=TRUE))#
+par(mar=c(0.2,0.2,0.2,0.2))#
+ymax=0.35}#
+####influenza#
+if (species=="fluA"){#
+focalspecies="11320"#
+selectedevents=c(intersect(colnames(ESbyPtable)[which(ESbyPtable[focalspecies,]>0)],colnames(ESbyPtable)[which(substring(colnames(ESbyPtable),9,12)=="D000")]), intersect(colnames(ESbyPtable)[which(ESbyPtable[focalspecies,]>0)],colnames(ESbyPtable)[which(substring(colnames(ESbyPtable),9,12)=="D180")]))#
+#
+proteintable=mat.or.vec(10,4);colnames(proteintable)=c("Gene","UID","seq","MSAseq")#
+proteintable[,"Gene"]=c("HA","NA","M1","NP","NS1","HA","NA","M1","NP","NS1")#
+proteintable[,"UID"]=c("Q6WG00","Q7TG96","Q1K9M9","Q1K9N2","Q1K9M7","W0RXT2","B4URC8","Q0PEM7","C9S3S7","B2BUJ3")#
+proteintable[,"seq"]=unlist(lapply(proteintable[,2],function(X) fetchUniprot(X)))#
+for (n in 1:5) {proteintable[c(n,n+5),"MSAseq"]=runMSA(c(proteintable[n,"seq"],proteintable[n+5,"seq"]))}#
+refkmers=lapply(proteintable[c(1,6),"seq"],function(X) getkmers(X,k))#
+#refkmers=lapply(paste0(proteintable[c(1,6),"seq"],proteintable[c(2,7),"seq"]),function(X) getkmers(X,k))#
+relativeProteinSizes=round(nchar(proteintable[1:5,"MSAseq"])/50,0)#
+sizes=c(rep(1:15,rep(relativeProteinSizes,3)),rep(11:15,relativeProteinSizes))#
+layout(matrix(sizes,nrow=4,ncol=length(sizes)/4,byrow=TRUE))#
+par(mar=c(0.2,0.2,0.2,0.2))#
+ymax=0.2}#
+####list responsive peptides#
+responsivepeptides=vector("list",length(selectedevents))#
+names(responsivepeptides)=selectedevents#
+for (event in selectedevents){responsivepeptides[[event]]=substring(input[which(input[,"library_member"] %in% str_split(CEtable[focalspecies,event],"/")[[1]]),"peptide"],1,30)}#
+##################MSA plots###################
+if (plot=="MSA"){#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/runMSA.R")#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/traceidentity.R")#
+k=7;seqtouse="MSAseq"#
+#
+for (n in 1:nrow(proteintable)){#
+protein=proteintable[n,seqtouse]#
+listedkmers=lapply(responsivepeptides, function(X) unique(getkmers(X,k)))#
+locatematches=function(kmers,protein){return(unlist(lapply(kmers,function(X) gregexpr(X,protein)[[1]][1])))}#
+startpositions=lapply(lapply(listedkmers,function(X) locatematches(X,protein)),function(X) setdiff(X,-1))#
+#
+allpositions=startpositions#
+for (m in 1:k) {allpositions=mapply(c,allpositions,lapply(startpositions,function(X) X+m-1),SIMPLIFY=FALSE)}#
+allpositions=lapply(allpositions,function(X) unique(sort(X)))#
+#
+plot(1:nchar(protein),rep(1,nchar(protein)),col="white",yaxt="n",xaxt="n",ylab="",xlab="")#
+countedpositions=count(unlist(allpositions))#
+percentages=100*countedpositions[,2]/length(selectedevents)#
+library(viridis)#
+pallet=viridis(85)#
+abline(v=countedpositions[,1],col=pallet[percentages])}#
+#
+par(mar=c(2,0.2,0.2,0.2))#
+#
+if(species=="fluA"){for (n in 1:5){plot(traceidentity(proteintable[n,"MSAseq"],proteintable[n+5,"MSAseq"]),ylim=c(0,1),type="l",yaxt="n")}}#
+if(species=="enteroD"){plot(traceidentity(proteintable[1,"MSAseq"],proteintable[2,"MSAseq"]),ylim=c(0,1),type="l",yaxt="n")}}#
+#
+#plot(1:85,col="white",xlab="",yaxt="n");abline(v=1:85,col=viridis(85),lwd=3)#
+#
+##################dominant-strain plots###################
+if (plot=="strain"){#
+par(mfrow=c(2,1))#
+if(species=="fluA") {layout(matrix(c(1,2,2,2,2,2),ncol=1,byrow=TRUE));xmax=60;xmaxall=500;cols=colorRampPalette(c("cyan","blue"))(5)[c(1,3)]}#
+if(species=="enteroD") {layout(matrix(c(1,2,2,2),ncol=1,byrow=TRUE));xmax=120;xmaxall=800;cols=colorRampPalette(c("orange","purple"))(3)}#
+#
+peptidesALL=substring(input[which(input$annotation==focalspecies),"peptide"],1,30)#
+kmersALL=getkmers(peptidesALL,k)#
+uniquerefkmers=lapply(1:length(refkmers),function(X) setdiff(refkmers[[X]],unlist(refkmers[setdiff(1:length(refkmers),X)])))#
+#
+librarykmercounts=unlist(lapply(1:length(refkmers),function(Y) length(intersect(kmersALL,uniquerefkmers[[Y]]))))#
+par(mar=c(2,2,0,2))#
+barplot(cbind(c(librarykmercounts)),xlim=c(0,xmaxall),col=cols,border=cols,ylab="",horiz=TRUE,cex.axis=2.5)#
+#
+tabulatedkmerCounts=mat.or.vec(length(selectedevents),length(refkmers));row.names(tabulatedkmerCounts)=selectedevents#
+for (event in selectedevents){#
+peptidesENRICHED=substring(input[which(input[,"library_member"] %in% str_split(CEtable[focalspecies,event],"/")[[1]]),"peptide"],1,30)#
+kmersENRICHED=getkmers(peptidesENRICHED,k)#
+tabulatedkmerCounts[event,]=unlist(lapply(1:length(refkmers),function(Y) length(intersect(kmersENRICHED,uniquerefkmers[[Y]]))))}#
+#
+season=rep(0,nrow(tabulatedkmerCounts));season[grep("D000",row.names(tabulatedkmerCounts))]=1#
+tabulatedkmerCounts=tabulatedkmerCounts[order(season,apply(tabulatedkmerCounts,1,sum)),]#
+barplot(t(tabulatedkmerCounts),xlim=c(0,xmax),col=cols,border=cols,xlab="",yaxt="n",horiz=TRUE,cex.axis=2.5)#
+unlist(lapply(1:nrow(tabulatedkmerCounts),function(X) fisher.test(rbind(librarykmercounts,tabulatedkmerCounts[X,]))$p.value))#
+}#
+# other metrics#
+#length(which(kmersENRICHED %in% uniquerefkmers[[Y]]))/length(which(kmersALL %in% uniquerefkmers[[Y]]))#
+#length(which(kmersENRICHED %in% uniquerefkmers[[Y]]))#
+#
+# other peptide sets#
+#peptidesENRICHED=setdiff(substring(input[match(unique(unlist(str_split(paste(APtable[focalspecies,],collapse="/"),"/"))),input[,1]),"peptide"],1,30),NA)#
+#peptidesENRICHED=substring(input[which(input[,"library_member"] %in% setdiff(str_split(APtable[focalspecies,event],"/")[[1]],str_split(CEtable[focalspecies,event],"/")[[1]])),"peptide"],1,30)
+tabulatedkmerCounts
+library(gplots)#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogData.R")#
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5#
+source("/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/TBprog/loadTBprogGlobalData.R")#
+S=read.csv(file="/Users/jaltin/Dropbox/Work-TGen/Projects/AbPepSeq/scripts/annotations/PV2species.csv",head=F)
+I1events
+apply(I1events,1,sum)
+apply(I1events,2,sum)
+apply(I1events,2,sum)+apply(I2events,2,sum)+apply(I3events,2,sum)+apply(I4events,2,sum)
+X=apply(I1events,2,sum)+apply(I2events,2,sum)+apply(I3events,2,sum)+apply(I4events,2,sum)
+substring(colnames(X),1,7)
+substring(names(X),1,7)
+gsub("X","S",substring(names(X),1,7))
+names=gsub("X","S",substring(names(X),1,7))
+names(X)=names
+X
+max(X)
+min(X)
+plot(X)
+length(X)
+write.csv(X,quote=F,file="/Users/jaltin/Desktop/VAEsbyDonor.csv")

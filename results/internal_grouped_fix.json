@@ -1,0 +1,26 @@
+{
+ "rows": 46070,
+ "segments": 544,
+ "internal_row_split_old_AUROC": 0.9863,
+ "internal_grouped_honest": {
+  "AUROC": 0.8249805871309872,
+  "MCC": 0.4714464957769499,
+  "rho": 0.4766220218375042
+ },
+ "grouped_baselines": {
+  "RF_comp21": 0.7996646176239127,
+  "HGB_comp21": 0.7820857561247425,
+  "Ridge_rho": 0.2903119979976175
+ },
+ "within_segment_DMS": {
+  "median_AUROC": 0.9270833333333333,
+  "n_segments": 171,
+  "median_rho": 0.6826571682983147
+ },
+ "model_vs_alanine_scan": {
+  "codon_effect_spearman": 0.08032311466749968,
+  "n_variants": 27913,
+  "p_value": 3.484109865387097e-41,
+  "per_segment_rho_median_grouped": 0.08483830263520187
+ }
+}

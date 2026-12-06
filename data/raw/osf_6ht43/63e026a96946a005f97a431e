@@ -1,0 +1,95 @@
+WD=file.path(getwd(), "dataAndCode")
+##############################SEASONALITY##############################
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5
+source(file.path(WD,"functions", "loadTBprogGlobalData.R"))
+S=read.csv(file=file.path(WD,"data","PV2species.csv"),head=F)
+CD=read.csv(file=file.path(WD,"data", "TBprog", "collectionDates.csv"),head=T)
+
+	#########significance testing#########
+Spositives=S[match(names(eventsPerVirus[which(eventsPerVirus>0)]),S[,1]),]
+out=mat.or.vec(nrow(Spositives),7)
+
+for (n in 1:nrow(Spositives)){
+focalvirus=Spositives[n,2]
+I1count=length(which(ESbyPtable[as.character(focalvirus),I1cols]<(0)))
+I2count=length(which(ESbyPtable[as.character(focalvirus),I2cols]>(0)))
+I3count=length(which(ESbyPtable[as.character(focalvirus),I3cols]>(0)))
+I4count=length(which(ESbyPtable[as.character(focalvirus),I4cols]>(0)))
+
+totalevents=sum(I1count,I2count,I3count,I4count)
+maxevents=max(I1count,I2count,I3count,I4count)
+Ntrials=500000;if(focalvirus==11320){Ntrials=20000000}
+P=(length(which(apply(rmultinom(Ntrials,totalevents,c(0.25,0.25,0.25,0.25)),2,max)>=maxevents)))/Ntrials
+out[n,c(1:3,5:6)]=cbind(focalvirus,round(-log(P,10),2),which.max(c(I1count,I2count,I3count,I4count)),totalevents,maxevents)
+cat(paste0("..",n))}
+colnames(out)=c("Species","log10P","Interval","Interval_nudged","total events","max events","log10Padj")
+out[,"Interval_nudged"]=as.numeric(out[,"Interval"])+(sample(1:2000)[1:nrow(out)]/8000)-(1/8)
+
+###ThresholdEvents
+eventCountThreshold=5
+outselected=out[which(out[,5]>=eventCountThreshold),]
+outselected[,"log10Padj"]=-log(p.adjust(10^(-outselected[,"log10P"]),method="fdr"),10)
+
+
+pdf(file.path(WD,"outputs", "Fig3a.pdf"),5,5)
+
+###QQplot
+k=5; offsets=c(0.1,-0.1,0,0,0)
+tohighlight=nrow(outselected):(nrow(outselected)-k+1)
+Xs=-log((nrow(outselected):1)/nrow(outselected),10)
+pMetricForPlot="log10P"
+Ys=sort(outselected[,pMetricForPlot])
+col=c("#009E73","#F0E442","#D55E00","#56B4E9")[outselected[order(outselected[,pMetricForPlot]),3]];col[setdiff(1:nrow(outselected),tohighlight)]="black"
+plot(Xs,Ys,xlab="-log10(P)expected",ylab="-log10(P)observed",col=col,pch=16,cex=1.1,ylim=c(0,5.2))
+abline(0,1,col="black",lty="dashed")
+text(Xs[tohighlight]-0.1,Ys[tohighlight]+offsets,S[match(outselected[order(outselected[,pMetricForPlot]),"Species"][tohighlight],S[,2]),1],col=col[tohighlight],adj=1,cex=0.75)
+
+dev.off()
+
+outselected[,1]=S[match(outselected[,1],S[,2]),1]
+outselected[which(outselected[,2]>1.3),]
+
+	#########Timeplots for seasonal viruses#########
+pdf(file.path(WD, "outputs", "Fig3b.pdf"),10,5)
+
+par(mfcol=c(3,2))
+par(mar=c(0.8,2,2,1))
+for (counter in 1:6){
+
+if(counter==1){focal="Rhinovirus B"; ymax=0.15}
+if(counter==2){focal="Enterovirus D"; ymax=0.2}
+if(counter==3){focal="Sapporo virus" ; ymax=0.1}
+if(counter==4){focal="Human respirovirus 3"; ymax=0.15}
+if(counter==5){focal="Influenza A virus"; ymax=0.2}
+if(counter==6){focal="Aichivirus A"; ymax=0.35}
+
+
+focalmatrix=matrix(ESbyPtable[as.character(S[match(focal,S[,1]),2]),],ncol=3,byrow=TRUE)
+row.names(focalmatrix)=substring(colnames(ESbyPtable)[grep("D000",colnames(ESbyPtable))],1,21)
+colnames(focalmatrix)=c("D000:D180","D180:D360","D360:D540")
+
+dates=lapply(lapply(row.names(focalmatrix),function(X) grep(substring(X,1,7),CD[,"sampleID"])[1:4]),function(Y) CD[Y,"Collection.date"])
+focalmatrixDates=cbind(as.numeric(lapply(dates,function(X) as.Date(X[1])-min(as.Date(unlist(dates))))),as.numeric(lapply(dates,function(X) as.Date(X[2])-min(as.Date(unlist(dates))))),as.numeric(lapply(dates,function(X) as.Date(X[3])-min(as.Date(unlist(dates))))),as.numeric(lapply(dates,function(X) as.Date(X[4])-min(as.Date(unlist(dates))))))
+row.names(focalmatrixDates)=row.names(focalmatrix)
+colnames(focalmatrixDates)=c("D000","D180","D360","D540")
+
+aggregateDays=function(table){A=mat.or.vec(1,0)
+for (n in 1:nrow(table)){A=append(A,table[n,1]:table[n,2])};return(A)}
+
+uptable=rbind(focalmatrixDates[which(focalmatrix[,1]>0),c(1,2)],focalmatrixDates[which(focalmatrix[,2]>0),c(2,3)],focalmatrixDates[which(focalmatrix[,3]>0),c(3,4)])
+downtable=rbind(focalmatrixDates[which(focalmatrix[,1]<0),c(1,2)],focalmatrixDates[which(focalmatrix[,2]<0),c(2,3)],focalmatrixDates[which(focalmatrix[,3]<0),c(3,4)])
+alltable=rbind(focalmatrixDates[,c(1,2)],focalmatrixDates[,c(2,3)],focalmatrixDates[,c(3,4)])
+
+normTable=cbind(min(focalmatrixDates):max(focalmatrixDates),0,0,0)
+countedalltable=plyr::count(aggregateDays(alltable))
+normTable[,2]=countedalltable[match(normTable[,1],countedalltable[,1]),2]
+counteduptable=plyr::count(aggregateDays(uptable))
+normTable[,3]=counteduptable[match(normTable[,1],counteduptable[,1]),2]
+counteddowntable=plyr::count(aggregateDays(downtable))
+normTable[,4]=counteddowntable[match(normTable[,1],counteddowntable[,1]),2]
+plot(normTable[,4]/(10+normTable[,2]),col="white",ylim=c(0,ymax),xaxt="n",ylab="",xlab="")
+axis(1,at=c(0,182,364,564),c("","","","")) #c("Jul 2006","Jan 2007","Jul 2007","Jan 2008")
+segments(1:nrow(normTable),0,1:nrow(normTable),normTable[,4]/(10+normTable[,2]),col="blue",lwd=0.5)
+segments(1:nrow(normTable),0,1:nrow(normTable),normTable[,3]/(10+normTable[,2]),col="red",lwd=0.5)}
+
+dev.off()

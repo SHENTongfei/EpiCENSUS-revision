@@ -1,0 +1,55 @@
+{
+ "python": "C:/Users/TS/.conda/envs/EpiPrev/python.exe",
+ "output_root": "C:/EpiPrev/data/vrc2_embeddings",
+ "towers": {
+  "prot_t5_xl": {
+   "kind": "t5",
+   "dim": 1024,
+   "heads": 16,
+   "weight": "C:/PLM/models/prot_t5_xl",
+   "dtype": "bfloat16"
+  },
+  "esm2_650M": {
+   "kind": "esm",
+   "dim": 1280,
+   "heads": 20,
+   "weight": "C:/PLM/models/esm2_650M",
+   "dtype": "float16"
+  },
+  "esm2_150M": {
+   "kind": "esm",
+   "dim": 640,
+   "heads": 20,
+   "weight": "C:/Users/TS/.cache/huggingface/hub/models--facebook--esm2_t30_150M_UR50D/snapshots/main",
+   "dtype": "float16"
+  },
+  "esm2_35M": {
+   "kind": "esm",
+   "dim": 480,
+   "heads": 20,
+   "weight": "C:/Users/TS/.cache/huggingface/hub/models--facebook--esm2_t12_35M_UR50D/snapshots/main",
+   "dtype": "float16"
+  },
+  "ankh_base": {
+   "kind": "ankh",
+   "dim": 768,
+   "heads": 12,
+   "weight": "C:/PLM/models/ankh_base",
+   "dtype": "bfloat16"
+  },
+  "esm2_3B": {
+   "kind": "esm",
+   "dim": 2560,
+   "heads": 20,
+   "weight": "C:/PLM/models/esm2_3B",
+   "dtype": "float16"
+  }
+ },
+ "datasets": {
+  "vrc2": {
+   "type": "fasta",
+   "path": "C:/EpiPrev/data\\vrc2_immunoprev.fasta",
+   "expected_rows": 7226
+  }
+ }
+}

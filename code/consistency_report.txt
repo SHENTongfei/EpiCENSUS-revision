@@ -1,0 +1,44 @@
+EpiCENSUS vs EpiPrev: {'EpiCENSUS': 38, 'EpiPrev': 1}
+AUROC vs auc: {'AUROC': 30, 'auc': 0, 'area under the receiver': 1}
+MCC lowercase: {'MCC': 7, 'mcc': 0}
+shrink-perturb variants: {'shrink-perturb': 7, 'shrink perturb': 0}
+zero-shot variants: {'zero-shot': 5, 'zero shot': 0}
+  AUROC: defined before use ✓
+  MCC: defined before use ✓
+  EF@10: NO DEFINITION ⚠
+  PLM: defined before use ✓
+  PhIP-seq: NO DEFINITION ⚠
+  SHAP: NO DEFINITION ⚠
+  DMS: defined before use ✓
+  IG: defined before use ✓
+  0.8615 (internal): 3x ⚠
+  0.8917 (VRC2): 2x ✓
+  0.8597 (MyImm): 2x ✓
+  0.9271 (within-seg): 4x ⚠
+  0.7069 (zero-shot): 4x ⚠
+  0.1425 (codon rho): 3x ⚠
+  46070 (total peptides (no comma)): 0x ✓
+  7226 (VRC2 count (no comma)): 0x ✓
+  15000 (MyImm count (no comma)): 0x ✓
+  544 (segments): 6x ⚠
+  439 (samples): 3x ⚠
+  5.5 (enrichment): 4x ⚠
+
+⚠ Duplicate sentences: 26
+  Sent 2 ≈ Sent 25
+  Sent 145 ≈ Sent 146
+  Sent 151 ≈ Sent 177
+  Sent 152 ≈ Sent 178
+  Sent 153 ≈ Sent 179
+
+Em dashes: 0
+AI vocabulary hits: ~10
+
+Discussion tense: past=13, present=22
+
+=== Discussion Function Audit ===
+  Anchor (central finding): ✓
+  Position (relation to field): ✓
+  Interpretation: ✓
+  Boundary/limitation: ✓
+  Future work: ✓

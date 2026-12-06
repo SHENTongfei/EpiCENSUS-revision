@@ -1,0 +1,29 @@
+xu,2015 -> J2015114
+kirkpatrick,2017 -> None
+venturelli,2019 -> None
+xia,2020 -> None
+ahn,2022 -> None
+allen,2019 -> None
+evans,2023 -> None
+evci,2022 -> None
+horton,2012 -> None
+lovell,2003 -> None
+richardson,2002 -> None
+wade,2010 -> None
+bhoj,2013 -> None
+dagan,2013 -> None
+kazmin,2015 -> None
+slifka,2014 -> None
+regnault,1995 -> None
+east,2000 -> None
+delucca,1998 -> None
+tomlinson,1992 -> None
+
+Total keys: 158
+
+2015 keys:
+  crotty -> Crotty2015tfh
+  he -> HeKaiming201503
+  neher -> Neher2015nextflu
+  romero -> Romero201516
+  xu -> J2015114

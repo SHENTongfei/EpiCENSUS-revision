@@ -1,0 +1,17 @@
+SECTION: Introduction
+SECTION: Results
+SECTION: Discussion
+SECTION: Materials and methods
+SECTION: Conclusion
+Conclusion present: True
+Materials present: True
+Total length: 44203
+Last 200 chars: ial relationships that could be construed as a potential conflict of interest.
+
+\section*{Author contributions}
+[To be completed by the authors.]
+
+\section*{Funding}
+[To be completed by the authors.]
+
+body_fixed exists: True

@@ -1,0 +1,32 @@
+WD=file.path(getwd(), "dataAndCode/")
+source(file.path(WD,"functions", "loadTBprogData.R"))
+Pthreshold=0.01;Dthreshold=0;Mthreshold=1.5
+source(file.path(WD,"functions", "loadTBprogGlobalData.R"))
+S=read.csv(file=file.path(WD,"data", "PV2species.csv"),head=F)
+
+k=10000
+
+### select species
+summed=apply(I2events+I3events+I4events,1,sum)
+speciesAboveThreshold=names(which(summed>=20))
+
+Ptable=mat.or.vec(length(speciesAboveThreshold),3)
+colnames(Ptable)=c("p(E>O)","p(O>E)","O-E")
+row.names(Ptable)=speciesAboveThreshold
+
+for(speciesID in speciesAboveThreshold){
+
+out=mat.or.vec(k,1)
+for (n in 1:k){
+sampled=c(sample(1:65,sum(I2events[speciesID,])),sample(1:65,sum(I3events[speciesID,])),sample(1:65,sum(I4events[speciesID,])))	#sample(1:65,sum(I1events[speciesID,])),
+out[n]=length(which(count(sampled)[,2]>1))}
+
+observedRepeats=length(which(I2events[speciesID,]+I3events[speciesID,]+I4events[speciesID,]>1))
+Ptable[speciesID,1]=length(which(out>=observedRepeats))/k
+Ptable[speciesID,2]=length(which(out<=observedRepeats))/k
+Ptable[speciesID,3]=observedRepeats-mean(out)}
+
+### volcano plot
+pdf(file.path(WD,"outputs", "SuppFig6.pdf"),4.5,5)
+plot(Ptable[,3],-log(apply(Ptable[,1:2],1,min),10),xlab="# repeat VAEs (observed-expected)",ylab="-log10(P-value)",pch=16,cex=1.5);abline(v=0,lty="dashed");abline(h=1.3,lty="dashed")
+dev.off()

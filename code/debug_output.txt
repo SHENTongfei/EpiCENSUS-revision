@@ -1,0 +1,35 @@
+Dashes in body: 53
+  BODY L2: Population-level antibody reactivity to peptide epitopes encodes each individual
+  BODY L29: Under this honest protocol, random row-wise splitting overstates what is learnab
+  BODY L41: The transfer ladder decomposes where the gain comes from (\ref{fig:fig4}). With 
+  BODY L48: We dismantled EpiCENSUS along four axes: tower composition, physicochemical feat
+  BODY L58: Calibration, by contrast, moves the network almost orthogonally to its attributi
+  BODY L69: EpiCENSUS demonstrates that population-level antibody epitope recognition---a qu
+  BODY L73: Second, transfer is mechanistically structured rather than accidental. The zero-
+  BODY L120: The neural head is a three-layer multilayer perceptron (256--128--64) with dropo
+  BODY L142: We report AUROC, MCC at the score-percentile threshold maximizing it (searched o
+Dashes in tables: 39
+  TBL L3: \caption{\textbf{Baseline comparison under identical protocols.} Internal: segment-grouped five-fold
+  TBL L14: RandomForest (composition) & 0.7997 & -- & -- & 0.8608 & 0.5100 & 0.7919 & 0.8078 & 0.3855 & 0.7432 
+  TBL L15: HistGradientBoost (composition) & 0.7821 & -- & -- & 0.8614 & 0.5061 & 0.7925 & 0.8067 & 0.3840 & 0.
+  TBL L16: BepiPred-3.0 & 0.4864 & -- & -- & 0.4269 & -- & -- & 0.3440 & -- & -- \
+  TBL L17: MHCFlurry-2.0 & 0.4749 & -- & -- & 0.4149 & -- & -- & 0.5792 & -- & -- \
+  TBL L18: HGB-emb (embedding-fed) & -- & -- & -- & 0.8898 & 0.5719 & 0.8186 & 0.8526 & 0.4603 & 0.7844 \
+  TBL L19: Ridge (composition) & -- & -- & -- & 0.8380 & 0.4610 & 0.7709 & 0.8377 & 0.4431 & 0.7707 \
+  TBL L20: MLP (composition) & -- & -- & -- & 0.8380 & 0.4590 & 0.7710 & 0.8474 & 0.4463 & 0.7796 \
+  TBL L21: SVM (composition) & -- & -- & -- & 0.8376 & 0.4651 & 0.7706 & 0.8449 & 0.4471 & 0.7773 \
+  TBL L22: kNN (composition) & -- & -- & -- & 0.8289 & 0.4473 & 0.7626 & 0.7587 & 0.3178 & 0.6980 \
+  TBL L23: Logistic (composition) & -- & -- & -- & 0.8247 & 0.4328 & 0.7587 & 0.8246 & 0.4222 & 0.7586 \
+  TBL L24: GaussianNB (composition) & -- & -- & -- & 0.8167 & 0.4258 & 0.7514 & 0.8037 & 0.3999 & 0.7394 \
+  TBL L38: Full P3 (six towers, inv.\ 27 bio, gentle calibration) & 0.8872 $\pm$ 0.0011 & -- \\
+Table 2: NOT FOUND
+  Label: tab:baselines
+  Label: tab:ablations
+  Label: tab:genus
+Main.tex: cites=72 refs=59
+Body: cites=106 unique_keys=161
+  Intro: 27 cites
+  Results: 13 cites
+  Discussion: 41 cites
+  Methods: 22 cites
+  Conclusion: 3 cites

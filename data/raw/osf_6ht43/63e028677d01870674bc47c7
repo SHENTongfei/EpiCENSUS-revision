@@ -1,0 +1,10 @@
+runMSA=function(seqlist){
+library(msa)
+myAlignment=msa(seqlist,type="protein",method="ClustalOmega",order="input")
+captured=capture.output(print(myAlignment,show="complete",halfNrow=NA))
+alignmentText=gsub("  ","",gsub(" Consensus","",gsub(" seq","",captured)))
+#alignmentText=gsub(" ","",capture.output(print(myAlignment,show="complete",halfNrow=NA)))
+aligned_pre=unlist(lapply(1:length(seqlist),function(X) paste0(gsub(paste0("\\[",X,"\\]"),"",alignmentText[grep(paste0("\\[",X,"\\]"),alignmentText)]),collapse="")))
+aligned=gsub(" ","",aligned_pre)
+
+return(aligned)}

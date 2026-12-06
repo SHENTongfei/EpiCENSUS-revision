@@ -1,0 +1,20 @@
+{
+ "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:12:53) [MSC v.1942 64 bit (AMD64)]",
+ "executable": "C:\\Users\\TS\\.conda\\envs\\plm_master\\python.exe",
+ "prefix": "C:\\Users\\TS\\.conda\\envs\\plm_master",
+ "torch": "2.11.0+cu128",
+ "cuda_available": true,
+ "cuda_version": "12.8",
+ "cudnn": 91900,
+ "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU",
+ "esm": "3.2.1",
+ "safetensors": "0.8.0",
+ "transformers": "4.48.1",
+ "einops": "0.8.2",
+ "numpy": "1.26.4",
+ "pandas": "2.3.3",
+ "scikit_learn": "MISSING",
+ "scipy": "1.17.1",
+ "biotite": "1.6.0",
+ "huggingface_hub": "0.36.2"
+}

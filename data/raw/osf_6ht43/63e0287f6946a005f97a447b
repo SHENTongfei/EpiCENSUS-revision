@@ -1,0 +1,7 @@
+getsamplesabovedonorthreshold=function(samples,threshold=3,fractionalcutoff=0.6){
+source(file.path(WD,"functions", "abovethreshold.R"))
+sortedsamples=sort(apply(data[,samples],2,function(X) length(abovethreshold(X,threshold))),decreasing=TRUE)
+return(names(which(sortedsamples>fractionalcutoff*mean(sortedsamples[1:ceiling(length(sortedsamples)/5)]))))}
+
+source(file.path(WD, "functions", "abovethreshold.R"))
+

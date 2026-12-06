@@ -1,0 +1,263 @@
+[
+ {
+  "layer": "Internal-hfc",
+  "model": "OURS: BLM6+bio+Dolphyn-feat MLP x hybrid trees (segment-grouped)",
+  "AUROC": 0.8615083536434225,
+  "MCC": 0.5085384213046833,
+  "rho": 0.5510242664598513,
+  "EF@10": null,
+  "note": "honest: unseen phage segments"
+ },
+ {
+  "layer": "External-VRC",
+  "model": "OURS: BLM-6tower concat (20%->80%) [corrected protein data]",
+  "AUROC": 0.8917181444098254,
+  "MCC": 0.569822577031291,
+  "rho": 0.6480817165102714,
+  "EF@10": 5.464862840224022,
+  "note": ""
+ },
+ {
+  "layer": "External-MyImm",
+  "model": "OURS: BLM-6tower concat (20%->80%)",
+  "AUROC": 0.8597220838513593,
+  "MCC": 0.4711968382709739,
+  "rho": 0.7564665182257919,
+  "EF@10": 3.6552171095268955,
+  "note": ""
+ },
+ {
+  "layer": "Internal-hfc",
+  "model": "BepiPred-3.0 (zero-shot)",
+  "AUROC": 0.48637200952586307,
+  "MCC": -0.00012997859717952962,
+  "rho": -0.0023311282577160963,
+  "EF@10": 0.8651344319167389,
+  "note": "Clifford 2022"
+ },
+ {
+  "layer": "External-MyImm",
+  "model": "BepiPred-3.0 (zero-shot)",
+  "AUROC": 0.3440442326678387,
+  "MCC": -0.1393007383983831,
+  "rho": -0.3340881045437856,
+  "EF@10": 0.20090732339598186,
+  "note": "Clifford 2022"
+ },
+ {
+  "layer": "External-VRC",
+  "model": "BepiPred-3.0 (zero-shot) [corrected]",
+  "AUROC": 0.6294772498966129,
+  "MCC": 0.15724867736218728,
+  "rho": 0.2905046135182701,
+  "EF@10": null,
+  "note": "Clifford 2022"
+ },
+ {
+  "layer": "Internal-hfc",
+  "model": "MHCFlurry-2.0 (zero-shot, 9mer max)",
+  "AUROC": 0.4748794353761627,
+  "MCC": 0.010669978880468308,
+  "rho": -0.0645468244886842,
+  "EF@10": 1.0169124024284475,
+  "note": "O'Donnell 2020"
+ },
+ {
+  "layer": "External-MyImm",
+  "model": "MHCFlurry-2.0 (zero-shot, 9mer max)",
+  "AUROC": 0.5792197837816895,
+  "MCC": 0.10166821090499083,
+  "rho": 0.1871223941648876,
+  "EF@10": 1.3350615683732987,
+  "note": "O'Donnell 2020"
+ },
+ {
+  "layer": "External-VRC",
+  "model": "MHCFlurry-2.0 (zero-shot, 9mer max) [corrected]",
+  "AUROC": 0.4149417719513765,
+  "MCC": -0.06191584218002302,
+  "rho": -0.16122315827495476,
+  "EF@10": null,
+  "note": "O'Donnell 2020"
+ },
+ {
+  "layer": "External-MyImm",
+  "model": "classical: Ridge",
+  "AUROC": 0.42029107521770925,
+  "MCC": -0.06394323192367252,
+  "rho": -0.24242754582681214,
+  "EF@10": 0.6804925469863902,
+  "note": ""
+ },
+ {
+  "layer": "External-MyImm",
+  "model": "classical: LogReg_L2",
+  "AUROC": 0.41697977398503244,
+  "MCC": -0.0668550366560802,
+  "rho": -0.2502671717968172,
+  "EF@10": 0.6610499027867791,
+  "note": ""
+ },
+ {
+  "layer": "External-MyImm",
+  "model": "classical: RandomForest",
+  "AUROC": 0.7230095956734198,
+  "MCC": 0.27648359278726675,
+  "rho": 0.393237969858862,
+  "EF@10": 2.7025275437459495,
+  "note": ""
+ },
+ {
+  "layer": "External-MyImm",
+  "model": "classical: SVM_RBF",
+  "AUROC": 0.6168468428266123,
+  "MCC": 0.14211082610390155,
+  "rho": 0.18860624848462312,
+  "EF@10": 1.5294880103694102,
+  "note": ""
+ },
+ {
+  "layer": "External-MyImm",
+  "model": "classical: HistGradBoost",
+  "AUROC": 0.6500724976840176,
+  "MCC": 0.17496440418168527,
+  "rho": 0.25617102933643787,
+  "EF@10": 2.1386908619572265,
+  "note": ""
+ },
+ {
+  "layer": "External-MyImm",
+  "model": "classical: KNN_k15",
+  "AUROC": 0.523656898894486,
+  "MCC": 0.06333258354064768,
+  "rho": 0.013914743827514274,
+  "EF@10": 0.7323395981853532,
+  "note": ""
+ },
+ {
+  "layer": "External-MyImm",
+  "model": "classical: MLP_sk_64_32",
+  "AUROC": 0.6559504054612212,
+  "MCC": 0.1775845611060203,
+  "rho": 0.3038040836376971,
+  "EF@10": 1.911860012961763,
+  "note": ""
+ },
+ {
+  "layer": "External-MyImm",
+  "model": "classical: GaussianNB",
+  "AUROC": 0.42282326201007203,
+  "MCC": -0.02259560472348355,
+  "rho": -0.2250657254168001,
+  "EF@10": 0.9915748541801686,
+  "note": ""
+ },
+ {
+  "layer": "Internal-hfc",
+  "model": "Dolphyn-RF (source paper's own model, their features)",
+  "AUROC": 0.8295089366371688,
+  "MCC": 0.43397596930405746,
+  "rho": 0.5097872026948106,
+  "EF@10": null,
+  "note": "grouped CV"
+ },
+ {
+  "layer": "Internal-hfc",
+  "model": "classical: RandomForest (grouped CV)",
+  "AUROC": 0.7996646176239127,
+  "MCC": null,
+  "rho": null,
+  "EF@10": null,
+  "note": ""
+ },
+ {
+  "layer": "Internal-hfc",
+  "model": "classical: HistGradBoost (grouped CV)",
+  "AUROC": 0.7820857561247425,
+  "MCC": null,
+  "rho": null,
+  "EF@10": null,
+  "note": ""
+ },
+ {
+  "layer": "Internal-hfc",
+  "model": "classical: Ridge-reg (grouped CV, rho)",
+  "AUROC": null,
+  "MCC": null,
+  "rho": 0.2903119979976175,
+  "EF@10": null,
+  "note": ""
+ },
+ {
+  "layer": "External-VRC",
+  "model": "classical: Ridge (corrected)",
+  "AUROC": 0.7474905314209075,
+  "MCC": 0.3431678478905386,
+  "rho": 0.45886478846459994,
+  "EF@10": null,
+  "note": ""
+ },
+ {
+  "layer": "External-VRC",
+  "model": "classical: LogReg_L2 (corrected)",
+  "AUROC": 0.7523160224427982,
+  "MCC": 0.3431678478905386,
+  "rho": 0.46839239171799435,
+  "EF@10": null,
+  "note": ""
+ },
+ {
+  "layer": "External-VRC",
+  "model": "classical: RandomForest (corrected)",
+  "AUROC": 0.8305828821494149,
+  "MCC": 0.46232824313531323,
+  "rho": 0.5274460646492823,
+  "EF@10": null,
+  "note": ""
+ },
+ {
+  "layer": "External-VRC",
+  "model": "classical: SVM_RBF (corrected)",
+  "AUROC": 0.79276263930597,
+  "MCC": 0.38829691213192513,
+  "rho": 0.4772634566549471,
+  "EF@10": null,
+  "note": ""
+ },
+ {
+  "layer": "External-VRC",
+  "model": "classical: HistGradBoost (corrected)",
+  "AUROC": 0.7858421799399403,
+  "MCC": 0.37037112416208695,
+  "rho": 0.49680819415278926,
+  "EF@10": null,
+  "note": ""
+ },
+ {
+  "layer": "External-VRC",
+  "model": "classical: KNN_k15 (corrected)",
+  "AUROC": 0.7520957299431009,
+  "MCC": 0.3349689309350505,
+  "rho": 0.4118641127871555,
+  "EF@10": null,
+  "note": ""
+ },
+ {
+  "layer": "External-VRC",
+  "model": "classical: MLP_sk (corrected)",
+  "AUROC": 0.7828795599785839,
+  "MCC": 0.38284397416005955,
+  "rho": 0.42310260424901763,
+  "EF@10": null,
+  "note": ""
+ },
+ {
+  "layer": "External-VRC",
+  "model": "classical: GaussianNB (corrected)",
+  "AUROC": 0.7130099000249043,
+  "MCC": 0.2705462037322422,
+  "rho": 0.4092026947369342,
+  "EF@10": null,
+  "note": ""
+ }
+]

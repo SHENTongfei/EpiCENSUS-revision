@@ -1,0 +1,24 @@
+=== CITE-CHECK ROUND 1 ===
+Total citep: 133
+Unique keys: 136
+Refs: 54
+Equations: 12
+Invalid keys: 0
+
+✓ ALL KEYS VALID
+
+Unconverted citations: 0
+
+By Section:
+  Introduction: citep=28, ref=0
+  Results: citep=12, ref=52
+  Discussion: citep=73, ref=1
+  Materials and methods: citep=13, ref=1
+  Conclusion: citep=7, ref=0
+
+=== CITE-CHECK ROUND 2 ===
+Verifying after humanize...
+  citep: 133
+  unique: 136
+  invalid: 0
+  STATUS: PASS
