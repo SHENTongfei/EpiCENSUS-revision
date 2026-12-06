@@ -2,7 +2,7 @@
 
 > 由 `scripts/make_manifest.py` 生成，请勿手改。
 
-仓库文件数：**1278**；总体积：**607.9MB**。
+仓库文件数：**1297**；总体积：**626.7MB**。
 
 ## 按顶层目录
 
@@ -10,12 +10,12 @@
 |---|---:|---:|
 | `data/` | 242 | 513.4MB |
 | `results/` | 294 | 47.0MB |
+| `manuscript/` | 28 | 37.4MB |
 | `code/` | 678 | 28.4MB |
-| `manuscript/` | 14 | 18.7MB |
-| `docs/` | 14 | 234.7KB |
+| `docs/` | 19 | 377.8KB |
 | `figure_rebuild/` | 27 | 145.9KB |
 | `(root)/` | 5 | 23.6KB |
-| `scripts/` | 4 | 11.4KB |
+| `scripts/` | 4 | 11.5KB |
 
 ## 主要数据文件
 
@@ -167,7 +167,7 @@
 | `embeddings-vrc2.tar` | VRC2 六塔嵌入 | ~190 MB |
 | `embeddings-myimm.tar` | MyImm 六塔嵌入 | ~660 MB |
 | `embeddings-vrc.tar` | VRC 六塔嵌入 | ~335 MB |
-| `embeddings-hfc.tar` | HFC 九塔嵌入 | ~2.5 GB |
+| `embeddings-hfc.tar.part-00/01` | HFC 九塔嵌入（2 卷，cat 后解包） | ~2.6 GB |
 | `embeddings-extra.tar` | row_embeddings / more_tower / external | ~1.1 GB |
 | `interp-shap.tar` | SHAP 归因数组（3 个 npz） | ~527 MB |
 | `raw-large.tar` | >95 MB 的原始文件（OSF 102 MB 等） | ~160 MB |

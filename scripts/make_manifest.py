@@ -82,7 +82,7 @@ def main():
         ("embeddings-vrc2.tar", "VRC2 六塔嵌入", "~190 MB"),
         ("embeddings-myimm.tar", "MyImm 六塔嵌入", "~660 MB"),
         ("embeddings-vrc.tar", "VRC 六塔嵌入", "~335 MB"),
-        ("embeddings-hfc.tar", "HFC 九塔嵌入", "~2.5 GB"),
+        ("embeddings-hfc.tar.part-00/01", "HFC 九塔嵌入（2 卷，cat 后解包）", "~2.6 GB"),
         ("embeddings-extra.tar", "row_embeddings / more_tower / external", "~1.1 GB"),
         ("interp-shap.tar", "SHAP 归因数组（3 个 npz）", "~527 MB"),
         ("raw-large.tar", ">95 MB 的原始文件（OSF 102 MB 等）", "~160 MB"),

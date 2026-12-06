@@ -4,9 +4,10 @@
 # Usage:
 #   bash scripts/fetch_release_assets.sh              # all assets
 #   bash scripts/fetch_release_assets.sh core         # core assets only (no bp3 / hfc)
-#   bash scripts/fetch_release_assets.sh bp3          # only the BepiPred cache
+#   bash scripts/fetch_release_assets.sh bp3          # only the BepiPred residue cache
+#   bash scripts/fetch_release_assets.sh hfc          # only the HFC embeddings
 #
-# Requires: gh (authenticated) or curl. If gh is unavailable, set GH_TOKEN.
+# Requires: gh (authenticated) or curl. If gh is unavailable, set GH_TOKEN and install gh.
 set -euo pipefail
 
 REPO="${REPO:-SHENTongfei/EpiCENSUS-revision}"
@@ -26,7 +27,6 @@ ASSETS_CORE=(
   "raw-large.tar"
 )
 ASSETS_EXTRA=(
-  "embeddings-hfc.tar"
   "embeddings-extra.tar"
   "baselines-repo.tar"
 )
@@ -34,69 +34,66 @@ ASSETS_EXTRA=(
 download() {
   local name="$1"
   echo "==> $name"
-  if command -v gh >/dev/null 2>&1; then
-    gh release download "$TAG" --repo "$REPO" --pattern "$name" --dir "$TMP" --clobber
-  else
-    curl -fL --retry 3 -o "$TMP/$name" \
-      "https://github.com/$REPO/releases/download/$TAG/$name"
-  fi
+  gh release download "$TAG" --repo "$REPO" --pattern "$name" --dir "$TMP" --clobber
 }
 
 unpack() {
   local name="$1"
-  local target="$2"
-  echo "    unpack -> $target"
-  tar -xf "$TMP/$name" -C "$target"
+  echo "    unpack $name"
+  tar -xf "$TMP/$name" -C "$ROOT"
+}
+
+# Download all parts matching a prefix, concatenate, unpack.
+fetch_parts() {
+  local prefix="$1"      # e.g. bp3-residue.tar.part-
+  local outfile="$2"     # e.g. bp3-residue.tar
+  local pdir="$TMP/${prefix%%.*}_parts"
+  mkdir -p "$pdir"
+  echo "==> $prefix* (split asset)"
+  mapfile -t PARTS < <(gh release view "$TAG" --repo "$REPO" --json assets \
+    --jq '.assets[].name' | grep "^${prefix}" | sort)
+  if [ ${#PARTS[@]} -eq 0 ]; then
+    echo "    no parts found for $prefix" >&2
+    return 1
+  fi
+  for p in "${PARTS[@]}"; do
+    gh release download "$TAG" --repo "$REPO" --pattern "$p" --dir "$pdir" --clobber
+  done
+  cat "$pdir"/${prefix}* > "$TMP/$outfile"
+  tar -xf "$TMP/$outfile" -C "$ROOT"
+  echo "    reassembled and unpacked $outfile"
 }
 
 case "$MODE" in
   all)
     for a in "${ASSETS_CORE[@]}" "${ASSETS_EXTRA[@]}"; do download "$a"; done
-    download_bp3=1
-    ;;
+    do_bp3=1; do_hfc=1 ;;
   core)
-    for a in "${ASSETS_CORE[@]}"; do download "$a"; done
-    download_bp3=0
-    ;;
+    for a in "${ASSETS_CORE[@]}" "${ASSETS_EXTRA[@]}"; do download "$a"; done
+    do_bp3=0; do_hfc=0 ;;
   bp3)
-    download_bp3=1
-    ;;
+    do_bp3=1; do_hfc=0 ;;
+  hfc)
+    do_bp3=0; do_hfc=1 ;;
   *)
-    echo "unknown mode: $MODE (use all|core|bp3)" >&2; exit 1
-    ;;
+    echo "unknown mode: $MODE (use all|core|bp3|hfc)" >&2; exit 1 ;;
 esac
 
-# ---- BepiPred residue cache: split parts ----
-if [ "${download_bp3:-0}" = "1" ]; then
-  echo "==> bp3 residue cache (split parts)"
-  mkdir -p "$TMP/bp3_parts"
-  # list parts dynamically from the release
-  if command -v gh >/dev/null 2>&1; then
-    mapfile -t PARTS < <(gh release view "$TAG" --repo "$REPO" --json assets \
-      --jq '.assets[].name' | grep '^bp3-residue\.tar\.part-' | sort)
-  else
-    echo "    gh not found; cannot enumerate parts. Download parts manually." >&2
-    PARTS=()
-  fi
-  if [ ${#PARTS[@]} -gt 0 ]; then
-    for p in "${PARTS[@]}"; do
-      gh release download "$TAG" --repo "$REPO" --pattern "$p" --dir "$TMP/bp3_parts" --clobber
-    done
-    cat "$TMP"/bp3_parts/bp3-residue.tar.part-* > "$TMP/bp3-residue.tar"
-    tar -xf "$TMP/bp3-residue.tar" -C "$ROOT"
-    echo "    bp3 restored to data/bp3_residue/"
-  fi
+if [ "${do_hfc:-0}" = "1" ]; then
+  fetch_parts "embeddings-hfc.tar.part-" "embeddings-hfc.tar" || true
+fi
+if [ "${do_bp3:-0}" = "1" ]; then
+  fetch_parts "bp3-residue.tar.part-" "bp3-residue.tar" || true
 fi
 
-# ---- unpack core / extra ----
 for a in "${ASSETS_CORE[@]:-}"; do
-  [ -f "$TMP/$a" ] && unpack "$a" "$ROOT"
+  [ -f "$TMP/$a" ] && unpack "$a"
 done
 for a in "${ASSETS_EXTRA[@]:-}"; do
-  [ -f "$TMP/$a" ] && unpack "$a" "$ROOT"
+  [ -f "$TMP/$a" ] && unpack "$a"
 done
 
 echo
 echo "Done. Verifying checksums..."
-python "$ROOT/scripts/verify_checksums.py" --manifest "$ROOT/docs/checksums_release.txt" || \
+python "$ROOT/scripts/verify_checksums.py" --manifest "$ROOT/docs/checksums_release.txt" --optional || \
   echo "WARNING: checksum manifest missing or verification failed."

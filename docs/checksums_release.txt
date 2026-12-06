@@ -1,0 +1,23 @@
+# SHA-256 of GitHub Release assets (tag v1.0-revision)
+
+# core (single-file assets)
+d8c1a13efec8646fea2ab7682cd2d865c99158e35b4ff36753ae9281e2a39d8e  embeddings-peds.tar
+c7484347ea09a1ab32e04a66f709f621717c371896e98bc17c750b516b2e5133  embeddings-vrc2.tar
+7829552d98604e17a677a2e2049bbb7d048c93c51f13ecff7aa0de588f83bd3f  embeddings-myimm.tar
+f0b46a2569426c283a26028105b4e3511e1474dc00589ed23487886c0b0e3ab9  embeddings-vrc.tar
+078b5210c7ceb7380c9e934cb457b58c5fabc7307b292231a500035c44d21973  embeddings-extra.tar
+70f2ef757cbe102d97bad1b9bba42d09133101570a8b791eb77eb59aee4a9da6  interp-shap.tar
+7020088ee3f7e222fed46c68a8744847f45efde896d789490369098c015c9a4e  raw-large.tar
+16a645ffd3801269ab9f10ebe6768aafa53cefeefd54ec93c202b08749bdf9cc  baselines-repo.tar
+
+# hfc embeddings (split into 2 parts; cat part-* > embeddings-hfc.tar)
+b9db3be8ad3eef9c2a4a3a608e9cb3da3d99f504138a127c51ac5801f9df677b  embeddings-hfc.tar.part-00
+fcd57e60e30fec7e223626ce949c3f67523730c94f9dacd88c0cd9c748cfe10c  embeddings-hfc.tar.part-01
+
+# BepiPred-3.0 residue cache (split into 6 parts; cat part-* > bp3-residue.tar)
+11d0a4461f765af5afa4da0ff785cfac498dc8a2bc3095175fda404b37e67531  bp3-residue.tar.part-00
+5af4ad1846279988b7973267a4ff269c3f3b923f021b0cddc24dcb0f7aa3c576  bp3-residue.tar.part-01
+be14beff501642c82eecf8a1254207d1e5d60bb7476006024ce9dc8230332e82  bp3-residue.tar.part-02
+3109b80d681b692717ccb19ffeb599e937b9057d3dff664413238389303b0bb8  bp3-residue.tar.part-03
+b99cdb3045186a717d6dda0730f4843003952cefde3fa7c4977dab73f864c353  bp3-residue.tar.part-04
+df4526abfc6a8e3b692af383aa100b832cfb70a2c705c29b16c3d3734e12a906  bp3-residue.tar.part-05

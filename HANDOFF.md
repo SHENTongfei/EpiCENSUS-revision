@@ -301,7 +301,7 @@ MyImm 没有 `gene` 字段，处置见 §6.3；若无法分组，必须**明确�
 | `embeddings-vrc2.tar` | VRC2 各塔嵌入 | ~190 MB |
 | `embeddings-myimm.tar` | MyImm 各塔嵌入 | ~660 MB |
 | `embeddings-vrc.tar` | VRC 各塔嵌入 | ~335 MB |
-| `embeddings-hfc.tar` | HFC 9 塔嵌入 | ~2.5 GB |
+| `embeddings-hfc.tar.part-00/01` | HFC 九塔嵌入（2 卷，`cat` 后解包） | ~2.6 GB |
 | `interp-shap.tar` | SHAP / IG 归因数组 | ~530 MB |
 | `bp3-residue-part*.tar` | BepiPred-3.0 残基级缓存（可重算） | ~8 GB（分卷） |
 
